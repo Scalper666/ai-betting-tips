@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T06:20:51+00:00",
+ "updated_at": "2026-12-04T23:27:17+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -3991,6 +3991,16 @@
     },
     {
      "pos": 7,
+     "team": "Alavés",
+     "p": 15,
+     "w": 5,
+     "d": 5,
+     "l": 5,
+     "gd": 1,
+     "pts": 20
+    },
+    {
+     "pos": 8,
      "team": "Santander",
      "p": 14,
      "w": 6,
@@ -4000,23 +4010,13 @@
      "pts": 20
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Athletic",
      "p": 13,
      "w": 5,
      "d": 4,
      "l": 4,
      "gd": 4,
-     "pts": 19
-    },
-    {
-     "pos": 9,
-     "team": "Alavés",
-     "p": 14,
-     "w": 5,
-     "d": 4,
-     "l": 5,
-     "gd": 1,
      "pts": 19
     },
     {
@@ -4032,12 +4032,12 @@
     {
      "pos": 11,
      "team": "Espanyol",
-     "p": 14,
+     "p": 15,
      "w": 4,
-     "d": 4,
+     "d": 5,
      "l": 6,
      "gd": 0,
-     "pts": 16
+     "pts": 17
     },
     {
      "pos": 12,
@@ -4137,9 +4137,9 @@
     "Real Betis": "/crests/real-betis.png",
     "Sevilla FC": "/crests/sevilla-fc.png",
     "Real Sociedad": "/crests/real-sociedad.png",
+    "Alavés": "/crests/alaves.png",
     "Santander": "/crests/santander.png",
     "Athletic": "/crests/athletic.png",
-    "Alavés": "/crests/alaves.png",
     "Villarreal": "/crests/villarreal.png",
     "Espanyol": "/crests/espanyol.png",
     "Osasuna": "/crests/osasuna.png",
@@ -7799,6 +7799,13 @@
      "a": "Atleti",
      "hs": 2,
      "as": 1
+    },
+    {
+     "d": "2026-12-04",
+     "h": "Alavés",
+     "a": "Espanyol",
+     "hs": 2,
+     "as": 2
     }
    ],
    "scorers": [
@@ -7843,6 +7850,14 @@
      "played": 14
     },
     {
+     "name": "Roberto Fernández",
+     "team": "Espanyol",
+     "goals": 8,
+     "assists": null,
+     "pens": null,
+     "played": 15
+    },
+    {
      "name": "Fermín López",
      "team": "Barça",
      "goals": 8,
@@ -7851,19 +7866,19 @@
      "played": 13
     },
     {
-     "name": "Roberto Fernández",
-     "team": "Espanyol",
-     "goals": 7,
-     "assists": null,
-     "pens": null,
-     "played": 14
-    },
-    {
      "name": "Sergio Camello",
      "team": "Rayo Vallecano",
      "goals": 7,
      "assists": 2,
      "pens": null,
+     "played": 14
+    },
+    {
+     "name": "Lucas Boyé",
+     "team": "Alavés",
+     "goals": 7,
+     "assists": 1,
+     "pens": 2,
      "played": 14
     },
     {
@@ -7897,14 +7912,6 @@
      "assists": null,
      "pens": 1,
      "played": 14
-    },
-    {
-     "name": "Lucas Boyé",
-     "team": "Alavés",
-     "goals": 6,
-     "assists": 1,
-     "pens": 1,
-     "played": 13
     },
     {
      "name": "Alejandro Grimaldo",
@@ -7942,11 +7949,11 @@
     {
      "pos": 2,
      "team": "Roma",
-     "p": 13,
+     "p": 14,
      "w": 10,
      "d": 3,
-     "l": 0,
-     "gd": 29,
+     "l": 1,
+     "gd": 28,
      "pts": 33
     },
     {
@@ -7991,6 +7998,16 @@
     },
     {
      "pos": 7,
+     "team": "Bologna",
+     "p": 14,
+     "w": 6,
+     "d": 4,
+     "l": 4,
+     "gd": 3,
+     "pts": 22
+    },
+    {
+     "pos": 8,
      "team": "Juventus",
      "p": 13,
      "w": 6,
@@ -8000,23 +8017,13 @@
      "pts": 21
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Napoli",
      "p": 13,
      "w": 5,
      "d": 4,
      "l": 4,
      "gd": 5,
-     "pts": 19
-    },
-    {
-     "pos": 9,
-     "team": "Bologna",
-     "p": 13,
-     "w": 5,
-     "d": 4,
-     "l": 4,
-     "gd": 2,
      "pts": 19
     },
     {
@@ -8137,9 +8144,9 @@
     "Milan": "/crests/milan.png",
     "Como 1907": "/crests/como-1907.png",
     "Frosinone": "/crests/frosinone.png",
+    "Bologna": "/crests/bologna.png",
     "Juventus": "/crests/juventus.png",
     "Napoli": "/crests/napoli.png",
-    "Bologna": "/crests/bologna.png",
     "Atalanta": "/crests/atalanta.png",
     "Genoa": "/crests/genoa.png",
     "Cagliari": "/crests/cagliari.png",
@@ -11722,6 +11729,13 @@
      "a": "Milan",
      "hs": 0,
      "as": 1
+    },
+    {
+     "d": "2026-12-04",
+     "h": "Bologna",
+     "a": "Roma",
+     "hs": 1,
+     "as": 0
     }
    ],
    "scorers": [
@@ -11731,7 +11745,7 @@
      "goals": 13,
      "assists": 3,
      "pens": null,
-     "played": 12
+     "played": 13
     },
     {
      "name": "Gustavo Varela",
@@ -11835,7 +11849,7 @@
      "goals": 5,
      "assists": 3,
      "pens": null,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Rodrigo Mora",
@@ -11843,7 +11857,7 @@
      "goals": 5,
      "assists": 1,
      "pens": null,
-     "played": 13
+     "played": 14
     }
    ]
   },
@@ -11854,6 +11868,16 @@
    "standings": [
     {
      "pos": 1,
+     "team": "Bayern",
+     "p": 12,
+     "w": 7,
+     "d": 5,
+     "l": 0,
+     "gd": 21,
+     "pts": 26
+    },
+    {
+     "pos": 2,
      "team": "Dortmund",
      "p": 11,
      "w": 7,
@@ -11861,16 +11885,6 @@
      "l": 1,
      "gd": 9,
      "pts": 24
-    },
-    {
-     "pos": 2,
-     "team": "Bayern",
-     "p": 11,
-     "w": 6,
-     "d": 5,
-     "l": 0,
-     "gd": 20,
-     "pts": 23
     },
     {
      "pos": 3,
@@ -11955,11 +11969,11 @@
     {
      "pos": 11,
      "team": "SC Paderborn",
-     "p": 11,
+     "p": 12,
      "w": 3,
      "d": 4,
-     "l": 4,
-     "gd": 0,
+     "l": 5,
+     "gd": -1,
      "pts": 13
     },
     {
@@ -12034,8 +12048,8 @@
     }
    ],
    "crests": {
-    "Dortmund": "/crests/dortmund.png",
     "Bayern": "/crests/bayern.png",
+    "Dortmund": "/crests/dortmund.png",
     "Freiburg": "/crests/freiburg.png",
     "RB Leipzig": "/crests/rb-leipzig.png",
     "Leverkusen": "/crests/leverkusen.png",
@@ -14908,6 +14922,14 @@
      "played": 11
     },
     {
+     "name": "Michael Olise",
+     "team": "Bayern",
+     "goals": 7,
+     "assists": 3,
+     "pens": null,
+     "played": 11
+    },
+    {
      "name": "Younes Ebnoutalib",
      "team": "Frankfurt",
      "goals": 7,
@@ -14930,14 +14952,6 @@
      "assists": null,
      "pens": null,
      "played": 11
-    },
-    {
-     "name": "Michael Olise",
-     "team": "Bayern",
-     "goals": 6,
-     "assists": 3,
-     "pens": null,
-     "played": 10
     },
     {
      "name": "Igor Matanovic",
@@ -15021,12 +15035,12 @@
     {
      "pos": 1,
      "team": "PSG",
-     "p": 12,
-     "w": 9,
+     "p": 13,
+     "w": 10,
      "d": 2,
      "l": 1,
-     "gd": 15,
-     "pts": 29
+     "gd": 17,
+     "pts": 32
     },
     {
      "pos": 2,
@@ -15111,11 +15125,11 @@
     {
      "pos": 10,
      "team": "Toulouse",
-     "p": 12,
+     "p": 13,
      "w": 4,
      "d": 5,
-     "l": 3,
-     "gd": 2,
+     "l": 4,
+     "gd": 0,
      "pts": 17
     },
     {
@@ -18110,6 +18124,13 @@
      "a": "Monaco",
      "hs": 1,
      "as": 3
+    },
+    {
+     "d": "2026-12-04",
+     "h": "Toulouse",
+     "a": "PSG",
+     "hs": 0,
+     "as": 2
     }
    ],
    "scorers": [
@@ -18154,6 +18175,14 @@
      "played": 12
     },
     {
+     "name": "Ferrán Torres",
+     "team": "PSG",
+     "goals": 6,
+     "assists": 1,
+     "pens": null,
+     "played": 13
+    },
+    {
      "name": "Cameron Archer",
      "team": "Auxerre",
      "goals": 6,
@@ -18167,7 +18196,7 @@
      "goals": 6,
      "assists": 2,
      "pens": 3,
-     "played": 10
+     "played": 11
     },
     {
      "name": "Abdallah Sima",
@@ -18191,14 +18220,6 @@
      "goals": 5,
      "assists": 9,
      "pens": 3,
-     "played": 12
-    },
-    {
-     "name": "Ferrán Torres",
-     "team": "PSG",
-     "goals": 5,
-     "assists": 1,
-     "pens": null,
      "played": 12
     },
     {
@@ -23995,6 +24016,26 @@
     },
     {
      "pos": 9,
+     "team": "West Ham",
+     "p": 19,
+     "w": 7,
+     "d": 7,
+     "l": 5,
+     "gd": 14,
+     "pts": 28
+    },
+    {
+     "pos": 10,
+     "team": "Sheffield Utd",
+     "p": 19,
+     "w": 7,
+     "d": 7,
+     "l": 5,
+     "gd": 6,
+     "pts": 28
+    },
+    {
+     "pos": 11,
      "team": "Blackburn",
      "p": 18,
      "w": 8,
@@ -24002,26 +24043,6 @@
      "l": 6,
      "gd": 1,
      "pts": 28
-    },
-    {
-     "pos": 10,
-     "team": "West Ham",
-     "p": 18,
-     "w": 7,
-     "d": 6,
-     "l": 5,
-     "gd": 14,
-     "pts": 27
-    },
-    {
-     "pos": 11,
-     "team": "Sheffield Utd",
-     "p": 18,
-     "w": 7,
-     "d": 6,
-     "l": 5,
-     "gd": 6,
-     "pts": 27
     },
     {
      "pos": 12,
@@ -24163,9 +24184,9 @@
     "Southampton": "/crests/southampton.png",
     "Swansea": "/crests/swansea.png",
     "QPR": "/crests/qpr.png",
-    "Blackburn": "/crests/blackburn.png",
     "West Ham": "/crests/west-ham.png",
     "Sheffield Utd": "/crests/sheffield-utd.png",
+    "Blackburn": "/crests/blackburn.png",
     "Norwich": "/crests/norwich.png",
     "Portsmouth": "/crests/portsmouth.png",
     "Wrexham": "/crests/wrexham.png",
@@ -28723,6 +28744,13 @@
      "a": "Cardiff",
      "hs": 3,
      "as": 0
+    },
+    {
+     "d": "2026-12-04",
+     "h": "Sheffield Utd",
+     "a": "West Ham",
+     "hs": 1,
+     "as": 1
     }
    ],
    "scorers": [
@@ -28804,7 +28832,15 @@
      "goals": 7,
      "assists": null,
      "pens": null,
-     "played": 8
+     "played": 9
+    },
+    {
+     "name": "Patrick Bamford",
+     "team": "Sheffield Utd",
+     "goals": 7,
+     "assists": 2,
+     "pens": null,
+     "played": 9
     },
     {
      "name": "Jimmy Morgan",
@@ -28829,14 +28865,6 @@
      "assists": 3,
      "pens": null,
      "played": 5
-    },
-    {
-     "name": "Patrick Bamford",
-     "team": "Sheffield Utd",
-     "goals": 6,
-     "assists": 2,
-     "pens": null,
-     "played": 8
     },
     {
      "name": "Sydie Peck",
@@ -28935,6 +28963,16 @@
     },
     {
      "pos": 9,
+     "team": "Groningen",
+     "p": 15,
+     "w": 4,
+     "d": 5,
+     "l": 6,
+     "gd": -1,
+     "pts": 17
+    },
+    {
+     "pos": 10,
      "team": "Go Ahead",
      "p": 14,
      "w": 4,
@@ -28944,7 +28982,7 @@
      "pts": 17
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "Excelsior",
      "p": 14,
      "w": 5,
@@ -28952,16 +28990,6 @@
      "l": 7,
      "gd": -11,
      "pts": 17
-    },
-    {
-     "pos": 11,
-     "team": "Groningen",
-     "p": 14,
-     "w": 4,
-     "d": 4,
-     "l": 6,
-     "gd": -1,
-     "pts": 16
     },
     {
      "pos": 12,
@@ -29006,12 +29034,12 @@
     {
      "pos": 16,
      "team": "Telstar",
-     "p": 14,
+     "p": 15,
      "w": 2,
-     "d": 4,
+     "d": 5,
      "l": 8,
      "gd": -10,
-     "pts": 10
+     "pts": 11
     },
     {
      "pos": 17,
@@ -29043,9 +29071,9 @@
     "Feyenoord": "/crests/feyenoord.png",
     "Sittard": "/crests/sittard.png",
     "Cambuur": "/crests/cambuur.png",
+    "Groningen": "/crests/groningen.png",
     "Go Ahead": "/crests/go-ahead.png",
     "Excelsior": "/crests/excelsior.png",
-    "Groningen": "/crests/groningen.png",
     "Zwolle": "/crests/zwolle.png",
     "Utrecht": "/crests/utrecht.png",
     "NEC": "/crests/nec.png",
@@ -32078,30 +32106,37 @@
      "a": "Twente",
      "hs": 0,
      "as": 1
+    },
+    {
+     "d": "2026-12-04",
+     "h": "Telstar",
+     "a": "Groningen",
+     "hs": 1,
+     "as": 1
     }
    ],
    "scorers": [
+    {
+     "name": "Brynjolfur Darri Willumsson",
+     "team": "Groningen",
+     "goals": 10,
+     "assists": 1,
+     "pens": null,
+     "played": 15
+    },
     {
      "name": "Thom van Bergen",
      "team": "Groningen",
      "goals": 10,
      "assists": 3,
      "pens": 1,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Søren Tengstedt",
      "team": "Go Ahead",
      "goals": 9,
      "assists": 2,
-     "pens": null,
-     "played": 14
-    },
-    {
-     "name": "Brynjolfur Darri Willumsson",
-     "team": "Groningen",
-     "goals": 9,
-     "assists": 1,
      "pens": null,
      "played": 14
     },
@@ -32231,12 +32266,12 @@
     {
      "pos": 3,
      "team": "Sporting CP",
-     "p": 12,
-     "w": 7,
+     "p": 13,
+     "w": 8,
      "d": 3,
      "l": 2,
-     "gd": 11,
-     "pts": 24
+     "gd": 12,
+     "pts": 27
     },
     {
      "pos": 4,
@@ -32361,11 +32396,11 @@
     {
      "pos": 16,
      "team": "Marítimo",
-     "p": 11,
+     "p": 12,
      "w": 2,
      "d": 2,
-     "l": 7,
-     "gd": -13,
+     "l": 8,
+     "gd": -14,
      "pts": 8
     },
     {
@@ -35317,7 +35352,7 @@
      "goals": 9,
      "assists": 1,
      "pens": 2,
-     "played": 12
+     "played": 13
     },
     {
      "name": "Gianluca Prestianni",
