@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T14:43:04+00:00",
+ "updated_at": "2026-12-06T22:55:45+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -9,12 +9,12 @@
     {
      "pos": 1,
      "team": "Arsenal",
-     "p": 13,
+     "p": 14,
      "w": 9,
-     "d": 3,
+     "d": 4,
      "l": 1,
      "gd": 10,
-     "pts": 30
+     "pts": 31
     },
     {
      "pos": 2,
@@ -98,31 +98,31 @@
     },
     {
      "pos": 10,
-     "team": "Newcastle",
+     "team": "Tottenham",
      "p": 14,
      "w": 5,
      "d": 5,
      "l": 4,
-     "gd": -1,
+     "gd": 3,
      "pts": 20
     },
     {
      "pos": 11,
-     "team": "Tottenham",
-     "p": 13,
-     "w": 5,
-     "d": 4,
-     "l": 4,
-     "gd": 3,
-     "pts": 19
-    },
-    {
-     "pos": 12,
      "team": "Aston Villa",
      "p": 14,
      "w": 4,
      "d": 7,
      "l": 3,
+     "gd": -2,
+     "pts": 19
+    },
+    {
+     "pos": 12,
+     "team": "Newcastle",
+     "p": 14,
+     "w": 5,
+     "d": 4,
+     "l": 5,
      "gd": -2,
      "pts": 19
     },
@@ -178,6 +178,16 @@
     },
     {
      "pos": 18,
+     "team": "Sunderland",
+     "p": 14,
+     "w": 3,
+     "d": 3,
+     "l": 8,
+     "gd": -11,
+     "pts": 12
+    },
+    {
+     "pos": 19,
      "team": "Man United",
      "p": 14,
      "w": 2,
@@ -185,16 +195,6 @@
      "l": 7,
      "gd": -12,
      "pts": 11
-    },
-    {
-     "pos": 19,
-     "team": "Sunderland",
-     "p": 14,
-     "w": 2,
-     "d": 4,
-     "l": 8,
-     "gd": -12,
-     "pts": 10
     },
     {
      "pos": 20,
@@ -217,16 +217,16 @@
     "Chelsea": "/crests/chelsea.png",
     "Bournemouth": "/crests/bournemouth.png",
     "Hull City": "/crests/hull-city.png",
-    "Newcastle": "/crests/newcastle.png",
     "Tottenham": "/crests/tottenham.png",
     "Aston Villa": "/crests/aston-villa.png",
+    "Newcastle": "/crests/newcastle.png",
     "Everton": "/crests/everton.png",
     "Coventry City": "/crests/coventry-city.png",
     "Nottingham": "/crests/nottingham.png",
     "Fulham": "/crests/fulham.png",
     "Ipswich Town": "/crests/ipswich-town.png",
-    "Man United": "/crests/man-united.png",
     "Sunderland": "/crests/sunderland.png",
+    "Man United": "/crests/man-united.png",
     "Crystal Palace": "/crests/crystal-palace.png"
    },
    "results": [
@@ -3848,6 +3848,27 @@
      "a": "Man City",
      "hs": 1,
      "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Newcastle",
+     "a": "Sunderland",
+     "hs": 0,
+     "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Everton",
+     "a": "Fulham",
+     "hs": 2,
+     "as": 2
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Tottenham",
+     "a": "Arsenal",
+     "hs": 1,
+     "as": 1
     }
    ],
    "scorers": [
@@ -3961,11 +3982,11 @@
      "goals": 4,
      "assists": 1,
      "pens": null,
-     "played": 13
+     "played": 14
     },
     {
-     "name": "Keane Lewis-Potter",
-     "team": "Brentford",
+     "name": "Kiernan Dewsbury Hall",
+     "team": "Everton",
      "goals": 4,
      "assists": 1,
      "pens": null,
@@ -3991,32 +4012,32 @@
     {
      "pos": 2,
      "team": "Real Madrid",
-     "p": 15,
+     "p": 16,
      "w": 12,
-     "d": 0,
+     "d": 1,
      "l": 3,
      "gd": 25,
-     "pts": 36
+     "pts": 37
     },
     {
      "pos": 3,
      "team": "Atleti",
-     "p": 15,
+     "p": 16,
      "w": 11,
      "d": 1,
-     "l": 3,
-     "gd": 16,
+     "l": 4,
+     "gd": 15,
      "pts": 34
     },
     {
      "pos": 4,
      "team": "Real Betis",
-     "p": 14,
-     "w": 8,
+     "p": 15,
+     "w": 9,
      "d": 3,
      "l": 3,
-     "gd": 4,
-     "pts": 27
+     "gd": 5,
+     "pts": 30
     },
     {
      "pos": 5,
@@ -4050,6 +4071,16 @@
     },
     {
      "pos": 8,
+     "team": "Athletic",
+     "p": 14,
+     "w": 5,
+     "d": 5,
+     "l": 4,
+     "gd": 4,
+     "pts": 20
+    },
+    {
+     "pos": 9,
      "team": "Alavés",
      "p": 15,
      "w": 5,
@@ -4059,7 +4090,7 @@
      "pts": 20
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Santander",
      "p": 15,
      "w": 6,
@@ -4067,16 +4098,6 @@
      "l": 7,
      "gd": -11,
      "pts": 20
-    },
-    {
-     "pos": 10,
-     "team": "Athletic",
-     "p": 13,
-     "w": 5,
-     "d": 4,
-     "l": 4,
-     "gd": 4,
-     "pts": 19
     },
     {
      "pos": 11,
@@ -4120,6 +4141,16 @@
     },
     {
      "pos": 15,
+     "team": "Valencia",
+     "p": 15,
+     "w": 4,
+     "d": 4,
+     "l": 7,
+     "gd": -8,
+     "pts": 16
+    },
+    {
+     "pos": 16,
      "team": "Celta",
      "p": 15,
      "w": 2,
@@ -4129,23 +4160,13 @@
      "pts": 13
     },
     {
-     "pos": 16,
-     "team": "Valencia",
-     "p": 14,
-     "w": 3,
-     "d": 4,
-     "l": 7,
-     "gd": -11,
-     "pts": 13
-    },
-    {
      "pos": 17,
      "team": "Getafe",
-     "p": 14,
+     "p": 15,
      "w": 3,
      "d": 4,
-     "l": 7,
-     "gd": -13,
+     "l": 8,
+     "gd": -16,
      "pts": 13
     },
     {
@@ -4187,15 +4208,15 @@
     "Sevilla FC": "/crests/sevilla-fc.png",
     "Real Sociedad": "/crests/real-sociedad.png",
     "Villarreal": "/crests/villarreal.png",
+    "Athletic": "/crests/athletic.png",
     "Alavés": "/crests/alaves.png",
     "Santander": "/crests/santander.png",
-    "Athletic": "/crests/athletic.png",
     "Osasuna": "/crests/osasuna.png",
     "Deportivo": "/crests/deportivo.png",
     "Rayo Vallecano": "/crests/rayo-vallecano.png",
     "Espanyol": "/crests/espanyol.png",
-    "Celta": "/crests/celta.png",
     "Valencia": "/crests/valencia.png",
+    "Celta": "/crests/celta.png",
     "Getafe": "/crests/getafe.png",
     "Levante": "/crests/levante.png",
     "Elche": "/crests/elche.png",
@@ -7883,6 +7904,34 @@
      "a": "Celta",
      "hs": 4,
      "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Osasuna",
+     "a": "Elche",
+     "hs": 2,
+     "as": 0
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Athletic",
+     "a": "Real Madrid",
+     "hs": 1,
+     "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Getafe",
+     "a": "Valencia",
+     "hs": 0,
+     "as": 3
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Atleti",
+     "a": "Real Betis",
+     "hs": 5,
+     "as": 6
     }
    ],
    "scorers": [
@@ -7951,6 +8000,14 @@
      "played": 12
     },
     {
+     "name": "Álex Baena",
+     "team": "Atleti",
+     "goals": 7,
+     "assists": 4,
+     "pens": null,
+     "played": 16
+    },
+    {
      "name": "Sergio Camello",
      "team": "Rayo Vallecano",
      "goals": 7,
@@ -7975,12 +8032,12 @@
      "played": 10
     },
     {
-     "name": "Álex Baena",
+     "name": "Alejandro Grimaldo",
      "team": "Atleti",
-     "goals": 6,
-     "assists": 4,
-     "pens": null,
-     "played": 15
+     "goals": 7,
+     "assists": 2,
+     "pens": 5,
+     "played": 16
     },
     {
      "name": "Georges Mikautadze",
@@ -7997,14 +8054,6 @@
      "assists": null,
      "pens": null,
      "played": 16
-    },
-    {
-     "name": "Fer Niño",
-     "team": "Elche",
-     "goals": 6,
-     "assists": null,
-     "pens": 1,
-     "played": 15
     }
    ]
   },
@@ -8018,10 +8067,10 @@
      "team": "Lazio",
      "p": 14,
      "w": 11,
-     "d": 2,
-     "l": 1,
-     "gd": 18,
-     "pts": 35
+     "d": 3,
+     "l": 0,
+     "gd": 20,
+     "pts": 36
     },
     {
      "pos": 2,
@@ -8046,12 +8095,12 @@
     {
      "pos": 4,
      "team": "Milan",
-     "p": 13,
-     "w": 9,
+     "p": 14,
+     "w": 10,
      "d": 3,
      "l": 1,
-     "gd": 15,
-     "pts": 30
+     "gd": 16,
+     "pts": 33
     },
     {
      "pos": 5,
@@ -8075,6 +8124,16 @@
     },
     {
      "pos": 7,
+     "team": "Juventus",
+     "p": 14,
+     "w": 7,
+     "d": 3,
+     "l": 4,
+     "gd": 8,
+     "pts": 24
+    },
+    {
+     "pos": 8,
      "team": "Bologna",
      "p": 14,
      "w": 6,
@@ -8084,33 +8143,23 @@
      "pts": 22
     },
     {
-     "pos": 8,
-     "team": "Juventus",
-     "p": 13,
-     "w": 6,
-     "d": 3,
-     "l": 4,
-     "gd": 4,
-     "pts": 21
-    },
-    {
      "pos": 9,
-     "team": "Atalanta",
-     "p": 14,
-     "w": 6,
-     "d": 3,
-     "l": 5,
-     "gd": 0,
-     "pts": 21
-    },
-    {
-     "pos": 10,
      "team": "Napoli",
      "p": 14,
      "w": 5,
      "d": 4,
      "l": 5,
      "gd": 4,
+     "pts": 19
+    },
+    {
+     "pos": 10,
+     "team": "Atalanta",
+     "p": 14,
+     "w": 5,
+     "d": 4,
+     "l": 5,
+     "gd": -2,
      "pts": 19
     },
     {
@@ -8175,16 +8224,6 @@
     },
     {
      "pos": 17,
-     "team": "Udinese",
-     "p": 13,
-     "w": 2,
-     "d": 3,
-     "l": 8,
-     "gd": -12,
-     "pts": 9
-    },
-    {
-     "pos": 18,
      "team": "Sassuolo",
      "p": 13,
      "w": 2,
@@ -8194,13 +8233,23 @@
      "pts": 9
     },
     {
+     "pos": 18,
+     "team": "Udinese",
+     "p": 14,
+     "w": 2,
+     "d": 3,
+     "l": 9,
+     "gd": -16,
+     "pts": 9
+    },
+    {
      "pos": 19,
      "team": "Parma",
-     "p": 13,
+     "p": 14,
      "w": 2,
      "d": 2,
-     "l": 9,
-     "gd": -15,
+     "l": 10,
+     "gd": -16,
      "pts": 8
     },
     {
@@ -8221,18 +8270,18 @@
     "Milan": "/crests/milan.png",
     "Como 1907": "/crests/como-1907.png",
     "Frosinone": "/crests/frosinone.png",
-    "Bologna": "/crests/bologna.png",
     "Juventus": "/crests/juventus.png",
-    "Atalanta": "/crests/atalanta.png",
+    "Bologna": "/crests/bologna.png",
     "Napoli": "/crests/napoli.png",
+    "Atalanta": "/crests/atalanta.png",
     "Genoa": "/crests/genoa.png",
     "Cagliari": "/crests/cagliari.png",
     "Torino": "/crests/torino.png",
     "Monza": "/crests/monza.png",
     "Lecce": "/crests/lecce.png",
     "Fiorentina": "/crests/fiorentina.png",
-    "Udinese": "/crests/udinese.png",
     "Sassuolo": "/crests/sassuolo.png",
+    "Udinese": "/crests/udinese.png",
     "Parma": "/crests/parma.png",
     "Venezia FC": "/crests/venezia-fc.png"
    },
@@ -11813,6 +11862,55 @@
      "a": "Roma",
      "hs": 1,
      "as": 0
+    },
+    {
+     "d": "2026-12-05",
+     "h": "Monza",
+     "a": "Como 1907",
+     "hs": 2,
+     "as": 0
+    },
+    {
+     "d": "2026-12-05",
+     "h": "Frosinone",
+     "a": "Inter",
+     "hs": 4,
+     "as": 4
+    },
+    {
+     "d": "2026-12-05",
+     "h": "Napoli",
+     "a": "Lecce",
+     "hs": 0,
+     "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Genoa",
+     "a": "Torino",
+     "hs": 2,
+     "as": 2
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Lazio",
+     "a": "Atalanta",
+     "hs": 2,
+     "as": 2
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Juventus",
+     "a": "Udinese",
+     "hs": 4,
+     "as": 0
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Milan",
+     "a": "Parma",
+     "hs": 1,
+     "as": 0
     }
    ],
    "scorers": [
@@ -11878,7 +11976,7 @@
      "goals": 6,
      "assists": null,
      "pens": null,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Adrien Rabiot",
@@ -11886,7 +11984,7 @@
      "goals": 6,
      "assists": 6,
      "pens": null,
-     "played": 11
+     "played": 12
     },
     {
      "name": "Milutin Osmajić",
@@ -11900,7 +11998,7 @@
      "name": "Tijjani Noslin",
      "team": "Lazio",
      "goals": 6,
-     "assists": 4,
+     "assists": 5,
      "pens": null,
      "played": 14
     },
@@ -11945,6 +12043,16 @@
    "standings": [
     {
      "pos": 1,
+     "team": "Dortmund",
+     "p": 12,
+     "w": 8,
+     "d": 3,
+     "l": 1,
+     "gd": 10,
+     "pts": 27
+    },
+    {
+     "pos": 2,
      "team": "Bayern",
      "p": 12,
      "w": 7,
@@ -11954,23 +12062,13 @@
      "pts": 26
     },
     {
-     "pos": 2,
+     "pos": 3,
      "team": "Leverkusen",
      "p": 12,
      "w": 8,
      "d": 1,
      "l": 3,
      "gd": 10,
-     "pts": 25
-    },
-    {
-     "pos": 3,
-     "team": "Dortmund",
-     "p": 12,
-     "w": 7,
-     "d": 4,
-     "l": 1,
-     "gd": 9,
      "pts": 25
     },
     {
@@ -12035,6 +12133,16 @@
     },
     {
      "pos": 10,
+     "team": "Elversberg",
+     "p": 12,
+     "w": 5,
+     "d": 1,
+     "l": 6,
+     "gd": -4,
+     "pts": 16
+    },
+    {
+     "pos": 11,
      "team": "HSV",
      "p": 12,
      "w": 5,
@@ -12044,17 +12152,17 @@
      "pts": 16
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "Stuttgart",
-     "p": 11,
+     "p": 12,
      "w": 4,
      "d": 2,
-     "l": 5,
-     "gd": 0,
+     "l": 6,
+     "gd": -3,
      "pts": 14
     },
     {
-     "pos": 12,
+     "pos": 13,
      "team": "1. FC Köln",
      "p": 12,
      "w": 3,
@@ -12064,7 +12172,7 @@
      "pts": 13
     },
     {
-     "pos": 12,
+     "pos": 13,
      "team": "SC Paderborn",
      "p": 12,
      "w": 3,
@@ -12074,7 +12182,7 @@
      "pts": 13
     },
     {
-     "pos": 14,
+     "pos": 15,
      "team": "Hoffenheim",
      "p": 12,
      "w": 4,
@@ -12084,24 +12192,14 @@
      "pts": 13
     },
     {
-     "pos": 15,
-     "team": "Elversberg",
-     "p": 11,
-     "w": 4,
-     "d": 1,
-     "l": 6,
-     "gd": -7,
-     "pts": 13
-    },
-    {
      "pos": 16,
      "team": "Schalke",
      "p": 12,
      "w": 1,
-     "d": 5,
-     "l": 6,
-     "gd": -13,
-     "pts": 8
+     "d": 4,
+     "l": 7,
+     "gd": -14,
+     "pts": 7
     },
     {
      "pos": 17,
@@ -12125,21 +12223,21 @@
     }
    ],
    "crests": {
+    "Dortmund": "/crests/dortmund.png",
     "Bayern": "/crests/bayern.png",
     "Leverkusen": "/crests/leverkusen.png",
-    "Dortmund": "/crests/dortmund.png",
     "Freiburg": "/crests/freiburg.png",
     "RB Leipzig": "/crests/rb-leipzig.png",
     "Bremen": "/crests/bremen.png",
     "Frankfurt": "/crests/frankfurt.png",
     "Augsburg": "/crests/augsburg.png",
     "Mainz": "/crests/mainz.png",
+    "Elversberg": "/crests/elversberg.png",
     "HSV": "/crests/hsv.png",
     "Stuttgart": "/crests/stuttgart.png",
     "1. FC Köln": "/crests/1-fc-koln.png",
     "SC Paderborn": "/crests/sc-paderborn.png",
     "Hoffenheim": "/crests/hoffenheim.png",
-    "Elversberg": "/crests/elversberg.png",
     "Schalke": "/crests/schalke.png",
     "Union Berlin": "/crests/union-berlin.png",
     "M'gladbach": "/crests/m-gladbach.png"
@@ -15028,6 +15126,20 @@
      "a": "Bremen",
      "hs": 2,
      "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Schalke",
+     "a": "Dortmund",
+     "hs": 0,
+     "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Elversberg",
+     "a": "Stuttgart",
+     "hs": 5,
+     "as": 2
     }
    ],
    "scorers": [
@@ -15101,7 +15213,7 @@
      "goals": 6,
      "assists": null,
      "pens": null,
-     "played": 11
+     "played": 12
     },
     {
      "name": "Christopher Nkunku",
@@ -15149,7 +15261,7 @@
      "goals": 5,
      "assists": 1,
      "pens": null,
-     "played": 11
+     "played": 12
     }
    ]
   },
@@ -15170,6 +15282,16 @@
     },
     {
      "pos": 2,
+     "team": "Marseille",
+     "p": 13,
+     "w": 8,
+     "d": 0,
+     "l": 5,
+     "gd": 10,
+     "pts": 24
+    },
+    {
+     "pos": 3,
      "team": "Paris FC",
      "p": 13,
      "w": 7,
@@ -15179,7 +15301,7 @@
      "pts": 24
     },
     {
-     "pos": 3,
+     "pos": 4,
      "team": "Olympique Lyon",
      "p": 13,
      "w": 7,
@@ -15189,7 +15311,7 @@
      "pts": 23
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "Monaco",
      "p": 13,
      "w": 6,
@@ -15199,7 +15321,7 @@
      "pts": 23
     },
     {
-     "pos": 5,
+     "pos": 6,
      "team": "Lille",
      "p": 13,
      "w": 6,
@@ -15209,37 +15331,37 @@
      "pts": 22
     },
     {
-     "pos": 6,
-     "team": "Marseille",
-     "p": 12,
-     "w": 7,
-     "d": 0,
-     "l": 5,
-     "gd": 9,
-     "pts": 21
-    },
-    {
      "pos": 7,
      "team": "Brest",
-     "p": 12,
+     "p": 13,
      "w": 6,
      "d": 3,
-     "l": 3,
-     "gd": 8,
+     "l": 4,
+     "gd": 7,
      "pts": 21
     },
     {
      "pos": 8,
      "team": "Nice",
-     "p": 12,
+     "p": 13,
      "w": 6,
      "d": 2,
-     "l": 4,
-     "gd": 5,
+     "l": 5,
+     "gd": 4,
      "pts": 20
     },
     {
      "pos": 9,
+     "team": "Stade Rennais",
+     "p": 13,
+     "w": 6,
+     "d": 2,
+     "l": 5,
+     "gd": 0,
+     "pts": 20
+    },
+    {
+     "pos": 10,
      "team": "Lorient",
      "p": 13,
      "w": 5,
@@ -15249,7 +15371,7 @@
      "pts": 19
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "RC Lens",
      "p": 13,
      "w": 5,
@@ -15259,23 +15381,13 @@
      "pts": 17
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "Toulouse",
      "p": 13,
      "w": 4,
      "d": 5,
      "l": 4,
      "gd": 0,
-     "pts": 17
-    },
-    {
-     "pos": 12,
-     "team": "Stade Rennais",
-     "p": 12,
-     "w": 5,
-     "d": 2,
-     "l": 5,
-     "gd": -1,
      "pts": 17
     },
     {
@@ -15341,18 +15453,18 @@
    ],
    "crests": {
     "PSG": "/crests/psg.png",
+    "Marseille": "/crests/marseille.png",
     "Paris FC": "/crests/paris-fc.png",
     "Olympique Lyon": "/crests/olympique-lyon.png",
     "Monaco": "/crests/monaco.png",
     "Lille": "/crests/lille.png",
-    "Marseille": "/crests/marseille.png",
     "Brest": "/crests/brest.png",
     "Nice": "/crests/nice.png",
+    "Stade Rennais": "/crests/stade-rennais.png",
     "Lorient": "/crests/lorient.png",
     "RC Lens": "/crests/rc-lens.png",
     "Toulouse": "/crests/toulouse.png",
-    "Stade Rennais": "/crests/stade-rennais.png",
-    "Le Mans": "/crests/le-mans.svg",
+    "Le Mans": "/crests/le-mans.png",
     "Strasbourg": "/crests/strasbourg.png",
     "Auxerre": "/crests/auxerre.png",
     "Troyes": "/crests/troyes.png",
@@ -18257,59 +18369,24 @@
      "a": "PSG",
      "hs": 0,
      "as": 2
-    },
-    {
-     "d": "2026-12-05",
-     "h": "Lille",
-     "a": "Auxerre",
-     "hs": 1,
-     "as": 1
-    },
-    {
-     "d": "2026-12-05",
-     "h": "Monaco",
-     "a": "Angers SCO",
-     "hs": 2,
-     "as": 1
-    },
-    {
-     "d": "2026-12-05",
-     "h": "RC Lens",
-     "a": "Le Havre",
-     "hs": 0,
-     "as": 1
-    },
-    {
-     "d": "2026-12-05",
-     "h": "Strasbourg",
-     "a": "Lorient",
-     "hs": 0,
-     "as": 2
-    },
-    {
-     "d": "2026-12-05",
-     "h": "Paris FC",
-     "a": "Le Mans",
-     "hs": 0,
-     "as": 0
     }
    ],
    "scorers": [
+    {
+     "name": "Esteban Lepaul",
+     "team": "Stade Rennais",
+     "goals": 11,
+     "assists": 1,
+     "pens": 5,
+     "played": 10
+    },
     {
      "name": "Amine Gouiri",
      "team": "Marseille",
      "goals": 9,
      "assists": 4,
      "pens": 1,
-     "played": 12
-    },
-    {
-     "name": "Esteban Lepaul",
-     "team": "Stade Rennais",
-     "goals": 9,
-     "assists": null,
-     "pens": 5,
-     "played": 9
+     "played": 13
     },
     {
      "name": "Lassine Sinayoko",
@@ -18325,7 +18402,7 @@
      "goals": 9,
      "assists": 2,
      "pens": 2,
-     "played": 11
+     "played": 12
     },
     {
      "name": "Cameron Archer",
@@ -18352,6 +18429,14 @@
      "played": 13
     },
     {
+     "name": "Ludovic Ajorque",
+     "team": "Brest",
+     "goals": 6,
+     "assists": 2,
+     "pens": 1,
+     "played": 13
+    },
+    {
      "name": "Casper Tengstedt",
      "team": "Toulouse",
      "goals": 6,
@@ -18373,7 +18458,7 @@
      "goals": 6,
      "assists": null,
      "pens": 1,
-     "played": 10
+     "played": 11
     },
     {
      "name": "Florian Thauvin",
@@ -18392,14 +18477,6 @@
      "played": 11
     },
     {
-     "name": "Ludovic Ajorque",
-     "team": "Brest",
-     "goals": 5,
-     "assists": 1,
-     "pens": 1,
-     "played": 12
-    },
-    {
      "name": "Josh Maja",
      "team": "Le Havre",
      "goals": 5,
@@ -18413,7 +18490,7 @@
      "goals": 4,
      "assists": 3,
      "pens": 1,
-     "played": 11
+     "played": 12
     }
    ]
   },
@@ -29136,7 +29213,7 @@
      "w": 9,
      "d": 5,
      "l": 1,
-     "gd": 22,
+     "gd": 24,
      "pts": 32
     },
     {
@@ -29256,7 +29333,7 @@
      "w": 4,
      "d": 3,
      "l": 8,
-     "gd": -15,
+     "gd": -17,
      "pts": 15
     },
     {
@@ -32386,6 +32463,20 @@
      "a": "Cambuur",
      "hs": 2,
      "as": 1
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Ajax",
+     "a": "Utrecht",
+     "hs": 4,
+     "as": 0
+    },
+    {
+     "d": "2026-12-06",
+     "h": "Go Ahead",
+     "a": "Twente",
+     "hs": 3,
+     "as": 2
     }
    ],
    "scorers": [
@@ -32417,7 +32508,7 @@
      "name": "Søren Tengstedt",
      "team": "Go Ahead",
      "goals": 9,
-     "assists": 2,
+     "assists": 3,
      "pens": null,
      "played": 15
     },
@@ -32446,6 +32537,14 @@
      "played": 15
     },
     {
+     "name": "Julian Brandt",
+     "team": "Ajax",
+     "goals": 8,
+     "assists": 3,
+     "pens": null,
+     "played": 14
+    },
+    {
      "name": "Artem Stepanov",
      "team": "Utrecht",
      "goals": 8,
@@ -32460,14 +32559,6 @@
      "assists": 4,
      "pens": null,
      "played": 15
-    },
-    {
-     "name": "Julian Brandt",
-     "team": "Ajax",
-     "goals": 7,
-     "assists": 3,
-     "pens": null,
-     "played": 14
     },
     {
      "name": "Mexx Meerdink",
@@ -32558,17 +32649,17 @@
     },
     {
      "pos": 5,
-     "team": "Gil Vicente",
-     "p": 12,
+     "team": "Arouca",
+     "p": 13,
      "w": 6,
      "d": 3,
-     "l": 3,
-     "gd": 5,
+     "l": 4,
+     "gd": 4,
      "pts": 21
     },
     {
      "pos": 6,
-     "team": "Arouca",
+     "team": "Gil Vicente",
      "p": 13,
      "w": 6,
      "d": 3,
@@ -32589,15 +32680,25 @@
     {
      "pos": 8,
      "team": "Acad. Viseu",
-     "p": 12,
+     "p": 13,
      "w": 6,
      "d": 2,
-     "l": 4,
-     "gd": 1,
+     "l": 5,
+     "gd": -1,
      "pts": 20
     },
     {
      "pos": 9,
+     "team": "Famalicão",
+     "p": 13,
+     "w": 4,
+     "d": 4,
+     "l": 5,
+     "gd": -1,
+     "pts": 16
+    },
+    {
+     "pos": 10,
      "team": "Alverca",
      "p": 12,
      "w": 4,
@@ -32607,7 +32708,17 @@
      "pts": 15
     },
     {
-     "pos": 10,
+     "pos": 11,
+     "team": "Amadora",
+     "p": 13,
+     "w": 3,
+     "d": 5,
+     "l": 5,
+     "gd": -4,
+     "pts": 14
+    },
+    {
+     "pos": 12,
      "team": "Moreirense",
      "p": 12,
      "w": 4,
@@ -32617,17 +32728,7 @@
      "pts": 14
     },
     {
-     "pos": 11,
-     "team": "Famalicão",
-     "p": 12,
-     "w": 3,
-     "d": 4,
-     "l": 5,
-     "gd": -3,
-     "pts": 13
-    },
-    {
-     "pos": 12,
+     "pos": 13,
      "team": "CD Nacional",
      "p": 13,
      "w": 4,
@@ -32637,37 +32738,37 @@
      "pts": 13
     },
     {
-     "pos": 13,
-     "team": "Amadora",
-     "p": 12,
-     "w": 2,
-     "d": 5,
-     "l": 5,
-     "gd": -5,
-     "pts": 11
-    },
-    {
      "pos": 14,
      "team": "Vitória SC",
-     "p": 12,
+     "p": 13,
      "w": 2,
-     "d": 4,
+     "d": 5,
      "l": 6,
      "gd": -1,
-     "pts": 10
+     "pts": 11
     },
     {
      "pos": 15,
      "team": "Casa Pia",
-     "p": 12,
+     "p": 13,
      "w": 2,
-     "d": 3,
+     "d": 4,
      "l": 7,
      "gd": -14,
-     "pts": 9
+     "pts": 10
     },
     {
      "pos": 16,
+     "team": "Rio Ave",
+     "p": 13,
+     "w": 2,
+     "d": 3,
+     "l": 8,
+     "gd": -15,
+     "pts": 9
+    },
+    {
+     "pos": 17,
      "team": "Marítimo",
      "p": 12,
      "w": 2,
@@ -32677,24 +32778,14 @@
      "pts": 8
     },
     {
-     "pos": 17,
-     "team": "Rio Ave",
-     "p": 12,
-     "w": 2,
-     "d": 2,
-     "l": 8,
-     "gd": -15,
-     "pts": 8
-    },
-    {
      "pos": 18,
      "team": "Estoril Praia",
-     "p": 11,
+     "p": 12,
      "w": 0,
-     "d": 2,
+     "d": 3,
      "l": 9,
      "gd": -17,
-     "pts": 2
+     "pts": 3
     }
    ],
    "crests": {
@@ -32702,19 +32793,19 @@
     "SL Benfica": "/crests/sl-benfica.png",
     "Sporting CP": "/crests/sporting-cp.png",
     "Santa Clara": "/crests/santa-clara.png",
-    "Gil Vicente": "/crests/gil-vicente.png",
     "Arouca": "/crests/arouca.png",
+    "Gil Vicente": "/crests/gil-vicente.png",
     "Braga": "/crests/braga.png",
     "Acad. Viseu": "/crests/acad-viseu.png",
-    "Alverca": "/crests/alverca.png",
-    "Moreirense": "/crests/moreirense.png",
     "Famalicão": "/crests/famalicao.png",
-    "CD Nacional": "/crests/cd-nacional.png",
+    "Alverca": "/crests/alverca.png",
     "Amadora": "/crests/amadora.png",
+    "Moreirense": "/crests/moreirense.png",
+    "CD Nacional": "/crests/cd-nacional.png",
     "Vitória SC": "/crests/vitoria-sc.png",
     "Casa Pia": "/crests/casa-pia.png",
-    "Marítimo": "/crests/maritimo.png",
     "Rio Ave": "/crests/rio-ave.png",
+    "Marítimo": "/crests/maritimo.png",
     "Estoril Praia": "/crests/estoril-praia.png"
    },
    "results": [
@@ -35615,27 +35706,6 @@
      "a": "Marítimo",
      "hs": 3,
      "as": 2
-    },
-    {
-     "d": "2026-12-05",
-     "h": "CD Nacional",
-     "a": "SL Benfica",
-     "hs": 0,
-     "as": 4
-    },
-    {
-     "d": "2026-12-05",
-     "h": "Santa Clara",
-     "a": "Porto",
-     "hs": 2,
-     "as": 2
-    },
-    {
-     "d": "2026-12-05",
-     "h": "Braga",
-     "a": "Arouca",
-     "hs": 3,
-     "as": 2
     }
    ],
    "scorers": [
@@ -35664,6 +35734,14 @@
      "played": 13
     },
     {
+     "name": "Georgios Koutsias",
+     "team": "Famalicão",
+     "goals": 7,
+     "assists": null,
+     "pens": 2,
+     "played": 13
+    },
+    {
      "name": "Gabriel Veiga",
      "team": "Porto",
      "goals": 7,
@@ -35688,14 +35766,6 @@
      "played": 13
     },
     {
-     "name": "Georgios Koutsias",
-     "team": "Famalicão",
-     "goals": 5,
-     "assists": null,
-     "pens": 1,
-     "played": 12
-    },
-    {
      "name": "Leandro Antonetti",
      "team": "Amadora",
      "goals": 5,
@@ -35717,7 +35787,7 @@
      "goals": 5,
      "assists": 1,
      "pens": null,
-     "played": 12
+     "played": 13
     },
     {
      "name": "Gonçalo Paciência",
