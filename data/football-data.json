@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T17:31:52+00:00",
+ "updated_at": "2026-12-08T05:19:49+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -4042,12 +4042,12 @@
     {
      "pos": 5,
      "team": "Sevilla FC",
-     "p": 14,
-     "w": 6,
+     "p": 15,
+     "w": 7,
      "d": 4,
      "l": 4,
-     "gd": 0,
-     "pts": 22
+     "gd": 5,
+     "pts": 25
     },
     {
      "pos": 6,
@@ -4192,11 +4192,11 @@
     {
      "pos": 20,
      "team": "Málaga",
-     "p": 14,
+     "p": 15,
      "w": 0,
      "d": 5,
-     "l": 9,
-     "gd": -16,
+     "l": 10,
+     "gd": -21,
      "pts": 5
     }
    ],
@@ -7932,6 +7932,13 @@
      "a": "Real Betis",
      "hs": 5,
      "as": 6
+    },
+    {
+     "d": "2026-12-07",
+     "h": "Sevilla FC",
+     "a": "Málaga",
+     "hs": 6,
+     "as": 1
     }
    ],
    "scorers": [
@@ -8029,7 +8036,7 @@
      "goals": 7,
      "assists": 1,
      "pens": null,
-     "played": 10
+     "played": 11
     },
     {
      "name": "Alejandro Grimaldo",
@@ -8175,11 +8182,11 @@
     {
      "pos": 12,
      "team": "Cagliari",
-     "p": 13,
+     "p": 14,
      "w": 5,
      "d": 1,
-     "l": 7,
-     "gd": -8,
+     "l": 8,
+     "gd": -10,
      "pts": 16
     },
     {
@@ -8215,26 +8222,26 @@
     {
      "pos": 16,
      "team": "Fiorentina",
-     "p": 13,
-     "w": 2,
+     "p": 14,
+     "w": 3,
      "d": 3,
      "l": 8,
-     "gd": -12,
-     "pts": 9
+     "gd": -10,
+     "pts": 12
     },
     {
      "pos": 17,
-     "team": "Sassuolo",
-     "p": 13,
-     "w": 2,
-     "d": 3,
-     "l": 8,
-     "gd": -15,
-     "pts": 9
+     "team": "Venezia FC",
+     "p": 14,
+     "w": 3,
+     "d": 1,
+     "l": 10,
+     "gd": -16,
+     "pts": 10
     },
     {
      "pos": 18,
-     "team": "Udinese",
+     "team": "Sassuolo",
      "p": 14,
      "w": 2,
      "d": 3,
@@ -8244,6 +8251,16 @@
     },
     {
      "pos": 19,
+     "team": "Udinese",
+     "p": 14,
+     "w": 2,
+     "d": 3,
+     "l": 9,
+     "gd": -16,
+     "pts": 9
+    },
+    {
+     "pos": 20,
      "team": "Parma",
      "p": 14,
      "w": 2,
@@ -8251,16 +8268,6 @@
      "l": 10,
      "gd": -16,
      "pts": 8
-    },
-    {
-     "pos": 20,
-     "team": "Venezia FC",
-     "p": 13,
-     "w": 2,
-     "d": 1,
-     "l": 10,
-     "gd": -17,
-     "pts": 7
     }
    ],
    "crests": {
@@ -8280,10 +8287,10 @@
     "Monza": "/crests/monza.png",
     "Lecce": "/crests/lecce.png",
     "Fiorentina": "/crests/fiorentina.png",
+    "Venezia FC": "/crests/venezia-fc.png",
     "Sassuolo": "/crests/sassuolo.png",
     "Udinese": "/crests/udinese.png",
-    "Parma": "/crests/parma.png",
-    "Venezia FC": "/crests/venezia-fc.png"
+    "Parma": "/crests/parma.png"
    },
    "results": [
     {
@@ -11911,6 +11918,20 @@
      "a": "Parma",
      "hs": 1,
      "as": 0
+    },
+    {
+     "d": "2026-12-07",
+     "h": "Venezia FC",
+     "a": "Sassuolo",
+     "hs": 2,
+     "as": 1
+    },
+    {
+     "d": "2026-12-07",
+     "h": "Fiorentina",
+     "a": "Cagliari",
+     "hs": 3,
+     "as": 1
     }
    ],
    "scorers": [
@@ -11995,6 +12016,14 @@
      "played": 13
     },
     {
+     "name": "Mateo Pellegrino",
+     "team": "Fiorentina",
+     "goals": 6,
+     "assists": null,
+     "pens": null,
+     "played": 14
+    },
+    {
      "name": "Tijjani Noslin",
      "team": "Lazio",
      "goals": 6,
@@ -12023,14 +12052,6 @@
      "team": "Roma",
      "goals": 5,
      "assists": 3,
-     "pens": null,
-     "played": 14
-    },
-    {
-     "name": "Rodrigo Mora",
-     "team": "Roma",
-     "goals": 5,
-     "assists": 1,
      "pens": null,
      "played": 14
     }
@@ -32745,6 +32766,16 @@
     },
     {
      "pos": 9,
+     "team": "Alverca",
+     "p": 13,
+     "w": 5,
+     "d": 3,
+     "l": 5,
+     "gd": 2,
+     "pts": 18
+    },
+    {
+     "pos": 10,
      "team": "Famalicão",
      "p": 13,
      "w": 4,
@@ -32752,16 +32783,6 @@
      "l": 5,
      "gd": -1,
      "pts": 16
-    },
-    {
-     "pos": 10,
-     "team": "Alverca",
-     "p": 12,
-     "w": 4,
-     "d": 3,
-     "l": 5,
-     "gd": 0,
-     "pts": 15
     },
     {
      "pos": 11,
@@ -32776,11 +32797,11 @@
     {
      "pos": 12,
      "team": "Moreirense",
-     "p": 12,
+     "p": 13,
      "w": 4,
      "d": 2,
-     "l": 6,
-     "gd": -7,
+     "l": 7,
+     "gd": -9,
      "pts": 14
     },
     {
@@ -32853,8 +32874,8 @@
     "Gil Vicente": "/crests/gil-vicente.png",
     "Braga": "/crests/braga.png",
     "Acad. Viseu": "/crests/acad-viseu.png",
-    "Famalicão": "/crests/famalicao.png",
     "Alverca": "/crests/alverca.png",
+    "Famalicão": "/crests/famalicao.png",
     "Amadora": "/crests/amadora.png",
     "Moreirense": "/crests/moreirense.png",
     "CD Nacional": "/crests/cd-nacional.png",
@@ -35811,6 +35832,13 @@
      "a": "Acad. Viseu",
      "hs": 3,
      "as": 1
+    },
+    {
+     "d": "2026-12-07",
+     "h": "Alverca",
+     "a": "Moreirense",
+     "hs": 4,
+     "as": 2
     }
    ],
    "scorers": [
@@ -35903,6 +35931,14 @@
      "played": 11
     },
     {
+     "name": "Dawda Camara",
+     "team": "Alverca",
+     "goals": 5,
+     "assists": null,
+     "pens": null,
+     "played": 9
+    },
+    {
      "name": "André Silva",
      "team": "Porto",
      "goals": 4,
@@ -35925,14 +35961,6 @@
      "assists": 1,
      "pens": null,
      "played": 12
-    },
-    {
-     "name": "Ianis Stoica",
-     "team": "Amadora",
-     "goals": 4,
-     "assists": 2,
-     "pens": 1,
-     "played": 13
     }
    ]
   },
