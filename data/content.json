@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T05:20:06+00:00",
+ "updated_at": "2026-12-08T17:07:00+00:00",
  "entries": {
   "match:corinthians-vs-remo": {
    "intro": "Corinthians host Remo in this Brasileirao fixture as clear favourites according to the market. The home side is priced at 1.55 with Matchbook, which translates to an implied probability of roughly 65%. Remo, meanwhile, are the outsiders at 7.8 on Betfair, implying only about 13% chance of an away win, while the draw sits at 4.3, or around 23%. That is a substantial gap in the prices and reflects strong market confidence in Corinthians. Rather than backing the match result, our model leans toward the goals market, recommending Under 2.5 goals at 1.93 with Matchbook, carrying a market-implied confidence of about 52%. It is worth noting the value edge here is marginally negative at -0.36%, so this is a close call rather than a standout opportunity in the Corinthians versus Remo clash.",
@@ -62597,6 +62597,38 @@
    "_usage": {
     "in": 1299,
     "out": 1245
+   }
+  },
+  "match:seoul-e-land-fc-vs-gwangju-fc": {
+   "intro": "Seoul E-Land FC host Gwangju FC in a K League 1 fixture where the betting market sees very little to separate the two sides. Pinnacle's best prices make Gwangju the narrow favourite at 2.64, with Seoul E-Land close behind at 2.70, and the draw available at 3.37. Converting those prices to implied probability puts Gwangju at roughly 38 percent, Seoul E-Land at about 37 percent, and the draw near 30 percent, a spread tight enough to call this a pick-em on paper. With no clear favourite emerging from the match-result market, our model instead looks to the goals market, flagging Over 2.5 goals at 1.97 as the recommended angle. That price implies just over 50 percent for the over, while the model's own confidence sits at 49 percent, producing a small negative edge rather than a standout value play.",
+   "key_factors": [
+    "Match-result odds are tightly bunched: Gwangju 2.64, Seoul E-Land 2.70, draw 3.37, implying probabilities of about 38 percent, 37 percent and 30 percent respectively.",
+    "The near-even split between the two teams' implied probabilities suggests the market gives no side a decisive edge in this K League 1 meeting.",
+    "The draw at 3.37 (about 30 percent implied) is not far below either team's own chances, reflecting how close the match-result market rates this contest.",
+    "The recommended Over 2.5 goals bet at 1.97 carries a -4.07 percent value edge versus the model's 49 percent confidence, meaning the price is slightly unfavourable rather than a genuine market inefficiency."
+   ],
+   "verdict": "The match-result market offers no standout favourite, with all three outcomes closely priced. The flagged Over 2.5 goals bet at 1.97 is the closest thing to a model lean here, though its negative value edge means it should be treated as a measured, not high-confidence, selection. Bankroll discipline is advised.",
+   "faq": [
+    {
+     "q": "Who is favourite in Seoul E-Land vs Gwangju FC?",
+     "a": "Gwangju FC are the narrow favourite at 2.64, with Seoul E-Land close behind at 2.70, meaning the market gives Gwangju only a slight edge of about one percentage point in implied probability."
+    },
+    {
+     "q": "What is the draw priced at for this K League 1 match?",
+     "a": "The draw is available at 3.37, which implies roughly a 30 percent chance, sitting fairly close to both teams' own implied probabilities given how tight the match-result market is."
+    },
+    {
+     "q": "Is there a value bet for this fixture?",
+     "a": "No match-result selection clears the value threshold in this data set. The model's recommended play is Over 2.5 goals at 1.97, though this actually carries a slightly negative edge of -4.07 percent rather than confirmed value."
+    }
+   ],
+   "_kind": "match",
+   "_model": "claude-sonnet-5",
+   "_hash": "281c6ec1e6eeccff",
+   "_generated_at": "2026-12-08T17:07:00+00:00",
+   "_usage": {
+    "in": 1290,
+    "out": 1162
    }
   }
  }
