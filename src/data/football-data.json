@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:06:43+00:00",
+ "updated_at": "2026-12-09T02:02:57+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -15485,7 +15485,7 @@
     "Lorient": "/crests/lorient.png",
     "RC Lens": "/crests/rc-lens.png",
     "Toulouse": "/crests/toulouse.png",
-    "Le Mans": "/crests/le-mans.png",
+    "Le Mans": "/crests/le-mans.svg",
     "Strasbourg": "/crests/strasbourg.png",
     "Auxerre": "/crests/auxerre.png",
     "Troyes": "/crests/troyes.png",
@@ -24252,25 +24252,35 @@
     {
      "pos": 1,
      "team": "Wolverhampton",
-     "p": 19,
-     "w": 11,
+     "p": 20,
+     "w": 12,
      "d": 5,
      "l": 3,
-     "gd": 15,
-     "pts": 38
+     "gd": 16,
+     "pts": 41
     },
     {
      "pos": 2,
-     "team": "West Brom",
-     "p": 19,
+     "team": "Middlesbrough",
+     "p": 20,
      "w": 11,
-     "d": 5,
+     "d": 6,
      "l": 3,
-     "gd": 13,
-     "pts": 38
+     "gd": 14,
+     "pts": 39
     },
     {
      "pos": 3,
+     "team": "West Brom",
+     "p": 20,
+     "w": 11,
+     "d": 6,
+     "l": 3,
+     "gd": 13,
+     "pts": 39
+    },
+    {
+     "pos": 4,
      "team": "Stoke",
      "p": 19,
      "w": 12,
@@ -24280,34 +24290,24 @@
      "pts": 38
     },
     {
-     "pos": 4,
-     "team": "Middlesbrough",
-     "p": 19,
-     "w": 10,
-     "d": 6,
-     "l": 3,
-     "gd": 12,
-     "pts": 36
-    },
-    {
      "pos": 5,
-     "team": "Swansea",
-     "p": 19,
-     "w": 10,
-     "d": 3,
-     "l": 6,
-     "gd": 8,
+     "team": "Birmingham",
+     "p": 20,
+     "w": 9,
+     "d": 6,
+     "l": 5,
+     "gd": 12,
      "pts": 33
     },
     {
      "pos": 6,
-     "team": "Birmingham",
-     "p": 19,
-     "w": 9,
-     "d": 5,
-     "l": 5,
-     "gd": 12,
-     "pts": 32
+     "team": "Swansea",
+     "p": 20,
+     "w": 10,
+     "d": 3,
+     "l": 7,
+     "gd": 7,
+     "pts": 33
     },
     {
      "pos": 7,
@@ -24321,66 +24321,76 @@
     },
     {
      "pos": 8,
-     "team": "QPR",
-     "p": 19,
+     "team": "Sheffield Utd",
+     "p": 20,
      "w": 7,
      "d": 8,
-     "l": 4,
+     "l": 5,
      "gd": 6,
      "pts": 29
     },
     {
      "pos": 9,
-     "team": "West Ham",
-     "p": 19,
+     "team": "QPR",
+     "p": 20,
      "w": 7,
-     "d": 7,
+     "d": 8,
      "l": 5,
-     "gd": 14,
-     "pts": 28
+     "gd": 5,
+     "pts": 29
     },
     {
      "pos": 10,
-     "team": "Sheffield Utd",
-     "p": 19,
+     "team": "Wrexham",
+     "p": 20,
      "w": 7,
-     "d": 7,
+     "d": 8,
      "l": 5,
-     "gd": 6,
-     "pts": 28
+     "gd": 2,
+     "pts": 29
     },
     {
      "pos": 11,
      "team": "Blackburn",
-     "p": 19,
+     "p": 20,
      "w": 8,
-     "d": 4,
+     "d": 5,
      "l": 7,
      "gd": -1,
-     "pts": 28
+     "pts": 29
     },
     {
      "pos": 12,
-     "team": "Norwich",
-     "p": 19,
-     "w": 8,
-     "d": 3,
-     "l": 8,
-     "gd": 9,
-     "pts": 27
+     "team": "West Ham",
+     "p": 20,
+     "w": 7,
+     "d": 7,
+     "l": 6,
+     "gd": 12,
+     "pts": 28
     },
     {
      "pos": 13,
-     "team": "Wrexham",
-     "p": 19,
-     "w": 6,
-     "d": 8,
-     "l": 5,
-     "gd": 0,
-     "pts": 26
+     "team": "Norwich",
+     "p": 20,
+     "w": 8,
+     "d": 4,
+     "l": 8,
+     "gd": 9,
+     "pts": 28
     },
     {
      "pos": 14,
+     "team": "Bolton",
+     "p": 20,
+     "w": 8,
+     "d": 3,
+     "l": 9,
+     "gd": -6,
+     "pts": 27
+    },
+    {
+     "pos": 15,
      "team": "Portsmouth",
      "p": 19,
      "w": 7,
@@ -24390,44 +24400,34 @@
      "pts": 26
     },
     {
-     "pos": 15,
-     "team": "Bolton",
-     "p": 19,
-     "w": 7,
-     "d": 3,
-     "l": 9,
-     "gd": -7,
-     "pts": 24
-    },
-    {
      "pos": 16,
      "team": "Charlton",
-     "p": 19,
+     "p": 20,
      "w": 6,
      "d": 5,
-     "l": 8,
-     "gd": -7,
+     "l": 9,
+     "gd": -9,
      "pts": 23
     },
     {
      "pos": 17,
      "team": "Millwall",
-     "p": 19,
+     "p": 20,
      "w": 6,
-     "d": 3,
+     "d": 4,
      "l": 10,
      "gd": -6,
-     "pts": 21
+     "pts": 22
     },
     {
      "pos": 18,
      "team": "Cardiff",
-     "p": 19,
+     "p": 20,
      "w": 5,
-     "d": 6,
+     "d": 7,
      "l": 8,
      "gd": -7,
-     "pts": 21
+     "pts": 22
     },
     {
      "pos": 19,
@@ -24442,12 +24442,12 @@
     {
      "pos": 20,
      "team": "Watford",
-     "p": 19,
+     "p": 20,
      "w": 4,
-     "d": 4,
+     "d": 5,
      "l": 11,
      "gd": -16,
-     "pts": 16
+     "pts": 17
     },
     {
      "pos": 21,
@@ -24492,20 +24492,20 @@
    ],
    "crests": {
     "Wolverhampton": "/crests/wolverhampton.png",
+    "Middlesbrough": "/crests/middlesbrough.png",
     "West Brom": "/crests/west-brom.png",
     "Stoke": "/crests/stoke.png",
-    "Middlesbrough": "/crests/middlesbrough.png",
-    "Swansea": "/crests/swansea.png",
     "Birmingham": "/crests/birmingham.png",
+    "Swansea": "/crests/swansea.png",
     "Southampton": "/crests/southampton.png",
-    "QPR": "/crests/qpr.png",
-    "West Ham": "/crests/west-ham.png",
     "Sheffield Utd": "/crests/sheffield-utd.png",
-    "Blackburn": "/crests/blackburn.png",
-    "Norwich": "/crests/norwich.png",
+    "QPR": "/crests/qpr.png",
     "Wrexham": "/crests/wrexham.png",
-    "Portsmouth": "/crests/portsmouth.png",
+    "Blackburn": "/crests/blackburn.png",
+    "West Ham": "/crests/west-ham.png",
+    "Norwich": "/crests/norwich.png",
     "Bolton": "/crests/bolton.png",
+    "Portsmouth": "/crests/portsmouth.png",
     "Charlton": "/crests/charlton.png",
     "Millwall": "/crests/millwall.png",
     "Cardiff": "/crests/cardiff.png",
@@ -29143,13 +29143,69 @@
      "a": "Preston NE",
      "hs": 1,
      "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Blackburn",
+     "a": "Norwich",
+     "hs": 2,
+     "as": 2
+    },
+    {
+     "d": "2026-12-08",
+     "h": "West Brom",
+     "a": "Cardiff",
+     "hs": 1,
+     "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Wrexham",
+     "a": "Charlton",
+     "hs": 2,
+     "as": 0
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Millwall",
+     "a": "Sheffield Utd",
+     "hs": 2,
+     "as": 2
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Swansea",
+     "a": "Bolton",
+     "hs": 1,
+     "as": 2
+    },
+    {
+     "d": "2026-12-08",
+     "h": "QPR",
+     "a": "Wolverhampton",
+     "hs": 0,
+     "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "West Ham",
+     "a": "Middlesbrough",
+     "hs": 0,
+     "as": 2
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Birmingham",
+     "a": "Watford",
+     "hs": 3,
+     "as": 3
     }
    ],
    "scorers": [
     {
      "name": "William Lankshear",
      "team": "Middlesbrough",
-     "goals": 15,
+     "goals": 16,
      "assists": null,
      "pens": null,
      "played": 7
@@ -29157,7 +29213,7 @@
     {
      "name": "Jack Moylan",
      "team": "Cardiff",
-     "goals": 12,
+     "goals": 13,
      "assists": 3,
      "pens": 3,
      "played": 9
@@ -29168,6 +29224,14 @@
      "goals": 11,
      "assists": 1,
      "pens": null,
+     "played": 7
+    },
+    {
+     "name": "August Priske",
+     "team": "Birmingham",
+     "goals": 9,
+     "assists": 1,
+     "pens": 1,
      "played": 7
     },
     {
@@ -29185,14 +29249,6 @@
      "assists": 1,
      "pens": null,
      "played": 4
-    },
-    {
-     "name": "August Priske",
-     "team": "Birmingham",
-     "goals": 8,
-     "assists": 1,
-     "pens": 1,
-     "played": 7
     },
     {
      "name": "Sam Dalby",
@@ -29251,20 +29307,20 @@
      "played": 9
     },
     {
+     "name": "Aune Heggebø",
+     "team": "West Brom",
+     "goals": 6,
+     "assists": 2,
+     "pens": 1,
+     "played": 6
+    },
+    {
      "name": "Yousef Salech",
      "team": "Cardiff",
      "goals": 6,
-     "assists": 1,
-     "pens": null,
-     "played": 7
-    },
-    {
-     "name": "Sydie Peck",
-     "team": "Sheffield Utd",
-     "goals": 6,
      "assists": 2,
      "pens": null,
-     "played": 8
+     "played": 7
     }
    ]
   },
@@ -38321,9 +38377,80 @@
      "a": "Fenerbahçe",
      "hs": 0,
      "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Villarreal",
+     "a": "Sabah FK",
+     "hs": 4,
+     "as": 2
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Viking",
+     "a": "Feyenoord",
+     "hs": 3,
+     "as": 2
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Barça",
+     "a": "Man City",
+     "hs": 2,
+     "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Aston Villa",
+     "a": "PSG",
+     "hs": 1,
+     "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Bayern",
+     "a": "Slavia Praha",
+     "hs": 3,
+     "as": 5
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Napoli",
+     "a": "Club Brugge",
+     "hs": 2,
+     "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Roma",
+     "a": "Sporting CP",
+     "hs": 0,
+     "as": 0
+    },
+    {
+     "d": "2026-12-08",
+     "h": "Man United",
+     "a": "RB Leipzig",
+     "hs": 1,
+     "as": 1
+    },
+    {
+     "d": "2026-12-08",
+     "h": "PAE AEK",
+     "a": "Galatasaray",
+     "hs": 3,
+     "as": 3
     }
    ],
    "scorers": [
+    {
+     "name": "Nicolo Tresoldi",
+     "team": "Club Brugge",
+     "goals": 6,
+     "assists": null,
+     "pens": 2,
+     "played": 6
+    },
     {
      "name": "Kylian Mbappé",
      "team": "Real Madrid",
@@ -38333,12 +38460,20 @@
      "played": 5
     },
     {
+     "name": "Erling Haaland",
+     "team": "Man City",
+     "goals": 6,
+     "assists": null,
+     "pens": null,
+     "played": 6
+    },
+    {
      "name": "Luis Suárez",
      "team": "Sporting CP",
      "goals": 6,
      "assists": null,
      "pens": 3,
-     "played": 5
+     "played": 6
     },
     {
      "name": "Anastasios Douvikas",
@@ -38349,16 +38484,8 @@
      "played": 5
     },
     {
-     "name": "Nicolo Tresoldi",
-     "team": "Club Brugge",
-     "goals": 5,
-     "assists": null,
-     "pens": 2,
-     "played": 5
-    },
-    {
-     "name": "Erling Haaland",
-     "team": "Man City",
+     "name": "Raphinha",
+     "team": "Barça",
      "goals": 5,
      "assists": null,
      "pens": null,
@@ -38370,7 +38497,7 @@
      "goals": 5,
      "assists": 2,
      "pens": 3,
-     "played": 5
+     "played": 6
     },
     {
      "name": "Sehrou Guirassy",
@@ -38379,14 +38506,6 @@
      "assists": null,
      "pens": 1,
      "played": 5
-    },
-    {
-     "name": "Raphinha",
-     "team": "Barça",
-     "goals": 4,
-     "assists": null,
-     "pens": null,
-     "played": 4
     },
     {
      "name": "Ermedin Demirovic",
@@ -38402,7 +38521,7 @@
      "goals": 4,
      "assists": 3,
      "pens": 1,
-     "played": 4
+     "played": 5
     },
     {
      "name": "Fabián Ruiz",
@@ -38426,15 +38545,15 @@
      "goals": 4,
      "assists": null,
      "pens": 2,
-     "played": 5
+     "played": 6
     },
     {
      "name": "Aleksey Batrakov",
      "team": "Galatasaray",
      "goals": 4,
-     "assists": null,
+     "assists": 2,
      "pens": null,
-     "played": 5
+     "played": 6
     },
     {
      "name": "Nicolas Jackson",
@@ -38442,7 +38561,7 @@
      "goals": 3,
      "assists": null,
      "pens": null,
-     "played": 5
+     "played": 6
     }
    ]
   }
