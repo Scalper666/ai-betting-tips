@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T19:22:23+00:00",
+ "updated_at": "2026-12-10T06:36:49+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -4051,6 +4051,16 @@
     },
     {
      "pos": 6,
+     "team": "Athletic",
+     "p": 15,
+     "w": 6,
+     "d": 5,
+     "l": 4,
+     "gd": 9,
+     "pts": 23
+    },
+    {
+     "pos": 7,
      "team": "Real Sociedad",
      "p": 16,
      "w": 7,
@@ -4060,22 +4070,12 @@
      "pts": 22
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "Villarreal",
      "p": 15,
      "w": 6,
      "d": 3,
      "l": 6,
-     "gd": 4,
-     "pts": 21
-    },
-    {
-     "pos": 8,
-     "team": "Athletic",
-     "p": 15,
-     "w": 5,
-     "d": 6,
-     "l": 4,
      "gd": 4,
      "pts": 21
     },
@@ -4101,16 +4101,6 @@
     },
     {
      "pos": 11,
-     "team": "Rayo Vallecano",
-     "p": 15,
-     "w": 5,
-     "d": 4,
-     "l": 6,
-     "gd": -5,
-     "pts": 19
-    },
-    {
-     "pos": 12,
      "team": "Osasuna",
      "p": 15,
      "w": 5,
@@ -4120,13 +4110,23 @@
      "pts": 19
     },
     {
-     "pos": 13,
+     "pos": 12,
      "team": "Deportivo",
      "p": 15,
      "w": 4,
      "d": 6,
      "l": 5,
      "gd": -4,
+     "pts": 18
+    },
+    {
+     "pos": 13,
+     "team": "Rayo Vallecano",
+     "p": 15,
+     "w": 5,
+     "d": 3,
+     "l": 7,
+     "gd": -10,
      "pts": 18
     },
     {
@@ -4206,14 +4206,14 @@
     "Atleti": "/crests/atleti.png",
     "Real Betis": "/crests/real-betis.png",
     "Sevilla FC": "/crests/sevilla-fc.png",
+    "Athletic": "/crests/athletic.png",
     "Real Sociedad": "/crests/real-sociedad.png",
     "Villarreal": "/crests/villarreal.png",
-    "Athletic": "/crests/athletic.png",
     "Alavés": "/crests/alaves.png",
     "Santander": "/crests/santander.png",
-    "Rayo Vallecano": "/crests/rayo-vallecano.png",
     "Osasuna": "/crests/osasuna.png",
     "Deportivo": "/crests/deportivo.png",
+    "Rayo Vallecano": "/crests/rayo-vallecano.png",
     "Espanyol": "/crests/espanyol.png",
     "Valencia": "/crests/valencia.png",
     "Celta": "/crests/celta.png",
@@ -7939,6 +7939,13 @@
      "a": "Málaga",
      "hs": 6,
      "as": 1
+    },
+    {
+     "d": "2026-12-09",
+     "h": "Rayo Vallecano",
+     "a": "Athletic",
+     "hs": 0,
+     "as": 5
     }
    ],
    "scorers": [
@@ -24282,11 +24289,11 @@
     {
      "pos": 4,
      "team": "Stoke",
-     "p": 19,
+     "p": 20,
      "w": 12,
      "d": 2,
-     "l": 5,
-     "gd": 8,
+     "l": 6,
+     "gd": 6,
      "pts": 38
     },
     {
@@ -24312,12 +24319,12 @@
     {
      "pos": 7,
      "team": "Southampton",
-     "p": 19,
+     "p": 20,
      "w": 10,
-     "d": 5,
+     "d": 6,
      "l": 4,
      "gd": 15,
-     "pts": 31
+     "pts": 32
     },
     {
      "pos": 8,
@@ -24351,6 +24358,16 @@
     },
     {
      "pos": 11,
+     "team": "Portsmouth",
+     "p": 20,
+     "w": 8,
+     "d": 5,
+     "l": 7,
+     "gd": 1,
+     "pts": 29
+    },
+    {
+     "pos": 12,
      "team": "Blackburn",
      "p": 20,
      "w": 8,
@@ -24360,7 +24377,7 @@
      "pts": 29
     },
     {
-     "pos": 12,
+     "pos": 13,
      "team": "West Ham",
      "p": 20,
      "w": 7,
@@ -24370,7 +24387,7 @@
      "pts": 28
     },
     {
-     "pos": 13,
+     "pos": 14,
      "team": "Norwich",
      "p": 20,
      "w": 8,
@@ -24380,7 +24397,7 @@
      "pts": 28
     },
     {
-     "pos": 14,
+     "pos": 15,
      "team": "Bolton",
      "p": 20,
      "w": 8,
@@ -24388,16 +24405,6 @@
      "l": 9,
      "gd": -6,
      "pts": 27
-    },
-    {
-     "pos": 15,
-     "team": "Portsmouth",
-     "p": 19,
-     "w": 7,
-     "d": 5,
-     "l": 7,
-     "gd": 0,
-     "pts": 26
     },
     {
      "pos": 16,
@@ -24431,16 +24438,26 @@
     },
     {
      "pos": 19,
-     "team": "Bristol City",
-     "p": 19,
+     "team": "Lincoln City",
+     "p": 20,
      "w": 5,
      "d": 4,
-     "l": 10,
-     "gd": -13,
+     "l": 11,
+     "gd": -15,
      "pts": 19
     },
     {
      "pos": 20,
+     "team": "Bristol City",
+     "p": 20,
+     "w": 5,
+     "d": 4,
+     "l": 11,
+     "gd": -16,
+     "pts": 19
+    },
+    {
+     "pos": 21,
      "team": "Watford",
      "p": 20,
      "w": 4,
@@ -24450,44 +24467,34 @@
      "pts": 17
     },
     {
-     "pos": 21,
-     "team": "Lincoln City",
-     "p": 19,
-     "w": 4,
-     "d": 4,
-     "l": 11,
-     "gd": -17,
+     "pos": 22,
+     "team": "Burnley",
+     "p": 20,
+     "w": 2,
+     "d": 10,
+     "l": 8,
+     "gd": -10,
      "pts": 16
     },
     {
-     "pos": 22,
-     "team": "Burnley",
-     "p": 19,
-     "w": 2,
-     "d": 9,
-     "l": 8,
-     "gd": -10,
+     "pos": 23,
+     "team": "Derby County",
+     "p": 20,
+     "w": 3,
+     "d": 6,
+     "l": 11,
+     "gd": -18,
      "pts": 15
     },
     {
-     "pos": 23,
+     "pos": 24,
      "team": "Preston NE",
-     "p": 19,
+     "p": 20,
      "w": 3,
      "d": 5,
-     "l": 11,
-     "gd": -13,
+     "l": 12,
+     "gd": -14,
      "pts": 14
-    },
-    {
-     "pos": 24,
-     "team": "Derby County",
-     "p": 19,
-     "w": 2,
-     "d": 6,
-     "l": 11,
-     "gd": -21,
-     "pts": 12
     }
    ],
    "crests": {
@@ -24501,20 +24508,20 @@
     "Sheffield Utd": "/crests/sheffield-utd.png",
     "QPR": "/crests/qpr.png",
     "Wrexham": "/crests/wrexham.png",
+    "Portsmouth": "/crests/portsmouth.png",
     "Blackburn": "/crests/blackburn.png",
     "West Ham": "/crests/west-ham.png",
     "Norwich": "/crests/norwich.png",
     "Bolton": "/crests/bolton.png",
-    "Portsmouth": "/crests/portsmouth.png",
     "Charlton": "/crests/charlton.png",
     "Millwall": "/crests/millwall.png",
     "Cardiff": "/crests/cardiff.png",
+    "Lincoln City": "/crests/lincoln-city.png",
     "Bristol City": "/crests/bristol-city.png",
     "Watford": "/crests/watford.png",
-    "Lincoln City": "/crests/lincoln-city.png",
     "Burnley": "/crests/burnley.png",
-    "Preston NE": "/crests/preston-ne.png",
-    "Derby County": "/crests/derby-county.png"
+    "Derby County": "/crests/derby-county.png",
+    "Preston NE": "/crests/preston-ne.png"
    },
    "results": [
     {
@@ -36027,22 +36034,22 @@
    "standings": [
     {
      "pos": 1,
+     "team": "Real Madrid",
+     "p": 6,
+     "w": 6,
+     "d": 0,
+     "l": 0,
+     "gd": 12,
+     "pts": 18
+    },
+    {
+     "pos": 2,
      "team": "Barça",
      "p": 6,
      "w": 5,
      "d": 0,
      "l": 1,
      "gd": 12,
-     "pts": 15
-    },
-    {
-     "pos": 2,
-     "team": "Real Madrid",
-     "p": 5,
-     "w": 5,
-     "d": 0,
-     "l": 0,
-     "gd": 10,
      "pts": 15
     },
     {
@@ -36058,42 +36065,42 @@
     {
      "pos": 4,
      "team": "Como 1907",
-     "p": 5,
+     "p": 6,
      "w": 4,
-     "d": 0,
+     "d": 1,
      "l": 1,
      "gd": 14,
-     "pts": 12
+     "pts": 13
     },
     {
      "pos": 5,
-     "team": "Liverpool",
-     "p": 5,
+     "team": "Real Betis",
+     "p": 6,
      "w": 4,
-     "d": 0,
+     "d": 1,
      "l": 1,
-     "gd": 7,
-     "pts": 12
+     "gd": 4,
+     "pts": 13
     },
     {
      "pos": 6,
-     "team": "Real Betis",
-     "p": 5,
+     "team": "Dortmund",
+     "p": 6,
      "w": 4,
-     "d": 0,
+     "d": 1,
      "l": 1,
-     "gd": 4,
-     "pts": 12
+     "gd": 3,
+     "pts": 13
     },
     {
      "pos": 7,
-     "team": "Arsenal",
-     "p": 5,
-     "w": 3,
-     "d": 2,
-     "l": 0,
-     "gd": 5,
-     "pts": 11
+     "team": "Liverpool",
+     "p": 6,
+     "w": 4,
+     "d": 0,
+     "l": 2,
+     "gd": 6,
+     "pts": 12
     },
     {
      "pos": 8,
@@ -36107,6 +36114,16 @@
     },
     {
      "pos": 9,
+     "team": "Arsenal",
+     "p": 6,
+     "w": 3,
+     "d": 2,
+     "l": 1,
+     "gd": 3,
+     "pts": 11
+    },
+    {
+     "pos": 10,
      "team": "Aston Villa",
      "p": 6,
      "w": 3,
@@ -36116,23 +36133,13 @@
      "pts": 10
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "Man City",
      "p": 6,
      "w": 3,
      "d": 1,
      "l": 2,
      "gd": 4,
-     "pts": 10
-    },
-    {
-     "pos": 11,
-     "team": "Dortmund",
-     "p": 5,
-     "w": 3,
-     "d": 1,
-     "l": 1,
-     "gd": 2,
      "pts": 10
     },
     {
@@ -36148,15 +36155,25 @@
     {
      "pos": 13,
      "team": "Inter",
-     "p": 5,
+     "p": 6,
      "w": 3,
      "d": 0,
-     "l": 2,
-     "gd": 4,
+     "l": 3,
+     "gd": 3,
      "pts": 9
     },
     {
      "pos": 14,
+     "team": "Porto",
+     "p": 6,
+     "w": 3,
+     "d": 0,
+     "l": 3,
+     "gd": 1,
+     "pts": 9
+    },
+    {
+     "pos": 15,
      "team": "Club Brugge",
      "p": 6,
      "w": 3,
@@ -36166,7 +36183,7 @@
      "pts": 9
     },
     {
-     "pos": 15,
+     "pos": 16,
      "team": "Villarreal",
      "p": 6,
      "w": 3,
@@ -36176,7 +36193,17 @@
      "pts": 9
     },
     {
-     "pos": 16,
+     "pos": 17,
+     "team": "Fenerbahçe",
+     "p": 6,
+     "w": 2,
+     "d": 3,
+     "l": 1,
+     "gd": -4,
+     "pts": 9
+    },
+    {
+     "pos": 18,
      "team": "Bayern",
      "p": 6,
      "w": 2,
@@ -36186,7 +36213,17 @@
      "pts": 8
     },
     {
-     "pos": 17,
+     "pos": 19,
+     "team": "Atleti",
+     "p": 6,
+     "w": 2,
+     "d": 2,
+     "l": 2,
+     "gd": 1,
+     "pts": 8
+    },
+    {
+     "pos": 20,
      "team": "Man United",
      "p": 6,
      "w": 2,
@@ -36196,37 +36233,37 @@
      "pts": 8
     },
     {
-     "pos": 18,
-     "team": "Fenerbahçe",
-     "p": 5,
-     "w": 2,
-     "d": 2,
-     "l": 1,
-     "gd": -4,
-     "pts": 8
-    },
-    {
-     "pos": 19,
-     "team": "Stuttgart",
-     "p": 5,
-     "w": 2,
-     "d": 1,
-     "l": 2,
-     "gd": 1,
-     "pts": 7
-    },
-    {
-     "pos": 20,
-     "team": "Atleti",
-     "p": 5,
-     "w": 2,
-     "d": 1,
-     "l": 2,
-     "gd": 1,
-     "pts": 7
-    },
-    {
      "pos": 21,
+     "team": "Shaktar",
+     "p": 6,
+     "w": 2,
+     "d": 1,
+     "l": 3,
+     "gd": 2,
+     "pts": 7
+    },
+    {
+     "pos": 22,
+     "team": "LASK",
+     "p": 6,
+     "w": 2,
+     "d": 1,
+     "l": 3,
+     "gd": 0,
+     "pts": 7
+    },
+    {
+     "pos": 23,
+     "team": "Stuttgart",
+     "p": 6,
+     "w": 2,
+     "d": 1,
+     "l": 3,
+     "gd": 0,
+     "pts": 7
+    },
+    {
+     "pos": 24,
      "team": "Viking",
      "p": 6,
      "w": 2,
@@ -36236,7 +36273,7 @@
      "pts": 7
     },
     {
-     "pos": 22,
+     "pos": 25,
      "team": "Napoli",
      "p": 6,
      "w": 2,
@@ -36246,7 +36283,7 @@
      "pts": 7
     },
     {
-     "pos": 23,
+     "pos": 26,
      "team": "RB Leipzig",
      "p": 6,
      "w": 2,
@@ -36256,17 +36293,27 @@
      "pts": 7
     },
     {
-     "pos": 24,
-     "team": "Bodø/Glimt",
-     "p": 5,
+     "pos": 27,
+     "team": "Lille",
+     "p": 6,
      "w": 2,
      "d": 1,
-     "l": 2,
+     "l": 3,
      "gd": -4,
      "pts": 7
     },
     {
-     "pos": 25,
+     "pos": 28,
+     "team": "Bodø/Glimt",
+     "p": 6,
+     "w": 2,
+     "d": 1,
+     "l": 3,
+     "gd": -8,
+     "pts": 7
+    },
+    {
+     "pos": 29,
      "team": "Roma",
      "p": 6,
      "w": 1,
@@ -36276,37 +36323,27 @@
      "pts": 6
     },
     {
-     "pos": 26,
-     "team": "LASK",
-     "p": 5,
+     "pos": 30,
+     "team": "RC Lens",
+     "p": 6,
      "w": 2,
      "d": 0,
-     "l": 3,
-     "gd": 0,
+     "l": 4,
+     "gd": -10,
      "pts": 6
     },
     {
-     "pos": 27,
-     "team": "Porto",
-     "p": 5,
-     "w": 2,
-     "d": 0,
-     "l": 3,
-     "gd": 0,
-     "pts": 6
-    },
-    {
-     "pos": 28,
-     "team": "Shaktar",
-     "p": 5,
+     "pos": 31,
+     "team": "PSV",
+     "p": 6,
      "w": 1,
-     "d": 1,
+     "d": 2,
      "l": 3,
-     "gd": -1,
-     "pts": 4
+     "gd": -5,
+     "pts": 5
     },
     {
-     "pos": 29,
+     "pos": 32,
      "team": "Slavia Praha",
      "p": 6,
      "w": 1,
@@ -36316,27 +36353,7 @@
      "pts": 4
     },
     {
-     "pos": 30,
-     "team": "Lille",
-     "p": 5,
-     "w": 1,
-     "d": 1,
-     "l": 3,
-     "gd": -5,
-     "pts": 4
-    },
-    {
-     "pos": 31,
-     "team": "PSV",
-     "p": 5,
-     "w": 1,
-     "d": 1,
-     "l": 3,
-     "gd": -5,
-     "pts": 4
-    },
-    {
-     "pos": 32,
+     "pos": 33,
      "team": "PAE AEK",
      "p": 6,
      "w": 1,
@@ -36346,7 +36363,7 @@
      "pts": 4
     },
     {
-     "pos": 33,
+     "pos": 34,
      "team": "Feyenoord",
      "p": 6,
      "w": 1,
@@ -36356,7 +36373,7 @@
      "pts": 3
     },
     {
-     "pos": 34,
+     "pos": 35,
      "team": "Sabah FK",
      "p": 6,
      "w": 1,
@@ -36366,62 +36383,52 @@
      "pts": 3
     },
     {
-     "pos": 35,
-     "team": "RC Lens",
-     "p": 5,
-     "w": 1,
-     "d": 0,
-     "l": 4,
-     "gd": -14,
-     "pts": 3
-    },
-    {
      "pos": 36,
      "team": "Sl. Bratislava",
-     "p": 5,
+     "p": 6,
      "w": 0,
      "d": 0,
-     "l": 5,
-     "gd": -18,
+     "l": 6,
+     "gd": -21,
      "pts": 0
     }
    ],
    "crests": {
-    "Barça": "/crests/barca.png",
     "Real Madrid": "/crests/real-madrid.png",
+    "Barça": "/crests/barca.png",
     "PSG": "/crests/psg.png",
     "Como 1907": "/crests/como-1907.png",
-    "Liverpool": "/crests/liverpool.png",
     "Real Betis": "/crests/real-betis.png",
-    "Arsenal": "/crests/arsenal.png",
+    "Dortmund": "/crests/dortmund.png",
+    "Liverpool": "/crests/liverpool.png",
     "Sporting CP": "/crests/sporting-cp.png",
+    "Arsenal": "/crests/arsenal.png",
     "Aston Villa": "/crests/aston-villa.png",
     "Man City": "/crests/man-city.png",
-    "Dortmund": "/crests/dortmund.png",
     "Galatasaray": "/crests/galatasaray.png",
     "Inter": "/crests/inter.png",
+    "Porto": "/crests/porto.png",
     "Club Brugge": "/crests/club-brugge.png",
     "Villarreal": "/crests/villarreal.png",
-    "Bayern": "/crests/bayern.png",
-    "Man United": "/crests/man-united.png",
     "Fenerbahçe": "/crests/fenerbahce.png",
-    "Stuttgart": "/crests/stuttgart.png",
+    "Bayern": "/crests/bayern.png",
     "Atleti": "/crests/atleti.png",
+    "Man United": "/crests/man-united.png",
+    "Shaktar": "/crests/shaktar.png",
+    "LASK": "/crests/lask.png",
+    "Stuttgart": "/crests/stuttgart.png",
     "Viking": "/crests/viking.png",
     "Napoli": "/crests/napoli.png",
     "RB Leipzig": "/crests/rb-leipzig.png",
+    "Lille": "/crests/lille.png",
     "Bodø/Glimt": "/crests/bod-glimt.png",
     "Roma": "/crests/roma.png",
-    "LASK": "/crests/lask.png",
-    "Porto": "/crests/porto.png",
-    "Shaktar": "/crests/shaktar.png",
-    "Slavia Praha": "/crests/slavia-praha.png",
-    "Lille": "/crests/lille.png",
+    "RC Lens": "/crests/rc-lens.png",
     "PSV": "/crests/psv.png",
+    "Slavia Praha": "/crests/slavia-praha.png",
     "PAE AEK": "/crests/pae-aek.png",
     "Feyenoord": "/crests/feyenoord.png",
     "Sabah FK": "/crests/sabah-fk.png",
-    "RC Lens": "/crests/rc-lens.png",
     "Sl. Bratislava": "/crests/sl-bratislava.png"
    },
    "results": [
@@ -38444,19 +38451,19 @@
    ],
    "scorers": [
     {
+     "name": "Kylian Mbappé",
+     "team": "Real Madrid",
+     "goals": 8,
+     "assists": 2,
+     "pens": null,
+     "played": 6
+    },
+    {
      "name": "Nicolo Tresoldi",
      "team": "Club Brugge",
      "goals": 6,
      "assists": null,
      "pens": 2,
-     "played": 6
-    },
-    {
-     "name": "Kylian Mbappé",
-     "team": "Real Madrid",
-     "goals": 6,
-     "assists": 2,
-     "pens": null,
      "played": 6
     },
     {
@@ -38484,6 +38491,14 @@
      "played": 6
     },
     {
+     "name": "Sehrou Guirassy",
+     "team": "Dortmund",
+     "goals": 5,
+     "assists": null,
+     "pens": 2,
+     "played": 6
+    },
+    {
      "name": "Raphinha",
      "team": "Barça",
      "goals": 5,
@@ -38497,14 +38512,6 @@
      "goals": 5,
      "assists": 2,
      "pens": 3,
-     "played": 6
-    },
-    {
-     "name": "Sehrou Guirassy",
-     "team": "Dortmund",
-     "goals": 4,
-     "assists": null,
-     "pens": 1,
      "played": 6
     },
     {
