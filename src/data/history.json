@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T20:58:19.353515+00:00",
+  "updated_at": "2026-12-13T06:31:15.001487+00:00",
   "tips": {
     "mock_0|Home total over 1.5": {
       "key": "mock_0|Home total over 1.5",
@@ -42996,10 +42996,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-11-29T22:45:32.698664+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "lost",
+      "profit": -1.0,
+      "settled_at": "2026-12-13T06:31:14.949953+00:00",
+      "score": "0-1",
+      "close_odds": 1.85,
+      "clv_pct": 0.54
     },
     "3403ebd7d24ba00a0205b0cca08611cf|Under 2.25 goals": {
       "key": "3403ebd7d24ba00a0205b0cca08611cf|Under 2.25 goals",
@@ -44317,10 +44319,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-12T20:58:18.576398+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "won",
+      "profit": 0.57,
+      "settled_at": "2026-12-13T06:31:14.949953+00:00",
+      "score": "1-2",
+      "close_odds": 2.85,
+      "clv_pct": -44.91
     },
     "2b8890e5bd604e0c0a81a306d2e26db5|Under 2.5 goals": {
       "key": "2b8890e5bd604e0c0a81a306d2e26db5|Under 2.5 goals",
@@ -44342,10 +44346,10 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-12T20:58:18.576398+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "lost",
+      "profit": -1.0,
+      "settled_at": "2026-12-13T06:31:14.949953+00:00",
+      "score": "2-1"
     },
     "db105e76eb13ff904ca46ec5c40a3edf|Under 3.5 goals": {
       "key": "db105e76eb13ff904ca46ec5c40a3edf|Under 3.5 goals",
@@ -44367,6 +44371,31 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-12T20:58:18.576398+00:00",
+      "status": "pending",
+      "profit": null,
+      "settled_at": null,
+      "score": null
+    },
+    "66284619d2539becc21eabc92bcfdc67|Under 2.5 goals": {
+      "key": "66284619d2539becc21eabc92bcfdc67|Under 2.5 goals",
+      "event_id": "66284619d2539becc21eabc92bcfdc67",
+      "sport_key": "soccer_epl",
+      "league": "Premier League",
+      "home": "Leeds United",
+      "away": "Fulham",
+      "kickoff": "2026-12-19T15:00:00Z",
+      "market": "Under 2.5 goals",
+      "type": "totals",
+      "side": "Under",
+      "point": 2.5,
+      "outcome": null,
+      "odds": 1.91,
+      "confidence": 55,
+      "edge_pct": 5.66,
+      "bookmaker": "1xBet",
+      "basis": "model+market",
+      "model": "v3",
+      "published_at": "2026-12-13T06:31:13.202962+00:00",
       "status": "pending",
       "profit": null,
       "settled_at": null,
