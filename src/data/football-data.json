@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T06:40:17+00:00",
+ "updated_at": "2026-12-14T23:15:19+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -58,7 +58,7 @@
     },
     {
      "pos": 6,
-     "team": "Leeds United",
+     "team": "Hull City",
      "p": 15,
      "w": 6,
      "d": 6,
@@ -68,6 +68,16 @@
     },
     {
      "pos": 7,
+     "team": "Leeds United",
+     "p": 15,
+     "w": 6,
+     "d": 6,
+     "l": 3,
+     "gd": 7,
+     "pts": 24
+    },
+    {
+     "pos": 8,
      "team": "Chelsea",
      "p": 15,
      "w": 7,
@@ -77,7 +87,7 @@
      "pts": 23
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Aston Villa",
      "p": 15,
      "w": 5,
@@ -87,7 +97,7 @@
      "pts": 22
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Newcastle",
      "p": 15,
      "w": 6,
@@ -97,7 +107,7 @@
      "pts": 22
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "Bournemouth",
      "p": 15,
      "w": 6,
@@ -107,23 +117,13 @@
      "pts": 22
     },
     {
-     "pos": 11,
-     "team": "Hull City",
-     "p": 14,
-     "w": 5,
-     "d": 6,
-     "l": 3,
-     "gd": 5,
-     "pts": 21
-    },
-    {
      "pos": 12,
      "team": "Tottenham",
-     "p": 14,
+     "p": 15,
      "w": 5,
      "d": 5,
-     "l": 4,
-     "gd": 3,
+     "l": 5,
+     "gd": 1,
      "pts": 20
     },
     {
@@ -213,12 +213,12 @@
     "Brighton Hove": "/crests/brighton-hove.png",
     "Liverpool": "/crests/liverpool.png",
     "Brentford": "/crests/brentford.png",
+    "Hull City": "/crests/hull-city.png",
     "Leeds United": "/crests/leeds-united.png",
     "Chelsea": "/crests/chelsea.png",
     "Aston Villa": "/crests/aston-villa.png",
     "Newcastle": "/crests/newcastle.png",
     "Bournemouth": "/crests/bournemouth.png",
-    "Hull City": "/crests/hull-city.png",
     "Tottenham": "/crests/tottenham.png",
     "Everton": "/crests/everton.png",
     "Nottingham": "/crests/nottingham.png",
@@ -3932,6 +3932,13 @@
      "a": "Man United",
      "hs": 2,
      "as": 1
+    },
+    {
+     "d": "2026-12-14",
+     "h": "Hull City",
+     "a": "Tottenham",
+     "hs": 2,
+     "as": 0
     }
    ],
    "scorers": [
@@ -3976,6 +3983,14 @@
      "played": 15
     },
     {
+     "name": "Oliver McBurnie",
+     "team": "Hull City",
+     "goals": 7,
+     "assists": 3,
+     "pens": 3,
+     "played": 14
+    },
+    {
      "name": "Marcus Tavernier",
      "team": "Bournemouth",
      "goals": 6,
@@ -4014,14 +4029,6 @@
      "assists": 5,
      "pens": null,
      "played": 15
-    },
-    {
-     "name": "Oliver McBurnie",
-     "team": "Hull City",
-     "goals": 6,
-     "assists": 3,
-     "pens": 2,
-     "played": 13
     },
     {
      "name": "Kai Havertz",
@@ -4184,6 +4191,16 @@
     },
     {
      "pos": 13,
+     "team": "Espanyol",
+     "p": 16,
+     "w": 4,
+     "d": 6,
+     "l": 6,
+     "gd": 0,
+     "pts": 18
+    },
+    {
+     "pos": 14,
      "team": "Rayo Vallecano",
      "p": 16,
      "w": 5,
@@ -4191,16 +4208,6 @@
      "l": 8,
      "gd": -12,
      "pts": 18
-    },
-    {
-     "pos": 14,
-     "team": "Espanyol",
-     "p": 15,
-     "w": 4,
-     "d": 5,
-     "l": 6,
-     "gd": 0,
-     "pts": 17
     },
     {
      "pos": 15,
@@ -4215,12 +4222,12 @@
     {
      "pos": 16,
      "team": "Celta",
-     "p": 15,
+     "p": 16,
      "w": 2,
-     "d": 7,
+     "d": 8,
      "l": 6,
      "gd": -5,
-     "pts": 13
+     "pts": 14
     },
     {
      "pos": 17,
@@ -4276,8 +4283,8 @@
     "Santander": "/crests/santander.png",
     "Deportivo": "/crests/deportivo.png",
     "Osasuna": "/crests/osasuna.png",
-    "Rayo Vallecano": "/crests/rayo-vallecano.png",
     "Espanyol": "/crests/espanyol.png",
+    "Rayo Vallecano": "/crests/rayo-vallecano.png",
     "Valencia": "/crests/valencia.png",
     "Celta": "/crests/celta.png",
     "Levante": "/crests/levante.png",
@@ -8072,6 +8079,13 @@
      "a": "Osasuna",
      "hs": 5,
      "as": 0
+    },
+    {
+     "d": "2026-12-14",
+     "h": "Espanyol",
+     "a": "Celta",
+     "hs": 1,
+     "as": 1
     }
    ],
    "scorers": [
@@ -8127,9 +8141,9 @@
      "name": "Roberto Fernández",
      "team": "Espanyol",
      "goals": 8,
-     "assists": null,
+     "assists": 1,
      "pens": null,
-     "played": 15
+     "played": 16
     },
     {
      "name": "Alejandro Grimaldo",
@@ -8265,11 +8279,11 @@
     {
      "pos": 7,
      "team": "Juventus",
-     "p": 14,
+     "p": 15,
      "w": 7,
      "d": 3,
-     "l": 4,
-     "gd": 8,
+     "l": 5,
+     "gd": 7,
      "pts": 24
     },
     {
@@ -8284,6 +8298,16 @@
     },
     {
      "pos": 9,
+     "team": "Atalanta",
+     "p": 15,
+     "w": 6,
+     "d": 4,
+     "l": 5,
+     "gd": 1,
+     "pts": 22
+    },
+    {
+     "pos": 10,
      "team": "Napoli",
      "p": 15,
      "w": 5,
@@ -8293,23 +8317,13 @@
      "pts": 20
     },
     {
-     "pos": 10,
-     "team": "Atalanta",
-     "p": 14,
-     "w": 5,
-     "d": 4,
-     "l": 5,
-     "gd": -2,
-     "pts": 19
-    },
-    {
      "pos": 11,
      "team": "Genoa",
-     "p": 14,
+     "p": 15,
      "w": 5,
      "d": 2,
-     "l": 7,
-     "gd": -7,
+     "l": 8,
+     "gd": -10,
      "pts": 17
     },
     {
@@ -8335,12 +8349,12 @@
     {
      "pos": 14,
      "team": "Monza",
-     "p": 14,
-     "w": 4,
+     "p": 15,
+     "w": 5,
      "d": 1,
      "l": 9,
-     "gd": -7,
-     "pts": 13
+     "gd": -6,
+     "pts": 16
     },
     {
      "pos": 15,
@@ -8412,8 +8426,8 @@
     "Frosinone": "/crests/frosinone.png",
     "Juventus": "/crests/juventus.png",
     "Bologna": "/crests/bologna.png",
-    "Napoli": "/crests/napoli.png",
     "Atalanta": "/crests/atalanta.png",
+    "Napoli": "/crests/napoli.png",
     "Genoa": "/crests/genoa.png",
     "Cagliari": "/crests/cagliari.png",
     "Torino": "/crests/torino.png",
@@ -12121,6 +12135,20 @@
      "a": "Milan",
      "hs": 1,
      "as": 1
+    },
+    {
+     "d": "2026-12-14",
+     "h": "Atalanta",
+     "a": "Genoa",
+     "hs": 3,
+     "as": 0
+    },
+    {
+     "d": "2026-12-14",
+     "h": "Juventus",
+     "a": "Monza",
+     "hs": 1,
+     "as": 2
     }
    ],
    "scorers": [
@@ -12138,15 +12166,15 @@
      "goals": 12,
      "assists": 1,
      "pens": 3,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Nikola Krstović",
      "team": "Atalanta",
-     "goals": 9,
+     "goals": 10,
      "assists": 2,
      "pens": null,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Marcus Thuram-Ulien",
@@ -12226,7 +12254,7 @@
      "goals": 6,
      "assists": 1,
      "pens": null,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Mateo Pellegrino",
@@ -33236,12 +33264,12 @@
     {
      "pos": 2,
      "team": "SL Benfica",
-     "p": 13,
-     "w": 11,
+     "p": 14,
+     "w": 12,
      "d": 1,
      "l": 1,
-     "gd": 28,
-     "pts": 34
+     "gd": 29,
+     "pts": 37
     },
     {
      "pos": 3,
@@ -33276,11 +33304,11 @@
     {
      "pos": 6,
      "team": "Braga",
-     "p": 13,
+     "p": 14,
      "w": 6,
      "d": 3,
-     "l": 4,
-     "gd": 3,
+     "l": 5,
+     "gd": 2,
      "pts": 21
     },
     {
@@ -36443,7 +36471,7 @@
      "goals": 16,
      "assists": 4,
      "pens": 4,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Luis Suárez",
@@ -36467,7 +36495,7 @@
      "goals": 8,
      "assists": 4,
      "pens": null,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Barbero",
@@ -36489,6 +36517,14 @@
      "name": "Borja Sainz",
      "team": "Porto",
      "goals": 7,
+     "assists": 2,
+     "pens": null,
+     "played": 14
+    },
+    {
+     "name": "Pau Victor Delgado",
+     "team": "Braga",
+     "goals": 6,
      "assists": 2,
      "pens": null,
      "played": 14
@@ -36516,14 +36552,6 @@
      "assists": 1,
      "pens": null,
      "played": 14
-    },
-    {
-     "name": "Pau Victor Delgado",
-     "team": "Braga",
-     "goals": 5,
-     "assists": 2,
-     "pens": null,
-     "played": 13
     },
     {
      "name": "André Clovis",
