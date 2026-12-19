@@ -192,7 +192,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
    ever sit underneath it and no JS has to measure anything. Dismissible for
    the session; the permanent copy lives in the footer. z-index between the
    sticky header (80) and the mobile-nav overlay (190). */
-.ai-bar{position:sticky;bottom:0;z-index:120;display:flex;align-items:center;gap:10px;
+.btm-dock{position:sticky;bottom:0;z-index:120}
+.ai-bar{display:flex;align-items:center;gap:10px;
   background:var(--surface-2);border-top:1px solid var(--border-2);color:var(--text-mute);
   font-size:11px;line-height:1.5;padding:7px 12px max(7px,env(safe-area-inset-bottom)) 16px;
   box-shadow:0 -6px 24px rgba(0,0,0,.18)}
@@ -1450,3 +1451,24 @@ select.cal-sel:focus{outline:none;border-color:var(--mint)}
   /* the long line may wrap on a phone rather than lose its ending */
   .bx-wide .bx-t>span{white-space:normal;overflow:visible}
 }
+
+/* Phones: the button leaves the top of the page and rides the bottom dock
+   (.btm-dock in Base.astro), above the legal note. One more copy lives in the
+   burger menu. */
+.bx-dockbar{display:none}
+@media (max-width:640px){
+  .bx-row{display:none}
+  .bx-dockbar{display:block;padding:6px 10px;background:var(--hdr-bg);
+    backdrop-filter:blur(14px);border-top:1px solid var(--border)}
+  .bx-dockbar .bx-wide{justify-content:flex-start;padding:6px 10px 6px 8px;border-radius:10px}
+  .bx-dockbar .bx-t{flex:1}
+  .bx-dockbar .bx-t>span{white-space:normal;overflow:visible}
+  /* note dismissed: the button is now the bottom edge, so it owns the inset */
+  :root[data-ainote="off"] .bx-dockbar{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+}
+/* burger menu copy: .mobile-nav a would otherwise restyle it as a plain link */
+.mobile-nav a.bx-menu{display:flex;padding:9px 12px 9px 10px;margin:0 0 14px;border-radius:12px;
+  color:var(--bx-ink);font-size:inherit}
+.mobile-nav a.bx-menu:hover{background:linear-gradient(135deg,var(--bx-a),var(--bx-b));color:var(--bx-ink)}
+.bx-menu .bx-t{flex:1}
+.bx-menu .bx-t>span{white-space:normal;overflow:visible}

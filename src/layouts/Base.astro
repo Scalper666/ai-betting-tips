@@ -2,6 +2,7 @@
 import '../styles/app.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BingxCta from '../components/BingxCta.astro';
 import { langsFor, homePath, t } from '../i18n/index.js';
 import { SHOW_OPERATORS } from '../lib/operators.js';
 
@@ -162,9 +163,15 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
        session-scoped on purpose: one click hides it for the whole visit, a
        fresh visit shows it again — a warning that can be switched off forever
        stops being a warning. The permanent copy stays in the footer. -->
-  <div class="ai-bar" id="aiBar" role="note">
-    <span class="ai-bar-txt">{t(lang, 'top.aiNote')}</span>
-    <button class="ai-bar-x" id="aiBarX" aria-label={t(lang, 'top.aiNoteClose')}>✕</button>
+  <!-- .btm-dock does the sticking for both children. On phones it also
+       carries the BingX partner button (hidden above 640px, where the button
+       sits in or under the header instead). -->
+  <div class="btm-dock">
+    <div class="bx-dockbar"><BingxCta lang={lang} variant="wide" /></div>
+    <div class="ai-bar" id="aiBar" role="note">
+      <span class="ai-bar-txt">{t(lang, 'top.aiNote')}</span>
+      <button class="ai-bar-x" id="aiBarX" aria-label={t(lang, 'top.aiNoteClose')}>✕</button>
+    </div>
   </div>
   <script is:inline>
     (function () {
@@ -172,6 +179,8 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
       if (!bar) return;
       document.getElementById('aiBarX').addEventListener('click', function () {
         try { sessionStorage.setItem('abt-ainote', 'off'); } catch (e) {}
+        // the attribute lets the partner button take over the safe-area padding
+        document.documentElement.setAttribute('data-ainote', 'off');
         bar.remove();
       });
     })();
@@ -180,6 +189,7 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
   <div class="mn-back" id="mnBack"></div>
   <nav class="mobile-nav" id="mobileNav">
     <div class="mn-top"><span class="logo"><span class="name">AI <em>Betting</em> Tips</span></span><span class="mn-close" id="mnClose">✕</span></div>
+    <BingxCta lang={lang} variant="menu" />
     <a href="/screener">🔍 AI Screener</a>
     <a href="/predictions">⚽ Predictions</a>
     <a href="/predictions/today">🏆 Today's Tips</a>

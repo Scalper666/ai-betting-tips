@@ -2,11 +2,13 @@
 import { t } from '../i18n/index.js';
 
 // Partner button for the BingX crypto exchange (affiliate link, so the anchor
-// carries rel="sponsored"). Rendered twice by the header:
-//   variant="inline" - right of the logo, wide desktop only;
-//   variant="wide"   - a full-width row under the header on phones, tablets
-//                      and narrow laptops, where the bar has no room for it.
-// CSS shows exactly one of the two at any width.
+// carries rel="sponsored"). Variants, all the same markup:
+//   "inline" - right of the logo, wide desktop only (Header);
+//   "wide"   - full-width: the row under the header on tablets and narrow
+//              laptops (Header), and the bottom dock on phones (Base);
+//   "menu"   - top of the burger menu (Base).
+// CSS decides which copies show at a given width. functions/_middleware.js
+// strips every copy (selector a.bx) for the countries in NO_CRYPTO_AD.
 const { lang = 'en', variant = 'inline' } = Astro.props;
 const BX_URL = 'https://bingx.com/partner/aibettingtips/4ULABp';
 const l1 = t(lang, 'promo.bx1');

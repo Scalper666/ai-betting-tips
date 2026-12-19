@@ -91,7 +91,10 @@ This service is not available in your country due to local regulations on bettin
   if (country && NO_CRYPTO_AD.has(country) && res.body
       && (res.headers.get('content-type') || '').includes('text/html')) {
     const drop = { element(el) { el.remove(); } };
-    return new HTMLRewriter().on('a.bx-inline', drop).on('div.bx-row', drop).transform(res);
+    // every copy of the button (header, row under it, bottom dock, burger
+    // menu) and the two wrappers that would otherwise leave an empty strip
+    return new HTMLRewriter().on('a.bx', drop).on('div.bx-row', drop)
+      .on('div.bx-dockbar', drop).transform(res);
   }
   return res;
 }
