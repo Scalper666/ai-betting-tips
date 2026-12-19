@@ -4,6 +4,7 @@ import predictions from '../data/predictions.json';
 import { slugify } from '../lib/utils.js';
 import { SHOW_OPERATORS } from '../lib/operators.js';
 import { NAV_TOOLS } from '../lib/navTools.js';
+import BingxCta from './BingxCta.astro';
 
 const { active = '', lang = 'en', i18nPath = null, langs: langsProp = null } = Astro.props;
 // top live leagues for the nav — hardcoded links 404 when a league leaves the feed
@@ -25,6 +26,7 @@ const langs = langsProp ?? (i18nPath ? langsFor(i18nPath) : ['en', ...langsFor('
       <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#fff"/><path d="M12 8.1l3 2.2-1.15 3.5h-3.7L9 10.3z" fill="#0b0e11"/><g stroke="#0b0e11" stroke-width="1.5" stroke-linecap="round"><path d="M12 8.1V4.6M15 10.3l3.3-1.1M13.85 13.8l2.05 2.85M10.15 13.8L8.1 16.65M9 10.3L5.7 9.2"/></g><circle cx="12" cy="12" r="9.5" stroke="#0b0e11" stroke-width="1.6"/></svg></span>
       <span class="name">AI <em>Betting</em> Tips</span>
     </a>
+    <BingxCta lang={lang} variant="inline" />
     <nav class="nav">
       <div class={`nav-item${is('predictions')}`}><button>{T('nav.predictions')} <span class="caret">▼</span></button>
         <div class="dropdown">
@@ -113,3 +115,5 @@ const langs = langsProp ?? (i18nPath ? langsFor(i18nPath) : ['en', ...langsFor('
     </div>
   </div>
 </header>
+{/* same partner button as a full-width row where the bar has no room */}
+<div class="bx-row"><div class="container"><BingxCta lang={lang} variant="wide" /></div></div>

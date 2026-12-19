@@ -601,6 +601,8 @@ export const SW = {
   "pd.promoP": "Odds sawa pamoja na marujizio ya wakubwa wa kumata bahati yameondolewa, kisha thamani = bei nzuri × uwezekano wa haki.",
   "pd.records": "Rekodi ya mtindo",
   "pd.title": "Utabiri wa Mpira & Vidokezo vya Kumata Bahati Bure — AI Betting Tips",
+  "promo.bx1": "Fanya biashara ya crypto kwenye BingX",
+  "promo.bx2": "pata punguzo la hadi -60% kwenye ada za biashara",
   "row.freeBet": "Zabuni ya Mipango Bila Malipo",
   "row.minDep": "dep ndogo",
   "row.minOdds": "odds ndogo",

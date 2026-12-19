@@ -340,6 +340,8 @@ export const D = {
   'sub.label': { en: 'Email address', es: 'Correo electrónico', pt: 'Endereço de email', de: 'E-Mail-Adresse' },
   'sub.ph': { en: 'you@example.com', es: 'tu@ejemplo.com', pt: 'voce@exemplo.com', de: 'du@beispiel.de' },
   'sub.cta': { en: 'Subscribe', es: 'Suscribirse', pt: 'Inscrever-se', de: 'Abonnieren' },
+  'promo.bx1': { en: 'Trade crypto on the BingX', es: 'Opera con cripto en BingX', pt: 'Negocie cripto na BingX', de: 'Krypto auf BingX handeln' },
+  'promo.bx2': { en: 'get a discount of up to -60% on trading fees', es: 'consigue hasta un -60% de descuento en comisiones de trading', pt: 'ganhe até -60% de desconto nas taxas de negociação', de: 'bis zu -60% Rabatt auf Handelsgebühren sichern' },
   'sub.consent': {
     en: 'Send me the picks. I am 18 or over and have read the',
     es: 'Envíenme los pronósticos. Tengo 18 años o más y he leído la',

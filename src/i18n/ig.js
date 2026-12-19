@@ -601,6 +601,8 @@ export const IG = {
   "pd.promoP": "Àgbasọ ziri ezi na mbụ ọlụ ịgụ ewepụrụ, mgbe ahụ uru = àgbasọ kacha mma × ihe a maara mma ziri ezi.",
   "pd.records": "Ndekọ ihe na-eme",
   "pd.title": "Ihe a maara mma n'akụkọ fụtbọọlụ & Ntuziaka ịgụ n'efu — AI Betting Tips",
+  "promo.bx1": "Zụọ ahịa crypto na BingX",
+  "promo.bx2": "nweta mbelata ruo -60% na ụgwọ ịzụ ahịa",
   "row.freeBet": "Free bet offer",
   "row.minDep": "min dep",
   "row.minOdds": "min odds",

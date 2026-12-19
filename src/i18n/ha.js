@@ -601,6 +601,8 @@ export const HA = {
   "pd.promoP": "Kyawun handicap tare da kasua cikakke, sannan karfi = mafi kyawun farashin × kyawun yiwuwar.",
   "pd.records": "Model rikodi",
   "pd.title": "Football Predictions & Free Betting Tips — AI Betting Tips",
+  "promo.bx1": "Yi cinikin crypto a BingX",
+  "promo.bx2": "sami rangwame har zuwa -60% a kan kuɗin ciniki",
   "row.freeBet": "Talifan kudin suka",
   "row.minDep": "mafi rashi saka",
   "row.minOdds": "mafi rashi odds",

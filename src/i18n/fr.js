@@ -68,6 +68,8 @@ export const FR = {
   'sub.label': 'Adresse e-mail',
   'sub.ph': 'vous@exemple.fr',
   'sub.cta': "S'abonner",
+  'promo.bx1': "Tradez des cryptos sur BingX",
+  'promo.bx2': "jusqu’à -60% de réduction sur les frais de trading",
   'sub.consent': "Envoyez-moi les pronostics. J'ai 18 ans ou plus et j'ai lu la",
   'sub.privacy': 'politique de confidentialité',
   'sub.badEmail': "Cela ne ressemble pas à une adresse e-mail.",

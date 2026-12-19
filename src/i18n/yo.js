@@ -601,6 +601,8 @@ export const YO = {
   "pd.promoP": "Àwọn iye tó dara pẹ̀lú iye olùkọ̀ ti o gbe kúrò, nígbà tí iye = iye ti o dára jù × iye igboya tó dara.",
   "pd.records": "Ibaraẹ awoṣe",
   "pd.title": "Football Predictions & Free Betting Tips — AI Betting Tips",
+  "promo.bx1": "Ṣòwò crypto lórí BingX",
+  "promo.bx2": "gba ẹ̀dínwó tó tó -60% lórí owó ìṣòwò",
   "row.freeBet": "Free bet ìsídá",
   "row.minDep": "min dep",
   "row.minOdds": "min odds",

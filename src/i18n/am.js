@@ -601,6 +601,8 @@ export const AM = {
   "pd.promoP": "የቡኪው ትርፍ ተቀንሶ ትክክለኛ ዕድል ይሰላል፣ ከዚያም ዋጋ = ምርጥ ዋጋ × ትክክለኛ እድል።",
   "pd.records": "የሞዴል ውጤት ታሪክ",
   "pd.title": "የእግር ኳስ ትንበያዎች እና ነጻ የውርርድ ምክሮች — AI Betting Tips",
+  "promo.bx1": "በBingX ላይ ክሪፕቶ ይገበያዩ",
+  "promo.bx2": "በግብይት ክፍያዎች ላይ እስከ -60% ቅናሽ ያግኙ",
   "row.freeBet": "የነፃ ውርርድ ቅናሽ",
   "row.minDep": "ዝቅተኛ ተቀማጭ",
   "row.minOdds": "ዝቅተኛ odds",

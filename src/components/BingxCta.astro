@@ -1,0 +1,32 @@
+---
+import { t } from '../i18n/index.js';
+
+// Partner button for the BingX crypto exchange (affiliate link, so the anchor
+// carries rel="sponsored"). Rendered twice by the header:
+//   variant="inline" - right of the logo, wide desktop only;
+//   variant="wide"   - a full-width row under the header on phones, tablets
+//                      and narrow laptops, where the bar has no room for it.
+// CSS shows exactly one of the two at any width.
+const { lang = 'en', variant = 'inline' } = Astro.props;
+const BX_URL = 'https://bingx.com/partner/aibettingtips/4ULABp';
+const l1 = t(lang, 'promo.bx1');
+const l2 = t(lang, 'promo.bx2');
+// the discount figure gets its own chip; every translation keeps "-60%" verbatim
+const [before, after] = l2.includes('-60%') ? l2.split('-60%') : [l2, null];
+---
+<a class={`bx bx-${variant}`} href={BX_URL} target="_blank" rel="sponsored nofollow noopener"
+   aria-label={`${l1} - ${l2}`}>
+  <svg class="bx-ic" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M4.5 9v9M11 3v12M17.5 6v11"/>
+    </g>
+    <rect x="2.5" y="11" width="4" height="5" rx="1" fill="currentColor"/>
+    <rect x="9" y="5.5" width="4" height="6.5" rx="1" fill="currentColor"/>
+    <rect x="15.5" y="8" width="4" height="6" rx="1" fill="currentColor"/>
+  </svg>
+  <span class="bx-t">
+    <b>{l1}</b>
+    <span>{after === null ? l2 : <>{before}<i>-60%</i>{after}</>}</span>
+  </span>
+  <span class="bx-arr" aria-hidden="true">→</span>
+</a>

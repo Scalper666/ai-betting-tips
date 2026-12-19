@@ -21,6 +21,8 @@ const { lang = 'en' } = Astro.props;
 const T = (k) => t(lang, k);
 const F = (k, vars) => Object.entries(vars).reduce((str, [kk, v]) => str.split(`{${kk}}`).join(String(v)), T(k));
 const L = (pth) => lhref(lang, pth);
+// sidebar "Free tips by email" box - off until the newsletter actually sends
+const SHOW_SIDE_NEWSLETTER = false;
 
 const tips = predictions.tips ?? [];
 const football = tips.filter((t) => String(t.sport_key ?? '').startsWith('soccer'));
@@ -720,8 +722,11 @@ const accaValue = accaLegs.length > 0 && accaLegs.every((r) => r.edge > 0);
         <ToolsBox lang={lang} />
 
         {/* real signup form (same endpoint and script as the footer); the box
-            used to be a dead mock-up — an input and a button wired to nothing */}
-        {import.meta.env.PUBLIC_NEWSLETTER === '1' && (
+            used to be a dead mock-up — an input and a button wired to nothing.
+            Hidden for now (SHOW_SIDE_NEWSLETTER): addresses are stored but no
+            email is ever sent, so the box promises something that does not
+            happen. Flip the flag back once sending exists. */}
+        {SHOW_SIDE_NEWSLETTER && import.meta.env.PUBLIC_NEWSLETTER === '1' && (
           <div class="box">
             <div class="box-h"><span class="hi">📬</span> {T('side.newsletter')}</div>
             <div class="box-pad newsletter">
