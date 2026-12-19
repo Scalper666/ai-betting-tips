@@ -101,7 +101,7 @@ const langs = langsProp ?? (i18nPath ? langsFor(i18nPath) : ['en', ...langsFor('
         </div>
       </div>
       <div class="lang-switch">
-        <button class="lang-btn" aria-label={T('nav.language')}><img class="fl-ic" src={`/flags/${LOCALES[lang].cc}.svg`} alt={LOCALES[lang].name} width="18" height="13" /> <span class="cc">{lang.toUpperCase()}</span> ▾</button>
+        <button class="lang-btn" aria-label={T('nav.language')}><img class="fl-ic" src={`/flags/${LOCALES[lang].cc}.svg`} alt={LOCALES[lang].name} width="18" height="13" /> <span class="cc">{lang.toUpperCase()}</span> <span class="car">▾</span></button>
         <div class="theme-menu lang-menu">
           <div class="tm-h">{T('nav.language')}</div>
           {langs.map((l) => (
