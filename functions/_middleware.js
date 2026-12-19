@@ -33,6 +33,10 @@ const BLOCKED = new Set([
 const NO_CRYPTO_AD = new Set([
   'GB', // UK - crypto promotions to consumers need FCA approval
   'US', // USA - BingX does not serve US customers (Googlebot also crawls from here)
+  // British Crown Dependencies - own country codes, same caution as the UK
+  'JE', 'GG', 'IM', // Jersey, Guernsey, Isle of Man
+  // US territories - own country codes, same exclusion as the US
+  'PR', 'GU', 'VI', 'AS', 'MP', // Puerto Rico, Guam, US Virgin Islands, American Samoa, Northern Marianas
   'KZ', // Kazakhstan - only licensed local exchanges may be promoted (also in BLOCKED)
 ]);
 
