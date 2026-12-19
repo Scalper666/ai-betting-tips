@@ -1,5 +1,6 @@
-// Edge middleware (Cloudflare Pages Functions): redirect table, geo-block and
-// the www canonical, applied at the CDN before any page is served.
+// Edge middleware (Cloudflare Pages Functions): redirect table, geo-block, the
+// www canonical and per-country removal of the crypto partner button, applied
+// at the CDN before any page is served.
 //
 // The redirects live here rather than in _redirects because Cloudflare only
 // honours roughly the first 100 entries of that file on our plan — we have 600+,
@@ -24,6 +25,15 @@ const BLOCKED = new Set([
   'SG', // Singapore — Remote Gambling Act criminalises offshore betting and its promotion
   'KH', // Cambodia — online betting banned by 2019 decree
   'NP', // Nepal — betting prohibited for citizens, promoters prosecuted
+]);
+
+// Countries where the BingX partner button (src/components/BingxCta.astro) is
+// stripped from the HTML before it leaves the edge. The page itself is served
+// as usual; only the crypto-exchange offer is withheld.
+const NO_CRYPTO_AD = new Set([
+  'GB', // UK - crypto promotions to consumers need FCA approval
+  'US', // USA - BingX does not serve US customers (Googlebot also crawls from here)
+  'KZ', // Kazakhstan - only licensed local exchanges may be promoted (also in BLOCKED)
 ]);
 
 export async function onRequest(context) {
@@ -72,5 +82,12 @@ This service is not available in your country due to local regulations on bettin
       { status: 451, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }
     );
   }
-  return context.next();
+  const res = await context.next();
+  // 304s and non-HTML assets have nothing to strip
+  if (country && NO_CRYPTO_AD.has(country) && res.body
+      && (res.headers.get('content-type') || '').includes('text/html')) {
+    const drop = { element(el) { el.remove(); } };
+    return new HTMLRewriter().on('a.bx-inline', drop).on('div.bx-row', drop).transform(res);
+  }
+  return res;
 }
