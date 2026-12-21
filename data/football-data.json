@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T13:31:56+00:00",
+ "updated_at": "2026-12-21T23:14:03+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -68,6 +68,16 @@
     },
     {
      "pos": 7,
+     "team": "Aston Villa",
+     "p": 16,
+     "w": 6,
+     "d": 7,
+     "l": 3,
+     "gd": 6,
+     "pts": 25
+    },
+    {
+     "pos": 8,
      "team": "Newcastle",
      "p": 16,
      "w": 7,
@@ -77,7 +87,7 @@
      "pts": 25
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Hull City",
      "p": 16,
      "w": 6,
@@ -87,17 +97,17 @@
      "pts": 24
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Chelsea",
-     "p": 15,
+     "p": 16,
      "w": 7,
      "d": 2,
-     "l": 6,
-     "gd": 3,
+     "l": 7,
+     "gd": 1,
      "pts": 23
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "Bournemouth",
      "p": 16,
      "w": 6,
@@ -105,16 +115,6 @@
      "l": 5,
      "gd": 0,
      "pts": 23
-    },
-    {
-     "pos": 11,
-     "team": "Aston Villa",
-     "p": 15,
-     "w": 5,
-     "d": 7,
-     "l": 3,
-     "gd": 4,
-     "pts": 22
     },
     {
      "pos": 12,
@@ -214,11 +214,11 @@
     "Liverpool": "/crests/liverpool.png",
     "Leeds United": "/crests/leeds-united.png",
     "Brentford": "/crests/brentford.png",
+    "Aston Villa": "/crests/aston-villa.png",
     "Newcastle": "/crests/newcastle.png",
     "Hull City": "/crests/hull-city.png",
     "Chelsea": "/crests/chelsea.png",
     "Bournemouth": "/crests/bournemouth.png",
-    "Aston Villa": "/crests/aston-villa.png",
     "Tottenham": "/crests/tottenham.png",
     "Nottingham": "/crests/nottingham.png",
     "Everton": "/crests/everton.png",
@@ -4002,6 +4002,13 @@
      "a": "Man United",
      "hs": 3,
      "as": 2
+    },
+    {
+     "d": "2026-12-21",
+     "h": "Chelsea",
+     "a": "Aston Villa",
+     "hs": 0,
+     "as": 2
     }
    ],
    "scorers": [
@@ -4027,7 +4034,7 @@
      "goals": 9,
      "assists": 1,
      "pens": null,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Harvey Barnes",
@@ -4036,6 +4043,14 @@
      "assists": 3,
      "pens": 1,
      "played": 16
+    },
+    {
+     "name": "Alysson",
+     "team": "Aston Villa",
+     "goals": 8,
+     "assists": null,
+     "pens": null,
+     "played": 15
     },
     {
      "name": "Thierno Barry",
@@ -4091,7 +4106,7 @@
      "goals": 6,
      "assists": 2,
      "pens": null,
-     "played": 15
+     "played": 16
     },
     {
      "name": "Pascal Groß",
@@ -4100,14 +4115,6 @@
      "assists": 4,
      "pens": 2,
      "played": 16
-    },
-    {
-     "name": "Alysson",
-     "team": "Aston Villa",
-     "goals": 6,
-     "assists": null,
-     "pens": null,
-     "played": 14
     },
     {
      "name": "Evanilson",
@@ -4165,11 +4172,11 @@
     {
      "pos": 4,
      "team": "Real Betis",
-     "p": 16,
+     "p": 17,
      "w": 9,
      "d": 4,
-     "l": 3,
-     "gd": 5,
+     "l": 4,
+     "gd": 4,
      "pts": 31
     },
     {
@@ -4184,6 +4191,16 @@
     },
     {
      "pos": 6,
+     "team": "Athletic",
+     "p": 17,
+     "w": 7,
+     "d": 6,
+     "l": 4,
+     "gd": 10,
+     "pts": 27
+    },
+    {
+     "pos": 7,
      "team": "Villarreal",
      "p": 17,
      "w": 8,
@@ -4193,7 +4210,7 @@
      "pts": 27
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "Real Sociedad",
      "p": 18,
      "w": 8,
@@ -4201,16 +4218,6 @@
      "l": 9,
      "gd": -9,
      "pts": 25
-    },
-    {
-     "pos": 8,
-     "team": "Athletic",
-     "p": 16,
-     "w": 6,
-     "d": 6,
-     "l": 4,
-     "gd": 9,
-     "pts": 24
     },
     {
      "pos": 9,
@@ -4339,9 +4346,9 @@
     "Atleti": "/crests/atleti.png",
     "Real Betis": "/crests/real-betis.png",
     "Sevilla FC": "/crests/sevilla-fc.png",
+    "Athletic": "/crests/athletic.png",
     "Villarreal": "/crests/villarreal.png",
     "Real Sociedad": "/crests/real-sociedad.png",
-    "Athletic": "/crests/athletic.png",
     "Alavés": "/crests/alaves.png",
     "Espanyol": "/crests/espanyol.png",
     "Rayo Vallecano": "/crests/rayo-vallecano.png",
@@ -8212,6 +8219,13 @@
      "a": "Real Madrid",
      "hs": 0,
      "as": 3
+    },
+    {
+     "d": "2026-12-21",
+     "h": "Athletic",
+     "a": "Real Betis",
+     "hs": 2,
+     "as": 1
     }
    ],
    "scorers": [
@@ -16024,7 +16038,7 @@
     "RC Lens": "/crests/rc-lens.png",
     "Nice": "/crests/nice.png",
     "Toulouse": "/crests/toulouse.png",
-    "Le Mans": "/crests/le-mans.svg",
+    "Le Mans": "/crests/le-mans.png",
     "Troyes": "/crests/troyes.png",
     "Strasbourg": "/crests/strasbourg.png",
     "Auxerre": "/crests/auxerre.png",
@@ -33660,22 +33674,22 @@
     {
      "pos": 1,
      "team": "Porto",
-     "p": 14,
-     "w": 13,
+     "p": 15,
+     "w": 14,
      "d": 1,
      "l": 0,
-     "gd": 25,
-     "pts": 40
+     "gd": 26,
+     "pts": 43
     },
     {
      "pos": 2,
      "team": "SL Benfica",
-     "p": 14,
-     "w": 12,
+     "p": 15,
+     "w": 13,
      "d": 1,
      "l": 1,
-     "gd": 29,
-     "pts": 37
+     "gd": 32,
+     "pts": 40
     },
     {
      "pos": 3,
@@ -33750,11 +33764,11 @@
     {
      "pos": 10,
      "team": "Famalicão",
-     "p": 14,
+     "p": 15,
      "w": 4,
      "d": 5,
-     "l": 5,
-     "gd": -1,
+     "l": 6,
+     "gd": -2,
      "pts": 17
     },
     {
@@ -33800,11 +33814,11 @@
     {
      "pos": 15,
      "team": "Rio Ave",
-     "p": 14,
+     "p": 15,
      "w": 3,
      "d": 3,
-     "l": 8,
-     "gd": -14,
+     "l": 9,
+     "gd": -17,
      "pts": 12
     },
     {
@@ -36916,10 +36930,10 @@
     {
      "name": "Vangelis Pavlidis",
      "team": "SL Benfica",
-     "goals": 16,
-     "assists": 4,
-     "pens": 4,
-     "played": 14
+     "goals": 18,
+     "assists": 5,
+     "pens": 6,
+     "played": 15
     },
     {
      "name": "Luis Suárez",
@@ -36935,7 +36949,7 @@
      "goals": 8,
      "assists": null,
      "pens": 2,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Barbero",
@@ -36951,23 +36965,23 @@
      "goals": 8,
      "assists": 4,
      "pens": null,
-     "played": 14
+     "played": 15
+    },
+    {
+     "name": "Borja Sainz",
+     "team": "Porto",
+     "goals": 8,
+     "assists": 2,
+     "pens": null,
+     "played": 15
     },
     {
      "name": "Gabriel Veiga",
      "team": "Porto",
      "goals": 7,
-     "assists": 4,
+     "assists": 5,
      "pens": 1,
-     "played": 14
-    },
-    {
-     "name": "Borja Sainz",
-     "team": "Porto",
-     "goals": 7,
-     "assists": 2,
-     "pens": null,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Leandro Antonetti",
@@ -37031,7 +37045,7 @@
      "goals": 5,
      "assists": 2,
      "pens": null,
-     "played": 13
+     "played": 14
     }
    ]
   },
