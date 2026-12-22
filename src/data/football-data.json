@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T12:59:56+00:00",
+ "updated_at": "2026-12-22T21:41:37+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -16038,7 +16038,7 @@
     "RC Lens": "/crests/rc-lens.png",
     "Nice": "/crests/nice.png",
     "Toulouse": "/crests/toulouse.png",
-    "Le Mans": "/crests/le-mans.png",
+    "Le Mans": "/crests/le-mans.svg",
     "Troyes": "/crests/troyes.png",
     "Strasbourg": "/crests/strasbourg.png",
     "Auxerre": "/crests/auxerre.png",
@@ -33694,11 +33694,11 @@
     {
      "pos": 3,
      "team": "Sporting CP",
-     "p": 14,
+     "p": 15,
      "w": 9,
      "d": 3,
-     "l": 2,
-     "gd": 16,
+     "l": 3,
+     "gd": 15,
      "pts": 30
     },
     {
@@ -33713,6 +33713,16 @@
     },
     {
      "pos": 5,
+     "team": "Braga",
+     "p": 15,
+     "w": 7,
+     "d": 3,
+     "l": 5,
+     "gd": 3,
+     "pts": 24
+    },
+    {
+     "pos": 6,
      "team": "Gil Vicente",
      "p": 15,
      "w": 7,
@@ -33722,7 +33732,7 @@
      "pts": 24
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "Arouca",
      "p": 15,
      "w": 6,
@@ -33732,23 +33742,13 @@
      "pts": 23
     },
     {
-     "pos": 7,
-     "team": "Braga",
-     "p": 14,
-     "w": 6,
-     "d": 3,
-     "l": 5,
-     "gd": 2,
-     "pts": 21
-    },
-    {
      "pos": 8,
      "team": "Acad. Viseu",
-     "p": 14,
+     "p": 15,
      "w": 6,
      "d": 3,
-     "l": 5,
-     "gd": -1,
+     "l": 6,
+     "gd": -2,
      "pts": 21
     },
     {
@@ -33833,6 +33833,16 @@
     },
     {
      "pos": 17,
+     "team": "Estoril Praia",
+     "p": 14,
+     "w": 2,
+     "d": 3,
+     "l": 9,
+     "gd": -14,
+     "pts": 9
+    },
+    {
+     "pos": 18,
      "team": "Marítimo",
      "p": 14,
      "w": 2,
@@ -33840,16 +33850,6 @@
      "l": 9,
      "gd": -15,
      "pts": 9
-    },
-    {
-     "pos": 18,
-     "team": "Estoril Praia",
-     "p": 13,
-     "w": 1,
-     "d": 3,
-     "l": 9,
-     "gd": -15,
-     "pts": 6
     }
    ],
    "crests": {
@@ -33857,9 +33857,9 @@
     "SL Benfica": "/crests/sl-benfica.png",
     "Sporting CP": "/crests/sporting-cp.png",
     "Santa Clara": "/crests/santa-clara.png",
+    "Braga": "/crests/braga.png",
     "Gil Vicente": "/crests/gil-vicente.png",
     "Arouca": "/crests/arouca.png",
-    "Braga": "/crests/braga.png",
     "Acad. Viseu": "/crests/acad-viseu.png",
     "Alverca": "/crests/alverca.png",
     "Famalicão": "/crests/famalicao.png",
@@ -33869,8 +33869,8 @@
     "Amadora": "/crests/amadora.png",
     "Rio Ave": "/crests/rio-ave.png",
     "Casa Pia": "/crests/casa-pia.png",
-    "Marítimo": "/crests/maritimo.png",
-    "Estoril Praia": "/crests/estoril-praia.png"
+    "Estoril Praia": "/crests/estoril-praia.png",
+    "Marítimo": "/crests/maritimo.png"
    },
    "results": [
     {
@@ -36938,6 +36938,13 @@
      "a": "Porto",
      "hs": 3,
      "as": 4
+    },
+    {
+     "d": "2026-12-22",
+     "h": "Braga",
+     "a": "Acad. Viseu",
+     "hs": 3,
+     "as": 2
     }
    ],
    "scorers": [
@@ -36955,7 +36962,7 @@
      "goals": 9,
      "assists": 1,
      "pens": 2,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Georgios Koutsias",
@@ -36998,6 +37005,14 @@
      "played": 15
     },
     {
+     "name": "Pau Victor Delgado",
+     "team": "Braga",
+     "goals": 7,
+     "assists": 2,
+     "pens": 1,
+     "played": 15
+    },
+    {
      "name": "Leandro Antonetti",
      "team": "Amadora",
      "goals": 6,
@@ -37006,12 +37021,12 @@
      "played": 15
     },
     {
-     "name": "Pau Victor Delgado",
-     "team": "Braga",
+     "name": "André Clovis",
+     "team": "Acad. Viseu",
      "goals": 6,
-     "assists": 2,
+     "assists": 1,
      "pens": null,
-     "played": 14
+     "played": 15
     },
     {
      "name": "Dawda Camara",
@@ -37025,17 +37040,9 @@
      "name": "Rodrigo Zalazar",
      "team": "Sporting CP",
      "goals": 5,
-     "assists": 1,
+     "assists": 2,
      "pens": null,
-     "played": 12
-    },
-    {
-     "name": "André Clovis",
-     "team": "Acad. Viseu",
-     "goals": 5,
-     "assists": 1,
-     "pens": null,
-     "played": 14
+     "played": 13
     },
     {
      "name": "Gonçalo Paciência",
