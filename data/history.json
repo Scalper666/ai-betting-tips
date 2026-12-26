@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T11:52:16.424025+00:00",
+  "updated_at": "2026-12-26T20:14:56.021102+00:00",
   "tips": {
     "mock_0|Home total over 1.5": {
       "key": "mock_0|Home total over 1.5",
@@ -44921,10 +44921,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-20T11:02:06.224526+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "lost",
+      "profit": -1.0,
+      "settled_at": "2026-12-26T20:14:55.969024+00:00",
+      "score": "4-4",
+      "close_odds": 1.85,
+      "clv_pct": 1.62
     },
     "005d267794d4bac59dfb8b4e7231c828|Draw (X)": {
       "key": "005d267794d4bac59dfb8b4e7231c828|Draw (X)",
@@ -45221,10 +45223,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-25T21:24:11.548401+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "won",
+      "profit": 0.87,
+      "settled_at": "2026-12-26T20:14:55.969024+00:00",
+      "score": "1-1",
+      "close_odds": 2.02,
+      "clv_pct": -7.43
     },
     "f94ca803c14a81b25a10017e849d67d4|Under 3.5 goals": {
       "key": "f94ca803c14a81b25a10017e849d67d4|Under 3.5 goals",
@@ -45271,6 +45275,31 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-26T11:52:14.980537+00:00",
+      "status": "pending",
+      "profit": null,
+      "settled_at": null,
+      "score": null
+    },
+    "1bc2adecf74f1d68e8e32c5d96fdba5b|Under 2.5 goals": {
+      "key": "1bc2adecf74f1d68e8e32c5d96fdba5b|Under 2.5 goals",
+      "event_id": "1bc2adecf74f1d68e8e32c5d96fdba5b",
+      "sport_key": "soccer_efl_champ",
+      "league": "Championship",
+      "home": "West Bromwich Albion",
+      "away": "Stoke City",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "market": "Under 2.5 goals",
+      "type": "totals",
+      "side": "Under",
+      "point": 2.5,
+      "outcome": null,
+      "odds": 1.72,
+      "confidence": 60,
+      "edge_pct": 3.15,
+      "bookmaker": "Unibet (SE)",
+      "basis": "model+market",
+      "model": "v3",
+      "published_at": "2026-12-26T20:14:53.687898+00:00",
       "status": "pending",
       "profit": null,
       "settled_at": null,
