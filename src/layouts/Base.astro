@@ -2,7 +2,7 @@
 import '../styles/app.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BingxCta from '../components/BingxCta.astro';
+import PromoCta from '../components/PromoCta.astro';
 import { langsFor, homePath, t } from '../i18n/index.js';
 import { SHOW_OPERATORS } from '../lib/operators.js';
 
@@ -167,7 +167,7 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
        carries the BingX partner button (hidden above 640px, where the button
        sits in or under the header instead). -->
   <div class="btm-dock">
-    <div class="bx-dockbar"><BingxCta lang={lang} variant="wide" /></div>
+    <div class="bx-dockbar"><PromoCta lang={lang} brand="bingx" variant="wide" /></div>
     <div class="ai-bar" id="aiBar" role="note">
       <span class="ai-bar-txt">{t(lang, 'top.aiNote')}</span>
       <button class="ai-bar-x" id="aiBarX" aria-label={t(lang, 'top.aiNoteClose')}>✕</button>
@@ -189,7 +189,8 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
   <div class="mn-back" id="mnBack"></div>
   <nav class="mobile-nav" id="mobileNav">
     <div class="mn-top"><span class="logo"><span class="name">AI <em>Betting</em> Tips</span></span><span class="mn-close" id="mnClose">✕</span></div>
-    <BingxCta lang={lang} variant="menu" />
+    <PromoCta lang={lang} brand="bingx" variant="menu" />
+    <PromoCta lang={lang} brand="aiscalp" variant="menu" />
     <a href="/screener">🔍 AI Screener</a>
     <a href="/predictions">⚽ Predictions</a>
     <a href="/predictions/today">🏆 Today's Tips</a>

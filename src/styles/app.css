@@ -1399,27 +1399,33 @@ select.cal-sel:focus{outline:none;border-color:var(--mint)}
 .dropdown-tools a:last-child{grid-column:1/-1;border-top:1px solid var(--line,#1c232c);margin-top:4px;padding-top:10px}
 
 /* ============================================================
-   BingX partner button
-   Bitcoin orange (#f7931a) with the coin mark, by user request (was
-   green). Close to the copper skin's accent, so there it leans on the
-   coin icon and the dark discount chip to stay distinct. Two copies exist
-   in the markup - .bx-inline beside the logo and .bx-wide in a row
-   under the header - and exactly one is visible at any width.
+   Promo buttons (src/components/PromoCta.astro)
+   .bx-bingx   - BingX exchange, Bitcoin orange (#f7931a) with the coin mark
+   .bx-aiscalp - AIScalp.net, its own yellow (#fcd535) with its rising arrow
+   Where each one sits:
+     >=1360px    BingX beside the logo; AIScalp in the row under the header
+     641-1359px  both side by side in the row under the header
+     <=640px     AIScalp in the row under the header; BingX in the bottom
+                 dock (.btm-dock in Base.astro), above the legal note
+     burger menu both, above the links
    ============================================================ */
-.bx{--bx-a:#ffb84d;--bx-b:#f7931a;--bx-ink:#1d1000;
+.bx{--bx-a:#ffb84d;--bx-b:#f7931a;--bx-ink:#1d1000;--bx-glow:247,147,26;
   position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;
   min-width:0;padding:5px 12px 5px 9px;border-radius:11px;color:var(--bx-ink);
   background:linear-gradient(135deg,var(--bx-a),var(--bx-b));
-  box-shadow:0 6px 18px rgba(247,147,26,.36),inset 0 1px 0 rgba(255,255,255,.5);
+  box-shadow:0 6px 18px rgba(var(--bx-glow),.36),inset 0 1px 0 rgba(255,255,255,.5);
   font-family:'Space Grotesk',sans-serif;line-height:1.2;
   transition:transform .18s,box-shadow .18s}
+.bx-aiscalp{--bx-a:#ffe873;--bx-b:#fcd535;--bx-ink:#0c0c0e;--bx-glow:252,213,53}
 .bx:hover{transform:translateY(-1px);
-  box-shadow:0 10px 26px rgba(247,147,26,.52),inset 0 1px 0 rgba(255,255,255,.5)}
+  box-shadow:0 10px 26px rgba(var(--bx-glow),.52),inset 0 1px 0 rgba(255,255,255,.5)}
 .bx:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-/* one slow sheen pass, then a long rest - a glint, not a blinking banner */
+/* one slow sheen pass, then a long rest - a glint, not a blinking banner;
+   the second button is half a cycle behind so the two never flash together */
 .bx::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);
   transform:translateX(-120%);animation:bx-sheen 6s ease-in-out infinite}
+.bx-aiscalp::after{animation-delay:3s}
 @keyframes bx-sheen{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.bx::after{animation:none}}
 .bx-ic{flex:none;width:22px;height:22px}
@@ -1436,39 +1442,37 @@ select.cal-sel:focus{outline:none;border-color:var(--mint)}
 .bx-inline{flex:0 1 auto}
 .bx-inline .bx-t>span{white-space:normal;line-height:1.15;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.bx-row{display:none}
+
+/* row under the header */
+.bx-row{padding-top:8px}
+.bx-row .container{display:flex;gap:10px}
+.bx-wide{display:flex}
+/* a long second line wraps rather than losing its ending */
+.bx-wide .bx-t>span{white-space:normal;overflow:visible}
+.bx-row .bx-bingx{display:none}
+.bx-dockbar{display:none}
 /* below this the bar cannot hold logo + button + nav + controls */
 @media (max-width:1359px){
   .bx-inline{display:none}
-  .bx-row{display:block;padding-top:8px}
-  .bx-wide{display:flex;justify-content:center}
+  .bx-row .bx-bingx{display:flex}
+  .bx-row .bx-wide{flex:1 1 0;justify-content:center}
 }
-@media (max-width:560px){
+@media (max-width:640px){
   .bx-row{padding-top:6px}
-  .bx-wide{justify-content:flex-start;padding:6px 10px 6px 8px;border-radius:10px}
+  .bx-row .bx-bingx{display:none}
+  .bx-wide{padding:6px 10px 6px 8px;border-radius:10px}
+  .bx-row .bx-wide{justify-content:flex-start}
   .bx-wide .bx-t{flex:1}
   .bx-wide .bx-t b{font-size:12.5px}
-  /* the long line may wrap on a phone rather than lose its ending */
-  .bx-wide .bx-t>span{white-space:normal;overflow:visible}
-}
-
-/* Phones: the button leaves the top of the page and rides the bottom dock
-   (.btm-dock in Base.astro), above the legal note. One more copy lives in the
-   burger menu. */
-.bx-dockbar{display:none}
-@media (max-width:640px){
-  .bx-row{display:none}
   .bx-dockbar{display:block;padding:6px 10px;background:var(--hdr-bg);
     backdrop-filter:blur(14px);border-top:1px solid var(--border)}
-  .bx-dockbar .bx-wide{justify-content:flex-start;padding:6px 10px 6px 8px;border-radius:10px}
-  .bx-dockbar .bx-t{flex:1}
-  .bx-dockbar .bx-t>span{white-space:normal;overflow:visible}
   /* note dismissed: the button is now the bottom edge, so it owns the inset */
   :root[data-ainote="off"] .bx-dockbar{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 }
-/* burger menu copy: .mobile-nav a would otherwise restyle it as a plain link */
-.mobile-nav a.bx-menu{display:flex;padding:9px 12px 9px 10px;margin:0 0 14px;border-radius:12px;
+/* burger menu copies: .mobile-nav a would otherwise restyle them as plain links */
+.mobile-nav a.bx-menu{display:flex;padding:9px 12px 9px 10px;margin:0 0 8px;border-radius:12px;
   color:var(--bx-ink);font-size:inherit}
+.mobile-nav a.bx-menu.bx-aiscalp{margin-bottom:14px}
 .mobile-nav a.bx-menu:hover{background:linear-gradient(135deg,var(--bx-a),var(--bx-b));color:var(--bx-ink)}
 .bx-menu .bx-t{flex:1}
 .bx-menu .bx-t>span{white-space:normal;overflow:visible}
