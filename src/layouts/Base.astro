@@ -164,10 +164,10 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
        fresh visit shows it again — a warning that can be switched off forever
        stops being a warning. The permanent copy stays in the footer. -->
   <!-- .btm-dock does the sticking for both children. On phones it also
-       carries the BingX partner button (hidden above 640px, where the button
-       sits in or under the header instead). -->
+       carries both promo buttons (hidden above 640px, where they sit in or
+       under the header instead). -->
   <div class="btm-dock">
-    <div class="bx-dockbar"><PromoCta lang={lang} brand="bingx" variant="wide" /></div>
+    <div class="bx-dockbar"><PromoCta lang={lang} brand="bingx" variant="wide" /><PromoCta lang={lang} brand="aiscalp" variant="wide" /></div>
     <div class="ai-bar" id="aiBar" role="note">
       <span class="ai-bar-txt">{t(lang, 'top.aiNote')}</span>
       <button class="ai-bar-x" id="aiBarX" aria-label={t(lang, 'top.aiNoteClose')}>✕</button>

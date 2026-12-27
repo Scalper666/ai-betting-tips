@@ -91,10 +91,10 @@ This service is not available in your country due to local regulations on bettin
   if (country && NO_CRYPTO_AD.has(country) && res.body
       && (res.headers.get('content-type') || '').includes('text/html')) {
     const drop = { element(el) { el.remove(); } };
-    // every BingX copy (header, row under it, bottom dock, burger menu) and
-    // the dock wrapper, which holds nothing else. The row under the header
-    // stays: it also carries the AIScalp button, which is shown everywhere.
-    return new HTMLRewriter().on('a.bx-bingx', drop).on('div.bx-dockbar', drop).transform(res);
+    // every BingX copy (header, row under it, bottom dock, burger menu). The
+    // row and the dock stay: both also carry the AIScalp button, which is
+    // shown everywhere.
+    return new HTMLRewriter().on('a.bx-bingx', drop).transform(res);
   }
   return res;
 }

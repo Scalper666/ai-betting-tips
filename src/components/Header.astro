@@ -114,7 +114,8 @@ const langs = langsProp ?? (i18nPath ? langsFor(i18nPath) : ['en', ...langsFor('
       <button class="burger" id="burger" aria-label="Menu">☰</button>
     </div>
   </div>
+  {/* promo row, inside the sticky header so it stays on screen: AIScalp
+      always; BingX joins it where the bar has no room for it. Hidden on
+      phones, where both buttons ride the bottom dock instead. */}
+  <div class="bx-row"><div class="container"><PromoCta lang={lang} brand="bingx" variant="wide" /><PromoCta lang={lang} brand="aiscalp" variant="wide" /></div></div>
 </header>
-{/* promo row: AIScalp always; BingX joins it where the bar has no room for it
-    (and leaves again on phones, where it rides the bottom dock) */}
-<div class="bx-row"><div class="container"><PromoCta lang={lang} brand="bingx" variant="wide" /><PromoCta lang={lang} brand="aiscalp" variant="wide" /></div></div>
