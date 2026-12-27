@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:03:31+00:00",
+ "updated_at": "2026-12-27T20:55:03+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -9,12 +9,12 @@
     {
      "pos": 1,
      "team": "Arsenal",
-     "p": 16,
+     "p": 17,
      "w": 11,
-     "d": 4,
+     "d": 5,
      "l": 1,
      "gd": 14,
-     "pts": 37
+     "pts": 38
     },
     {
      "pos": 2,
@@ -78,6 +78,16 @@
     },
     {
      "pos": 8,
+     "team": "Chelsea",
+     "p": 17,
+     "w": 8,
+     "d": 2,
+     "l": 7,
+     "gd": 3,
+     "pts": 26
+    },
+    {
+     "pos": 9,
      "team": "Hull City",
      "p": 17,
      "w": 6,
@@ -87,7 +97,7 @@
      "pts": 25
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Newcastle",
      "p": 17,
      "w": 7,
@@ -95,16 +105,6 @@
      "l": 6,
      "gd": 3,
      "pts": 25
-    },
-    {
-     "pos": 10,
-     "team": "Chelsea",
-     "p": 16,
-     "w": 7,
-     "d": 2,
-     "l": 7,
-     "gd": 1,
-     "pts": 23
     },
     {
      "pos": 11,
@@ -129,11 +129,11 @@
     {
      "pos": 13,
      "team": "Nottingham",
-     "p": 16,
+     "p": 17,
      "w": 4,
      "d": 6,
-     "l": 6,
-     "gd": -4,
+     "l": 7,
+     "gd": -6,
      "pts": 18
     },
     {
@@ -159,15 +159,25 @@
     {
      "pos": 16,
      "team": "Coventry City",
-     "p": 16,
+     "p": 17,
      "w": 5,
      "d": 1,
-     "l": 10,
-     "gd": -17,
+     "l": 11,
+     "gd": -19,
      "pts": 16
     },
     {
      "pos": 17,
+     "team": "Man United",
+     "p": 17,
+     "w": 3,
+     "d": 5,
+     "l": 9,
+     "gd": -12,
+     "pts": 14
+    },
+    {
+     "pos": 18,
      "team": "Fulham",
      "p": 17,
      "w": 2,
@@ -177,7 +187,17 @@
      "pts": 13
     },
     {
-     "pos": 18,
+     "pos": 19,
+     "team": "Crystal Palace",
+     "p": 17,
+     "w": 3,
+     "d": 4,
+     "l": 10,
+     "gd": -16,
+     "pts": 13
+    },
+    {
+     "pos": 20,
      "team": "Ipswich Town",
      "p": 17,
      "w": 3,
@@ -185,26 +205,6 @@
      "l": 10,
      "gd": -17,
      "pts": 13
-    },
-    {
-     "pos": 19,
-     "team": "Crystal Palace",
-     "p": 16,
-     "w": 3,
-     "d": 3,
-     "l": 10,
-     "gd": -16,
-     "pts": 12
-    },
-    {
-     "pos": 20,
-     "team": "Man United",
-     "p": 16,
-     "w": 2,
-     "d": 5,
-     "l": 9,
-     "gd": -14,
-     "pts": 11
     }
    ],
    "crests": {
@@ -215,19 +215,19 @@
     "Aston Villa": "/crests/aston-villa.png",
     "Leeds United": "/crests/leeds-united.png",
     "Brentford": "/crests/brentford.png",
+    "Chelsea": "/crests/chelsea.png",
     "Hull City": "/crests/hull-city.png",
     "Newcastle": "/crests/newcastle.png",
-    "Chelsea": "/crests/chelsea.png",
     "Tottenham": "/crests/tottenham.png",
     "Bournemouth": "/crests/bournemouth.png",
     "Nottingham": "/crests/nottingham.png",
     "Everton": "/crests/everton.png",
     "Sunderland": "/crests/sunderland.png",
     "Coventry City": "/crests/coventry-city.png",
+    "Man United": "/crests/man-united.png",
     "Fulham": "/crests/fulham.png",
-    "Ipswich Town": "/crests/ipswich-town.png",
     "Crystal Palace": "/crests/crystal-palace.png",
-    "Man United": "/crests/man-united.png"
+    "Ipswich Town": "/crests/ipswich-town.png"
    },
    "results": [
     {
@@ -4058,6 +4058,20 @@
      "a": "Man City",
      "hs": 1,
      "as": 2
+    },
+    {
+     "d": "2026-12-27",
+     "h": "Coventry City",
+     "a": "Chelsea",
+     "hs": 1,
+     "as": 3
+    },
+    {
+     "d": "2026-12-27",
+     "h": "Man United",
+     "a": "Nottingham",
+     "hs": 2,
+     "as": 0
     }
    ],
    "scorers": [
@@ -4086,6 +4100,14 @@
      "played": 17
     },
     {
+     "name": "João Pedro",
+     "team": "Chelsea",
+     "goals": 8,
+     "assists": 3,
+     "pens": null,
+     "played": 8
+    },
+    {
      "name": "Harvey Barnes",
      "team": "Newcastle",
      "goals": 8,
@@ -4100,6 +4122,14 @@
      "assists": null,
      "pens": null,
      "played": 15
+    },
+    {
+     "name": "Kai Havertz",
+     "team": "Arsenal",
+     "goals": 7,
+     "assists": 1,
+     "pens": 1,
+     "played": 17
     },
     {
      "name": "Thierno Barry",
@@ -4121,9 +4151,9 @@
      "name": "Bruno Fernandes",
      "team": "Man United",
      "goals": 7,
-     "assists": 4,
+     "assists": 5,
      "pens": 3,
-     "played": 16
+     "played": 17
     },
     {
      "name": "Oliver McBurnie",
@@ -4132,14 +4162,6 @@
      "assists": 3,
      "pens": 3,
      "played": 14
-    },
-    {
-     "name": "Kai Havertz",
-     "team": "Arsenal",
-     "goals": 6,
-     "assists": 1,
-     "pens": 1,
-     "played": 16
     },
     {
      "name": "Marcus Tavernier",
@@ -4153,9 +4175,9 @@
      "name": "Morgan Rogers",
      "team": "Chelsea",
      "goals": 6,
-     "assists": 2,
+     "assists": 3,
      "pens": null,
-     "played": 16
+     "played": 17
     },
     {
      "name": "Pascal Groß",
@@ -4172,14 +4194,6 @@
      "assists": 5,
      "pens": null,
      "played": 17
-    },
-    {
-     "name": "Martin Ødegaard",
-     "team": "Arsenal",
-     "goals": 5,
-     "assists": 1,
-     "pens": 1,
-     "played": 16
     }
    ]
   },
@@ -16087,7 +16101,7 @@
     "RC Lens": "/crests/rc-lens.png",
     "Nice": "/crests/nice.png",
     "Toulouse": "/crests/toulouse.png",
-    "Le Mans": "/crests/le-mans.png",
+    "Le Mans": "/crests/le-mans.svg",
     "Troyes": "/crests/troyes.png",
     "Strasbourg": "/crests/strasbourg.png",
     "Auxerre": "/crests/auxerre.png",
@@ -33837,12 +33851,12 @@
     {
      "pos": 4,
      "team": "Santa Clara",
-     "p": 15,
-     "w": 7,
+     "p": 16,
+     "w": 8,
      "d": 5,
      "l": 3,
-     "gd": 8,
-     "pts": 26
+     "gd": 12,
+     "pts": 29
     },
     {
      "pos": 5,
@@ -33937,11 +33951,11 @@
     {
      "pos": 14,
      "team": "Amadora",
-     "p": 15,
+     "p": 16,
      "w": 3,
      "d": 6,
-     "l": 6,
-     "gd": -5,
+     "l": 7,
+     "gd": -9,
      "pts": 15
     },
     {
@@ -37085,6 +37099,13 @@
      "a": "Estoril Praia",
      "hs": 3,
      "as": 1
+    },
+    {
+     "d": "2026-12-27",
+     "h": "Santa Clara",
+     "a": "Amadora",
+     "hs": 4,
+     "as": 0
     }
    ],
    "scorers": [
@@ -37166,7 +37187,7 @@
      "goals": 6,
      "assists": 1,
      "pens": null,
-     "played": 15
+     "played": 16
     },
     {
      "name": "André Clovis",
@@ -37190,7 +37211,7 @@
      "goals": 5,
      "assists": 1,
      "pens": 1,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Ianis Stoica",
@@ -37198,7 +37219,7 @@
      "goals": 5,
      "assists": 2,
      "pens": 1,
-     "played": 15
+     "played": 16
     },
     {
      "name": "Victor Froholdt",
