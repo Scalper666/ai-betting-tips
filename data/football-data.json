@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T20:19:55+00:00",
+ "updated_at": "2026-12-27T12:03:31+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -18,6 +18,16 @@
     },
     {
      "pos": 2,
+     "team": "Man City",
+     "p": 17,
+     "w": 10,
+     "d": 4,
+     "l": 3,
+     "gd": 12,
+     "pts": 34
+    },
+    {
+     "pos": 3,
      "team": "Brighton Hove",
      "p": 17,
      "w": 10,
@@ -25,16 +35,6 @@
      "l": 4,
      "gd": 25,
      "pts": 33
-    },
-    {
-     "pos": 3,
-     "team": "Man City",
-     "p": 17,
-     "w": 9,
-     "d": 5,
-     "l": 3,
-     "gd": 11,
-     "pts": 32
     },
     {
      "pos": 4,
@@ -78,22 +78,22 @@
     },
     {
      "pos": 8,
-     "team": "Newcastle",
-     "p": 17,
-     "w": 7,
-     "d": 5,
-     "l": 5,
-     "gd": 4,
-     "pts": 26
-    },
-    {
-     "pos": 9,
      "team": "Hull City",
      "p": 17,
      "w": 6,
      "d": 7,
      "l": 4,
      "gd": 6,
+     "pts": 25
+    },
+    {
+     "pos": 9,
+     "team": "Newcastle",
+     "p": 17,
+     "w": 7,
+     "d": 4,
+     "l": 6,
+     "gd": 3,
      "pts": 25
     },
     {
@@ -209,14 +209,14 @@
    ],
    "crests": {
     "Arsenal": "/crests/arsenal.png",
-    "Brighton Hove": "/crests/brighton-hove.png",
     "Man City": "/crests/man-city.png",
+    "Brighton Hove": "/crests/brighton-hove.png",
     "Liverpool": "/crests/liverpool.png",
     "Aston Villa": "/crests/aston-villa.png",
     "Leeds United": "/crests/leeds-united.png",
     "Brentford": "/crests/brentford.png",
-    "Newcastle": "/crests/newcastle.png",
     "Hull City": "/crests/hull-city.png",
+    "Newcastle": "/crests/newcastle.png",
     "Chelsea": "/crests/chelsea.png",
     "Tottenham": "/crests/tottenham.png",
     "Bournemouth": "/crests/bournemouth.png",
@@ -4051,14 +4051,21 @@
      "a": "Liverpool",
      "hs": 1,
      "as": 1
+    },
+    {
+     "d": "2026-12-26",
+     "h": "Newcastle",
+     "a": "Man City",
+     "hs": 1,
+     "as": 2
     }
    ],
    "scorers": [
     {
      "name": "Erling Haaland",
      "team": "Man City",
-     "goals": 15,
-     "assists": null,
+     "goals": 16,
+     "assists": 1,
      "pens": 1,
      "played": 17
     },
