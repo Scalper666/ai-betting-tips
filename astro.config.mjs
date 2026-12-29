@@ -56,7 +56,9 @@ export default defineConfig({
   trailingSlash: 'always',             // one URL form everywhere: /x/ (see trailingSlashLinks)
   integrations: [trailingSlashLinks(), sitemap({
     // operator sections hidden: keep their (301-shadowed) pages out of sitemaps
-    filter: (page) => SHOW_OPERATORS || !/\/(bookmakers|bonuses|casinos|betting-apps)(\/|$)/.test(new URL(page).pathname),
+    // the owner's page is nobody else's business
+    filter: (page) => !/^\/admin(\/|$)/.test(new URL(page).pathname)
+      && (SHOW_OPERATORS || !/\/(bookmakers|bonuses|casinos|betting-apps)(\/|$)/.test(new URL(page).pathname)),
     serialize(item) {
       const path = new URL(item.url).pathname.replace(/^\/(es|pt|de|fr)(?=\/|$)/, '') || '/';
       item.lastmod = STATIC_RE.test(path) ? CONTENT_UPDATED : BUILD_ISO;

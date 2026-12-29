@@ -58,6 +58,8 @@ async function onMessage(env, m) {
         .bind(h, had.paid_until, had.trial, had.reminded),
       env.DB.prepare('DELETE FROM users WHERE tg_id = ?').bind(uid),
       env.DB.prepare('DELETE FROM login_codes WHERE tg_id = ?').bind(uid),
+      // invoices stay as sums and dates, cut loose from the Telegram id
+      env.DB.prepare('UPDATE payments SET tg_id = 0 WHERE tg_id = ?').bind(uid),
     ]);
     await tg(env, 'sendMessage', { chat_id: m.chat.id, text: own.deleted });
     return;

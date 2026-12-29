@@ -1,54 +1,116 @@
-/* AI Betting Tips - Telegram login (see functions/api/auth, src/components/AuthUi.astro)
-   The page ships with the login hidden. This script asks /api/auth/me whether
-   the login is configured and who is logged in, keeps the answer for a few
-   minutes, and sets data-auth="guest|user" on <html>, which is what shows the
-   button. Base.astro repeats the cached answer before paint, so the header
-   does not jump on the next page. */
+/* AI Betting Tips - Telegram login and the paid plan
+   (see functions/api/auth, functions/api/pay, src/components/AuthUi.astro)
+
+   The page ships with the login hidden and the content open. This script asks
+   /api/auth/me whether the login is configured, whether the paid plan is on
+   and who is logged in, keeps the answer for a few minutes, and sets on <html>:
+     data-auth="guest|user"  shows the login button or the account
+     data-pro="on"           the paid plan is on: shows the subscription entries
+     data-lock="on"          covers the page for a visitor without a paid period
+   Base.astro repeats the cached answer before paint, so nothing jumps on the
+   next page.
+
+   The lock is a cover over a page that is all there in the HTML (owner's
+   decision: the pages stay in search). It keeps honest visitors out; it is
+   not a vault. What is paid for is checked on the server only in /api/pay. */
 (function () {
   'use strict';
   var KEY = 'abt-auth';
+  var GUEST_KEY = 'abt-guest';
+  var ORDER_KEY = 'abt-order';
   var TTL_ON = 10 * 60 * 1000;   // login configured: re-check every 10 minutes
   var TTL_OFF = 30 * 60 * 1000;  // not configured: every 30
   var root = document.documentElement;
   var dlg = document.getElementById('authDlg');
   if (!dlg || !window.fetch) return;
   var lang = root.getAttribute('lang') || 'en';
+  var state = null; // the last answer of /api/auth/me, as kept in localStorage
 
-  function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
-  function write(enabled, user) {
-    var v = { t: Date.now(), enabled: !!enabled, user: user || null };
-    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read() { try { return JSON.parse(ls(KEY) || 'null'); } catch (e) { return null; } }
+  function write(d) {
+    var v = {
+      t: Date.now(),
+      enabled: !!d.enabled,
+      pro: !!d.pro,
+      pay: !!d.pay,
+      guestMinutes: Number(d.guestMinutes) || 0,
+      user: d.user || null
+    };
+    lsSet(KEY, JSON.stringify(v));
     paint(v);
   }
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function dateText(sec) {
+    try { return new Date(sec * 1000).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return new Date(sec * 1000).toISOString().slice(0, 10); }
+  }
+  function hasPro(v) { return !!(v && v.user && v.user.paidUntil * 1000 > Date.now()); }
+
+  /* Whether this page is covered. The same rule is repeated in Base.astro. */
+  var guestTimer = null;
+  function locked(v) {
+    if (!v || !v.enabled || !v.pro || root.hasAttribute('data-free')) return false;
+    if (hasPro(v)) return false;
+    if (v.guestMinutes > 0) {
+      var first = +ls(GUEST_KEY) || 0;
+      if (!first) { first = Date.now(); lsSet(GUEST_KEY, String(first)); }
+      var left = first + v.guestMinutes * 60000 - Date.now();
+      if (left > 0) {
+        clearTimeout(guestTimer);
+        guestTimer = setTimeout(function () { paint(state); }, Math.min(left + 500, 2147000000));
+        return false;
+      }
+    }
+    return true;
+  }
 
   function paint(v) {
-    if (!v || !v.enabled) { root.removeAttribute('data-auth'); return; }
+    state = v;
+    try { document.dispatchEvent(new CustomEvent('abt-auth', { detail: v })); } catch (e) {}
+    if (!v || !v.enabled) {
+      root.removeAttribute('data-auth'); root.removeAttribute('data-pro'); root.removeAttribute('data-lock'); root.removeAttribute('data-admin');
+      setInert(false);
+      return;
+    }
     var u = v.user;
     root.setAttribute('data-auth', u ? 'user' : 'guest');
     var name = u ? String(u.name || 'Telegram') : '';
     each('[data-auth-name]', function (el) { el.textContent = name; });
     each('[data-auth-initial]', function (el) { el.textContent = name ? Array.from(name)[0].toUpperCase() : ''; });
     each('[data-auth-handle]', function (el) { el.textContent = u && u.username ? '@' + u.username : ''; });
+
+    if (u && u.admin) root.setAttribute('data-admin', 'on'); else root.removeAttribute('data-admin');
+    if (v.pro) root.setAttribute('data-pro', 'on'); else root.removeAttribute('data-pro');
+    var lock = locked(v);
+    if (lock) root.setAttribute('data-lock', 'on'); else root.removeAttribute('data-lock');
+    setInert(lock);
+    paintPro(v);
+  }
+
+  /* A covered page is also out of reach of the keyboard and of screen readers. */
+  function setInert(on) {
+    each('body > *', function (el) {
+      if (el.matches('.hdr,.btm-dock,.pro-lock,dialog,.mobile-nav,.mn-back,script,style')) return;
+      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
   }
 
   function refresh() {
-    fetch('/api/auth/me', { credentials: 'same-origin' })
+    return fetch('/api/auth/me', { credentials: 'same-origin' })
       .then(function (r) { return r.json(); })
-      .then(function (d) { write(d && d.enabled, d && d.user); })
+      .then(function (d) { write(d || {}); })
       .catch(function () { /* offline or blocked: keep what is on screen */ });
   }
-
-  var cached = read();
-  paint(cached);
-  if (!cached || Date.now() - cached.t > (cached.enabled ? TTL_ON : TTL_OFF)) refresh();
 
   /* ---- the login window ---- */
   var go = document.getElementById('authGo');
   var pin = document.getElementById('authPin');
   var token = null, timer = null, deadline = 0;
+  var thenPro = false; // the login was started from the lock: show the periods next
 
-  function state(s, msg) {
+  function view(s, msg) {
     dlg.setAttribute('data-state', s);
     if (msg) dlg.setAttribute('data-msg', msg); else dlg.removeAttribute('data-msg');
   }
@@ -57,7 +119,7 @@
 
   function begin() {
     stop();
-    state('load');
+    view('load');
     go.removeAttribute('href');
     each('#authPin span', function (el) { el.textContent = '·'; });
     fetch('/api/auth/start', {
@@ -69,29 +131,38 @@
       .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
       .then(function (x) {
         if (!dlg.open) return;
-        if (x.s === 429) return state('stop', 'busy');
-        if (x.s !== 200 || !x.d.url || !x.d.token) return state('stop', 'failed');
+        if (x.s === 429) return view('stop', 'busy');
+        if (x.s !== 200 || !x.d.url || !x.d.token) return view('stop', 'failed');
         token = x.d.token;
         deadline = Date.now() + (x.d.ttl || 600) * 1000;
         go.setAttribute('href', x.d.url);
         var digits = String(x.d.pin || '');
         Array.prototype.forEach.call(pin.children, function (el, i) { el.textContent = digits.charAt(i) || '·'; });
-        state('code');
+        view('code');
         later();
       })
-      .catch(function () { if (dlg.open) state('stop', 'failed'); });
+      .catch(function () { if (dlg.open) view('stop', 'failed'); });
   }
 
   function poll() {
     if (!token) return;
-    if (Date.now() > deadline) { stop(); return state('stop', 'expired'); }
+    if (Date.now() > deadline) { stop(); return view('stop', 'expired'); }
     var mine = token;
     fetch('/api/auth/poll?t=' + encodeURIComponent(mine), { credentials: 'same-origin' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (token !== mine) return;
-        if (d.status === 'ok') { stop(); write(true, d.user); closeDlg(); }
-        else if (d.status === 'expired') { stop(); state('stop', 'expired'); }
+        if (d.status === 'ok') {
+          stop();
+          var s = state || {};
+          write({ enabled: true, pro: s.pro, pay: s.pay, guestMinutes: s.guestMinutes, user: d.user });
+          closeDlg();
+          // the login answer names the account only; the rest (the owner's mark) comes with /me
+          refresh();
+          var wantPro = thenPro; thenPro = false;
+          if (wantPro && state.pro && !hasPro(state)) openPro();
+        }
+        else if (d.status === 'expired') { stop(); view('stop', 'expired'); }
         else later();
       })
       .catch(function () { if (token === mine) later(); });
@@ -102,34 +173,181 @@
     if (!document.hidden && token) { clearTimeout(timer); poll(); }
   });
 
-  function openDlg() {
-    // the burger drawer would sit over the window
+  function closeNav() {
+    // the burger drawer would sit over a window
     ['mobileNav', 'mnBack'].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.remove('open'); });
-    if (dlg.open) return;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    begin();
   }
-  function closeDlg() {
-    stop();
-    if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
-  }
+  function show(d) { if (d.open) return false; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); return true; }
+  function hide(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
+
+  function openDlg() { closeNav(); if (show(dlg)) begin(); }
+  function closeDlg() { stop(); hide(dlg); }
   dlg.addEventListener('close', stop);
-  // a click on the dimmed area around the window closes it
+  // a click on the dimmed area around a window closes it
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
 
+  /* ---- the subscription window ---- */
+  var pro = document.getElementById('proDlg');
+  var payBtn = document.getElementById('proPay');
+  var proMsg = document.getElementById('proMsg');
+  var proStatus = document.getElementById('proStatus');
+  var proOpen = document.getElementById('proOpen');
+  var proInvoice = document.getElementById('proInvoice');
+  var paying = false;
+
+  function say(key, date) {
+    if (!proMsg) return;
+    var text = key ? (proMsg.getAttribute('data-' + key) || '') : '';
+    proMsg.textContent = date ? text.replace('{date}', date) : text;
+    proMsg.setAttribute('data-kind', key || '');
+  }
+  function chosen() { return pro ? pro.querySelector('input[name="proPlan"]:checked') : null; }
+  function paintPay() {
+    var c = chosen();
+    if (payBtn && c) payBtn.textContent = (payBtn.getAttribute('data-tpl') || '').replace('{sum}', c.getAttribute('data-sum'));
+  }
+  function paintPro(v) {
+    var until = v && v.user ? v.user.paidUntil : null;
+    var line = '';
+    var kind = 'none';
+    if (until) {
+      kind = until * 1000 > Date.now() ? 'until' : 'ended';
+      line = (proStatus ? proStatus.getAttribute('data-' + kind) || '' : '').replace('{date}', dateText(until));
+    }
+    each('[data-pro-line]', function (el) { el.textContent = line; });
+    if (!proStatus) return;
+    proStatus.textContent = v && v.user ? (line || proStatus.getAttribute('data-none') || '') : '';
+    proStatus.setAttribute('data-kind', kind);
+    if (payBtn) payBtn.disabled = paying || !(v && v.pay);
+    if (v && v.pro && !v.pay && proMsg && !proMsg.textContent) say('soon');
+  }
+  function showInvoice(url) {
+    if (!proOpen) return;
+    if (url) { proInvoice.setAttribute('href', url); proOpen.hidden = false; } else proOpen.hidden = true;
+  }
+
+  function openPro() {
+    if (!pro || !state || !state.pro) return;
+    closeNav();
+    each('.auth-switch', function (el) { el.classList.remove('open'); });
+    if (!show(pro)) return;
+    say('');
+    paintPay();
+    paintPro(state);
+    if (state.user && ls(ORDER_KEY)) check(false);
+  }
+  if (pro) {
+    pro.addEventListener('click', function (e) { if (e.target === pro) hide(pro); });
+    pro.addEventListener('change', paintPay);
+    pro.addEventListener('close', function () { clearTimeout(watch); });
+  }
+
+  function pay() {
+    var c = chosen();
+    if (!c || paying || !state || !state.user) return;
+    paying = true; payBtn.disabled = true; say('');
+    fetch('/api/pay/create', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ plan: c.value })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
+      .then(function (x) {
+        if (x.s === 401) { paying = false; write({ enabled: true, pro: state.pro, pay: state.pay, guestMinutes: state.guestMinutes, user: null }); return; }
+        if (x.s === 429) { paying = false; paintPro(state); return say('busy'); }
+        if (x.s !== 200 || !x.d.url) { paying = false; paintPro(state); return say('error'); }
+        lsSet(ORDER_KEY, JSON.stringify({ id: x.d.order, t: Date.now() }));
+        // the provider's page opens in this tab and sends the buyer back to the site
+        window.location.assign(x.d.url);
+      })
+      .catch(function () { paying = false; paintPro(state); say('error'); });
+  }
+
+  /* While the window is open and an invoice waits, the server is asked again every 15 seconds. */
+  var watch = null, watched = 0;
+  function watchOrder() {
+    clearTimeout(watch);
+    if (!pro || !pro.open || watched >= 40 || !ls(ORDER_KEY)) return;
+    watch = setTimeout(function () { watched++; check(false); }, 15000);
+  }
+
+  /* Asks the server what became of the last invoice. `loud`: the buyer pressed the button. */
+  function check(loud) {
+    var saved = null;
+    try { saved = JSON.parse(ls(ORDER_KEY) || 'null'); } catch (e) {}
+    if (!saved || !saved.id) { if (loud) say('notyet'); return; }
+    // an invoice lives two hours; a day later there is nothing left to ask about
+    if (Date.now() - saved.t > 86400000) { lsSet(ORDER_KEY, null); showInvoice(null); return; }
+    if (loud) say('checking');
+    fetch('/api/pay/status?order=' + encodeURIComponent(saved.id), { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.status === 'paid' && d.user) {
+          lsSet(ORDER_KEY, null);
+          showInvoice(null);
+          write({ enabled: true, pro: state.pro, pay: state.pay, guestMinutes: state.guestMinutes, user: d.user });
+          if (pro && !pro.open) show(pro);
+          say('paid', dateText(d.user.paidUntil));
+        } else if (d.status === 'pending') {
+          showInvoice(d.url || null);
+          // back from the payment page before the network confirmed the transfer:
+          // say so once instead of showing the lock as if nothing had happened
+          var shown = null;
+          try { shown = sessionStorage.getItem(ORDER_KEY); } catch (e) {}
+          var fresh = Date.now() - saved.t < 30 * 60000 && shown !== saved.id;
+          if (fresh && pro && !pro.open && !dlg.open) {
+            try { sessionStorage.setItem(ORDER_KEY, saved.id); } catch (e) {}
+            closeNav(); show(pro); paintPay(); paintPro(state);
+            loud = true;
+          }
+          if (loud) say('notyet');
+          watchOrder();
+        } else {
+          lsSet(ORDER_KEY, null);
+          showInvoice(null);
+          if (loud) say('');
+        }
+      })
+      .catch(function () { if (loud) say('notyet'); });
+  }
+
+  /* ---- clicks ---- */
   var sw = document.querySelector('.auth-switch');
+  var SEL = '[data-auth-open],[data-auth-close],[data-auth-retry],[data-auth-menu],[data-auth-logout],[data-pro-open],[data-pro-close],[data-pro-check],[data-admin-go],#proPay';
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-auth-open],[data-auth-close],[data-auth-retry],[data-auth-menu],[data-auth-logout]') : null;
+    var el = e.target.closest ? e.target.closest(SEL) : null;
     if (!el) { if (sw && !(e.target.closest && e.target.closest('.auth-menu'))) sw.classList.remove('open'); return; }
-    if (el.hasAttribute('data-auth-open')) openDlg();
+    if (el.hasAttribute('data-auth-open')) { thenPro = el.hasAttribute('data-then-pro'); openDlg(); }
     else if (el.hasAttribute('data-auth-close')) closeDlg();
     else if (el.hasAttribute('data-auth-retry')) begin();
     else if (el.hasAttribute('data-auth-menu')) { if (sw) sw.classList.toggle('open'); }
+    else if (el.hasAttribute('data-admin-go')) window.location.assign('/admin/');
+    else if (el.hasAttribute('data-pro-open')) openPro();
+    else if (el.hasAttribute('data-pro-close')) hide(pro);
+    else if (el.hasAttribute('data-pro-check')) check(true);
+    else if (el.id === 'proPay') pay();
     else if (el.hasAttribute('data-auth-logout')) {
       if (sw) sw.classList.remove('open');
-      write(true, null);
+      var s = state || {};
+      write({ enabled: true, pro: s.pro, pay: s.pay, guestMinutes: s.guestMinutes, user: null });
       // if the request did not get through, the cookie is still there: show the truth
       fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).catch(refresh);
     }
   }, true); // capture: the other header menus stop their clicks from bubbling
+
+  /* ---- start ---- */
+  var cached = read();
+  paint(cached);
+  var stale = !cached || Date.now() - cached.t > (cached.enabled ? TTL_ON : TTL_OFF);
+  // a visitor facing the lock (once a minute at most) or back from the payment page gets a fresh answer
+  var returning = !!ls(ORDER_KEY);
+  var covered = root.getAttribute('data-lock') === 'on' && Date.now() - cached.t > 60000;
+  var first = (stale || returning || covered) ? refresh() : Promise.resolve();
+  first.then(function () {
+    if (!state || !state.pro) return;
+    if (returning && state.user) check(false);
+    // the bot's reminders link here
+    if (location.hash === '#pro') openPro();
+  });
 })();

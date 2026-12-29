@@ -80,6 +80,53 @@ export async function hashIp(ip, secret) {
   return (await hmac(secret, `ip:${ip}`)).slice(0, 22);
 }
 
+function unb64u(text) {
+  if (!/^[A-Za-z0-9_-]*$/.test(text)) return null;
+  try {
+    const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (text.length % 4)) % 4));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The payload of a JWT signed with HS256 and `secret`; null when the token is
+ * malformed, signed with anything else, forged, not yet valid or expired. The
+ * payment provider signs its notifications this way.
+ */
+export async function readJwtHs256(token, secret, now = Date.now()) {
+  if (typeof token !== 'string' || !secret) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [h, p, s] = parts;
+  const head = unb64u(h);
+  const body = unb64u(p);
+  const sig = unb64u(s);
+  if (!head || !body || !sig) return null;
+  const dec = new TextDecoder();
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(dec.decode(head));
+    payload = JSON.parse(dec.decode(body));
+  } catch {
+    return null;
+  }
+  // "none" and the public-key algorithms are refused: only the shared secret counts
+  if (!header || typeof header !== 'object' || header.alg !== 'HS256') return null;
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  if (!(await crypto.subtle.verify('HMAC', key, sig, enc.encode(`${h}.${p}`)))) return null;
+  const sec = now / 1000;
+  // a minute of slack for clocks that disagree
+  if (typeof payload.exp === 'number' && payload.exp + 60 < sec) return null;
+  if (typeof payload.nbf === 'number' && payload.nbf - 60 > sec) return null;
+  return payload;
+}
+
 /** A keyed fingerprint of an account id: tells a returning account from a new one without keeping the id. */
 export async function fingerprint(uid, secret) {
   return (await hmac(secret, `gone:${uid}`)).slice(0, 32);

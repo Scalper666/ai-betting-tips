@@ -1,14 +1,25 @@
 ---
-// Telegram login, three placements of one feature:
+// Telegram login and the paid plan (Pro), the placements of one feature:
 //   part="header"  the button in the header bar (account menu once logged in)
 //   part="menu"    the same in the burger menu, for phones
 //   part="dialog"  the login window, once per page
+//   part="pro"     the subscription window: periods, prices, the pay button
+//   part="lock"    what covers a page for a visitor without a paid period
 // Everything stays hidden until /api/auth/me says the login is configured
-// (public/auth.js sets data-auth on <html>), so the site looks the same as
-// before on a project without the bot settings.
+// (public/auth.js sets data-auth on <html>), and the Pro parts until it says
+// the paid plan is on (data-pro), so the site looks the same as before on a
+// project without the settings.
 import { t } from '../i18n/index.js';
+import { PLANS, priceCents, usdt } from '../lib/plans.js';
 const { lang = 'en', part = 'header' } = Astro.props;
 const T = (k) => t(lang, k);
+const plans = PLANS.map((p) => ({
+  id: p.id,
+  off: p.off,
+  name: T(`pro.${p.id}`),
+  sum: usdt(priceCents(p)),
+  per: T('pro.perMonth').replace('{sum}', usdt(Math.round(priceCents(p) / p.months))),
+}));
 ---
 {part === 'header' && (
   <div class="auth-switch">
@@ -21,7 +32,9 @@ const T = (k) => t(lang, k);
     </button>
     <div class="theme-menu auth-menu">
       <div class="tm-h">{T('auth.account')}</div>
-      <div class="auth-who"><b data-auth-name></b><span data-auth-handle></span></div>
+      <div class="auth-who"><b data-auth-name></b><span data-auth-handle></span><span class="auth-pro" data-pro-only data-pro-line></span></div>
+      <button data-pro-only data-pro-open>{T('pro.sub')}</button>
+      <button data-admin-only data-admin-go>Admin</button>
       <button data-auth-logout>{T('auth.logout')}</button>
       <p class="auth-del">{T('auth.delete')}</p>
     </div>
@@ -36,6 +49,8 @@ const T = (k) => t(lang, k);
     <div class="mn-auth-user auth-user">
       <span class="auth-ava" data-auth-initial></span>
       <b data-auth-name></b>
+      <button data-pro-only data-pro-open>{T('pro.sub')}</button>
+      <button data-admin-only data-admin-go>Admin</button>
       <button data-auth-logout>{T('auth.logout')}</button>
     </div>
   </div>
@@ -67,5 +82,52 @@ const T = (k) => t(lang, k);
       <button class="auth-retry" data-auth-retry>{T('auth.retry')}</button>
     </div>
     <p class="auth-note">{T('auth.note')}</p>
+  </dialog>
+)}
+{part === 'lock' && (
+  <div class="pro-lock" id="proLock" role="region" aria-labelledby="proLockT">
+    <div class="pro-card">
+      <span class="pro-badge">PRO</span>
+      <h2 id="proLockT">{T('pro.lockTitle')}</h2>
+      <p>{T('pro.lockBody')}</p>
+      <ul class="pro-prices">
+        {plans.map((p) => (<li><span>{p.name}</span><b>{p.sum} USDT</b>{p.off > 0 && <i>-{p.off}%</i>}</li>))}
+      </ul>
+      <button class="auth-go auth-guest" data-auth-open data-then-pro>{T('auth.title')} <span aria-hidden="true">→</span></button>
+      <button class="auth-go pro-go auth-user" data-pro-open>{T('pro.choose')} <span aria-hidden="true">→</span></button>
+      <a class="pro-terms" href="/terms/#pro">{T('pro.terms')}</a>
+    </div>
+  </div>
+)}
+{part === 'pro' && (
+  <dialog class="auth-dlg pro-dlg" id="proDlg" aria-labelledby="proTtl">
+    <button class="auth-x" data-pro-close aria-label={T('auth.close')}>✕</button>
+    <h2 id="proTtl"><span class="pro-badge">PRO</span> AI Betting Tips</h2>
+    <p class="pro-status" id="proStatus" data-until={T('pro.until')} data-ended={T('pro.ended')} data-none={T('pro.none')}></p>
+    <div class="pro-plans" role="radiogroup" aria-label={T('pro.choose')}>
+      {plans.map((p, i) => (
+        <label class="pro-plan">
+          <input type="radio" name="proPlan" value={p.id} data-sum={p.sum} checked={i === 0} />
+          <span class="pp-name">{p.name}{p.off > 0 && <i>-{p.off}%</i>}</span>
+          <span class="pp-sum">{p.sum} <small>USDT</small></span>
+          <span class="pp-per">{p.per}</span>
+        </label>
+      ))}
+    </div>
+    <div class="pro-method">
+      <img src="/brand/trybit-mark.svg" width="54" height="34" alt="Trybit" loading="lazy" />
+      <div><b>{T('pro.method')}</b><span>{T('pro.methodNote')}</span></div>
+    </div>
+    <div class="pro-open" id="proOpen" hidden>
+      <span>{T('pro.hasOpen')}</span>
+      <a id="proInvoice" rel="noopener">{T('pro.openInvoice')}</a>
+      <button data-pro-check>{T('pro.check')}</button>
+    </div>
+    <button class="auth-go pro-go auth-user" id="proPay" data-tpl={T('pro.payBtn')}>{T('pro.payBtn').replace('{sum}', plans[0].sum)}</button>
+    <button class="auth-go auth-guest" data-auth-open data-then-pro>{T('auth.title')} <span aria-hidden="true">→</span></button>
+    <p class="pro-msg" id="proMsg" aria-live="polite"
+      data-soon={T('pro.paySoon')} data-error={T('pro.payError')} data-busy={T('pro.payBusy')}
+      data-checking={T('pro.checking')} data-paid={T('pro.paid')} data-notyet={T('pro.notYet')}></p>
+    <p class="auth-note">{T('pro.payNote')}{' '}<a href="/terms/#pro">{T('pro.terms')}</a></p>
   </dialog>
 )}

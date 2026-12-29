@@ -1571,7 +1571,7 @@ select.cal-sel:focus{outline:none;border-color:var(--mint)}
   background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;font:700 14.5px/1 'Space Grotesk',sans-serif;
   box-shadow:0 8px 22px rgba(42,171,238,.3);transition:.15s}
 .auth-go:hover{color:#fff;transform:translateY(-1px);box-shadow:0 12px 28px rgba(42,171,238,.45)}
-.auth-go:not([href]){opacity:.45;pointer-events:none;box-shadow:none}
+a.auth-go:not([href]){opacity:.45;pointer-events:none;box-shadow:none}
 /* the code: four tiles, the one thing to look at in this window */
 .auth-pin{display:flex;gap:8px}
 .auth-pin span{flex:1;height:58px;border-radius:12px;background:var(--bg-2);border:1px solid var(--border-2);
@@ -1595,3 +1595,84 @@ select.cal-sel:focus{outline:none;border-color:var(--mint)}
 .auth-dlg[data-msg="busy"] .auth-retry{display:none}
 .auth-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);
   font-size:11.5px;line-height:1.5;color:var(--text-mute)}
+
+/* =====================================================================
+   Paid plan (Pro): the cover over a page, the subscription window
+   (src/components/AuthUi.astro parts "lock" and "pro", public/auth.js)
+   Nothing here shows until <html data-pro="on">; the cover needs
+   data-lock="on" as well. Legal pages carry data-free and have no cover.
+   ===================================================================== */
+:root:not([data-pro]) [data-pro-only],:root:not([data-admin]) [data-admin-only]{display:none !important}
+.auth-pro{color:var(--win) !important;font-weight:700}
+.auth-pro:empty{display:none}
+button.auth-go{width:100%;cursor:pointer}
+.auth-go:disabled{opacity:.45;pointer-events:none;box-shadow:none}
+.pro-go{background:var(--btn-grad);color:var(--btn-ink);box-shadow:0 8px 22px rgba(var(--btn-rgb),.3)}
+.pro-go:hover{color:var(--btn-ink);box-shadow:0 12px 28px rgba(var(--btn-rgb),.45)}
+.pro-badge{display:inline-block;padding:3px 9px;border-radius:7px;background:linear-gradient(135deg,#ffe873,#fcd535);
+  color:#0c0c0e;font:800 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.08em}
+
+/* The cover sits under the sticky header (z-index 80) and the bottom dock, so
+   the login, the language and the legal links stay in reach. It blurs what is
+   behind it instead of filtering the page itself: cheap on long pages. */
+.pro-lock{display:none}
+:root[data-lock="on"] .pro-lock{display:grid;place-items:center;position:fixed;inset:0;z-index:70;
+  padding:96px 14px 40px;overflow:auto;
+  background:rgba(8,12,18,.64);background:color-mix(in srgb,var(--bg-0) 68%,transparent);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.pro-card{width:100%;max-width:400px;padding:24px 22px 18px;border-radius:18px;border:1px solid var(--border-2);
+  background:var(--surface);box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center}
+.pro-card h2{margin:12px 0 8px;font-size:20px;line-height:1.2}
+.pro-card p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--text-dim)}
+.pro-prices{list-style:none;margin:0 0 16px;padding:0;border:1px solid var(--border);border-radius:12px;text-align:left}
+.pro-prices li{display:flex;align-items:baseline;gap:8px;padding:9px 12px;font-size:13.5px}
+.pro-prices li+li{border-top:1px solid var(--border)}
+.pro-prices span{flex:1;color:var(--text-dim)}
+.pro-prices b{font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
+.pro-prices i,.pp-name i{font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:5px;
+  background:var(--mint-soft);color:var(--mint)}
+.pro-terms{display:inline-block;margin-top:12px;font-size:12px;color:var(--text-mute);text-decoration:underline}
+.pro-terms:hover{color:var(--text)}
+@media (max-width:640px){
+  /* phones: the bar is lower, the dock with two promo buttons is taller */
+  :root[data-lock="on"] .pro-lock{padding:70px 10px 176px;place-items:start center}
+  .pro-card{padding:20px 16px 14px}
+}
+
+/* the subscription window, on top of the login window's own styles */
+.pro-dlg{max-width:452px}
+.pro-status{margin:-10px 0 14px;font-size:13px;color:var(--text-dim)}
+.pro-status:empty{display:none}
+.pro-status[data-kind="until"]{color:var(--win);font-weight:700}
+.pro-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pro-plan{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 10px;border-radius:12px;
+  border:1px solid var(--border-2);background:var(--bg-2);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pro-plan input{position:absolute;opacity:0;pointer-events:none}
+.pro-plan:hover{border-color:var(--border-3)}
+.pro-plan:has(input:checked){border-color:var(--mint);box-shadow:0 0 0 2px var(--mint-soft)}
+.pro-plan:has(input:focus-visible){outline:2px solid #2aabee;outline-offset:2px}
+.pro-plan input:checked~.pp-sum{color:var(--mint)}
+.pp-name{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text-dim)}
+.pp-sum{font:800 20px/1.1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
+.pp-sum small{margin-left:2px;font-size:11px;font-weight:700;color:var(--text-mute)}
+.pp-per{font-size:11px;line-height:1.35;color:var(--text-mute)}
+@media (max-width:480px){
+  .pro-plans{grid-template-columns:1fr}
+  .pro-plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 12px}
+  .pp-sum{grid-row:1/3;grid-column:2;text-align:right}
+}
+.pro-method{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:14px;border-radius:12px;border:1px solid var(--border)}
+.pro-method img{flex:none;border-radius:5px}
+.pro-method b{display:block;font-size:13px;color:var(--text)}
+.pro-method span{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--text-mute)}
+.pro-open{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;margin-bottom:12px;border-radius:12px;
+  background:var(--mint-soft);font-size:12.5px;color:var(--text)}
+.pro-open[hidden]{display:none}
+.pro-open a{font-weight:700;color:var(--mint);text-decoration:underline;cursor:pointer}
+.pro-open button{padding:5px 10px;border-radius:8px;border:1px solid var(--border-2);font-size:12.5px;font-weight:700;color:var(--text)}
+.pro-msg{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--text-dim)}
+.pro-msg:empty{display:none}
+.pro-msg[data-kind="paid"]{color:var(--win);font-weight:700}
+.pro-msg[data-kind="error"],.pro-msg[data-kind="busy"]{color:var(--lose)}
+.auth-note a{color:var(--text-dim);text-decoration:underline}
+.mn-auth-user{flex-wrap:wrap}

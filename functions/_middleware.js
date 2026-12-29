@@ -76,10 +76,11 @@ export async function onRequest(context) {
   }
 
   const country = context.request.cf?.country;
-  // The login bot's webhook is called by Telegram's own servers, which sit in
-  // countries on the list (Singapore among them). The endpoint checks
-  // Telegram's secret header itself, so it is safe to let through.
-  if (country && BLOCKED.has(country) && path !== '/api/tg/webhook') {
+  // The login bot's webhook and the payment provider's notification are
+  // called by their own servers, which may sit in countries on the list
+  // (Telegram's are in Singapore). Each endpoint checks the caller itself
+  // (a secret header, a signed token), so both are safe to let through.
+  if (country && BLOCKED.has(country) && path !== '/api/tg/webhook' && path !== '/api/pay/postback') {
     return new Response(
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not available</title>
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">

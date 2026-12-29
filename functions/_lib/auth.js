@@ -16,13 +16,56 @@
 //                      sends it back with every update (secret)
 //   SESSION_SECRET     any long random string: signs the session cookie (secret)
 //
-// Ported from AIScalp (functions/_lib/auth.ts there). The users table already
-// carries the columns a paid plan will need (paid_until, trial, ref, ref_by,
-// reminded), so the billing code can be ported later without a migration.
+// The paid plan (Pro) is a second switch on top of the login:
+//
+//   AUTH_PRO           "on": the site is for accounts with a paid period
+//   TRYBIT_API_KEY     the payment provider's project API key (secret)
+//   TRYBIT_SECRET      the provider's project secret key: its notifications
+//                      are signed with it (secret)
+//   TRYBIT_SHOP_ID     the shop's id in the provider's account
+//   TRYBIT_TEST        "on": invoices confirmed in the provider's test mode
+//                      open access too. Off in production.
+//   TRYBIT_CURRENCIES  optional: the coins an invoice may be paid in, comma
+//                      separated; every coin of the project when unset
+//   TRYBIT_API_URL     optional: the provider's API address, for local tests
+//   GUEST_MINUTES      optional: free minutes a visitor gets before the lock;
+//                      0 when unset (owner's decision: the whole site is paid)
+//   TRIAL_DAYS         optional: free days a new account gets; 0 when unset
+//   TG_ADMIN_ID        optional: the owner's Telegram id; that account alone
+//                      opens /admin/ (accounts and payments, read-only)
+//
+// Ported from AIScalp (functions/_lib/auth.ts there). The users and payments
+// tables keep the invitation columns (ref, ref_by, ref_to, ref_c) unused, so
+// invitation rewards can be added later without a migration.
 import { cookieValue, readSession, sha256 } from './token.js';
 
 export function configured(env) {
   return Boolean(env.DB && env.TG_BOT_TOKEN && env.TG_BOT_USERNAME && env.TG_WEBHOOK_SECRET && env.SESSION_SECRET);
+}
+
+/** Payments work once the provider's three settings are in place. */
+export function payConfigured(env) {
+  return Boolean(env.TRYBIT_API_KEY && env.TRYBIT_SECRET && env.TRYBIT_SHOP_ID);
+}
+
+export function adminId(env) {
+  const n = Number(env.TG_ADMIN_ID);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+/** The owner's own account: the one the admin page opens for. */
+export function isAdmin(env, u) {
+  return Boolean(u) && adminId(env) === u.tg_id;
+}
+
+export function guestMinutes(env) {
+  const n = Number(env.GUEST_MINUTES);
+  return Number.isFinite(n) && n > 0 && n <= 1440 ? Math.round(n) : 0;
+}
+
+export function trialDays(env) {
+  const n = Number(env.TRIAL_DAYS);
+  return Number.isFinite(n) && n > 0 && n <= 365 ? Math.round(n) : 0;
 }
 
 export const COOKIE = 'abt_s';
@@ -79,6 +122,25 @@ export async function ensureSchema(db) {
       confirmed INTEGER NOT NULL DEFAULT 0
     )`),
     db.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
+    // one row per invoice; sums are USDT cents
+    db.prepare(`CREATE TABLE IF NOT EXISTS payments (
+      id TEXT PRIMARY KEY,
+      tg_id INTEGER NOT NULL,
+      plan TEXT NOT NULL,
+      days INTEGER NOT NULL,
+      amount_c INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created INTEGER NOT NULL,
+      paid INTEGER,
+      invoice TEXT,
+      link TEXT,
+      ref_to INTEGER,
+      ref_c INTEGER NOT NULL DEFAULT 0,
+      -- 1: confirmed in the provider's test mode, no money came
+      test INTEGER NOT NULL DEFAULT 0
+    )`),
+    db.prepare('CREATE INDEX IF NOT EXISTS payments_user ON payments (tg_id, created)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS payments_invoice ON payments (invoice)'),
     // what is left of a deleted account: a keyed fingerprint and the access it had
     db.prepare('CREATE TABLE IF NOT EXISTS gone (h TEXT PRIMARY KEY, paid_until INTEGER, trial INTEGER NOT NULL DEFAULT 0, reminded INTEGER NOT NULL DEFAULT 0)'),
   ]);
@@ -114,6 +176,8 @@ export function publicUser(u) {
   return {
     name: u.first_name || u.username || 'Telegram',
     username: u.username ?? null,
+    // the end of the paid period, in seconds; null before one was bought
+    paidUntil: u.paid_until ?? null,
   };
 }
 
