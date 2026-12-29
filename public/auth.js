@@ -12,12 +12,18 @@
 
    The lock is a cover over a page that is all there in the HTML (owner's
    decision: the pages stay in search). It keeps honest visitors out; it is
-   not a vault. What is paid for is checked on the server only in /api/pay. */
+   not a vault. What is paid for is checked on the server only in /api/pay.
+
+   Invitations: a visitor who arrives with ?ref=CODE keeps the code in this
+   browser; it goes to the server with the login, and the account it creates
+   is counted for the inviter. The first code a browser saw is the one kept. */
 (function () {
   'use strict';
   var KEY = 'abt-auth';
   var GUEST_KEY = 'abt-guest';
   var ORDER_KEY = 'abt-order';
+  var REF_KEY = 'abt-ref';
+  var REF_RE = /^[A-Za-z0-9_-]{6,16}$/;
   var TTL_ON = 10 * 60 * 1000;   // login configured: re-check every 10 minutes
   var TTL_OFF = 30 * 60 * 1000;  // not configured: every 30
   var root = document.documentElement;
@@ -42,6 +48,12 @@
     paint(v);
   }
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function storedRef() { var r = ls(REF_KEY); return r && REF_RE.test(r) ? r : null; }
+  try {
+    var came = new URLSearchParams(location.search).get('ref');
+    if (came && REF_RE.test(came) && !ls(REF_KEY)) lsSet(REF_KEY, came);
+  } catch (e) {}
+  function money(c) { return (Math.round(c) / 100).toFixed(2).replace(/\.?0+$/, ''); }
   function dateText(sec) {
     try { return new Date(sec * 1000).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }); }
     catch (e) { return new Date(sec * 1000).toISOString().slice(0, 10); }
@@ -128,7 +140,7 @@
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ lang: lang })
+      body: JSON.stringify({ lang: lang, ref: storedRef() })
     })
       .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
       .then(function (x) {
@@ -316,9 +328,101 @@
       .catch(function () { if (loud) say('notyet'); });
   }
 
+  /* ---- the invitation window ---- */
+  var refDlg = document.getElementById('refDlg');
+  var refMsg = document.getElementById('refMsg');
+  var refForm = document.getElementById('refForm');
+  var refSend = document.getElementById('refSend');
+  var refBusy = false;
+  function byId(id) { return document.getElementById(id); }
+  function refSay(key, sum, net) {
+    if (!refMsg) return;
+    var text = key ? (refMsg.getAttribute('data-' + key) || '') : '';
+    refMsg.textContent = text.replace('{sum}', sum || '').replace('{net}', net || '');
+    refMsg.setAttribute('data-kind', key || '');
+  }
+  function paintRef(r) {
+    var home = location.origin + (lang === 'en' ? '/' : '/' + lang + '/');
+    byId('refUrl').value = r.code ? home + '?ref=' + r.code : '';
+    var lead = byId('refLead');
+    lead.textContent = (lead.getAttribute('data-tpl') || '').replace('{n}', String(r.percent));
+    byId('refInvited').textContent = r.invited;
+    byId('refPaying').textContent = r.paying;
+    byId('refEarned').textContent = money(r.earned);
+    byId('refPaidOut').textContent = money(r.paidOut);
+    byId('refBalance').textContent = money(r.balance);
+    var can = !r.request && r.payouts && r.balance >= r.min && r.balance > 0;
+    refForm.hidden = !can;
+    if (can) refSend.textContent = (refSend.getAttribute('data-tpl') || '').replace('{sum}', money(r.balance));
+    if (r.request) refSay('pending', money(r.request.amount), r.request.network);
+    else if (!r.payouts) refSay(r.balance > 0 ? 'off' : '');
+    else if (!can) refSay('min', money(r.min));
+    else refSay('');
+  }
+  function loadRef() {
+    refDlg.setAttribute('data-state', 'load');
+    return fetch('/api/account', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
+      .then(function (x) {
+        if (x.s === 401) { hide(refDlg); write({ enabled: true, pro: state.pro, pay: state.pay, guestMinutes: state.guestMinutes, user: null }); return; }
+        if (x.s !== 200 || !x.d.ref) { refSay('load'); return; }
+        refDlg.setAttribute('data-state', 'ready');
+        paintRef(x.d.ref);
+      })
+      .catch(function () { refSay('load'); });
+  }
+  function openRef() {
+    if (!refDlg || !state || !state.user || !canBuy(state)) return;
+    closeNav();
+    each('.auth-switch', function (el) { el.classList.remove('open'); });
+    if (!show(refDlg)) return;
+    refSay('');
+    refForm.hidden = true;
+    loadRef();
+  }
+  if (refDlg) {
+    refDlg.addEventListener('click', function (e) { if (e.target === refDlg) hide(refDlg); });
+    byId('refUrl').addEventListener('focus', function () { this.select(); });
+    byId('refCopy').addEventListener('click', function () {
+      var btn = this, input = byId('refUrl');
+      if (!input.value) return;
+      function done() {
+        btn.textContent = btn.getAttribute('data-copied');
+        setTimeout(function () { btn.textContent = btn.getAttribute('data-copy'); }, 1600);
+      }
+      // the clipboard API needs a secure page; the old command covers the rest
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(done, function () { input.select(); });
+      else { input.select(); try { if (document.execCommand('copy')) done(); } catch (e) {} }
+    });
+    refForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (refBusy) return;
+      var wallet = byId('refWallet').value.trim();
+      if (!/^[A-Za-z0-9_-]{24,100}$/.test(wallet)) { refSay('bad'); return; }
+      refBusy = true; refSend.disabled = true; refSay('');
+      fetch('/api/ref/payout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ network: byId('refNet').value, wallet: wallet })
+      })
+        .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
+        .then(function (x) {
+          refBusy = false; refSend.disabled = false;
+          if (x.s === 400) return refSay('bad');
+          if (x.s === 503) return refSay('off');
+          if (x.s !== 200 && x.s !== 409) return refSay('err');
+          // sent, or the balance changed meanwhile: either way show what the server holds now
+          byId('refWallet').value = '';
+          loadRef();
+        })
+        .catch(function () { refBusy = false; refSend.disabled = false; refSay('err'); });
+    });
+  }
+
   /* ---- clicks ---- */
   var sw = document.querySelector('.auth-switch');
-  var SEL = '[data-auth-open],[data-auth-close],[data-auth-retry],[data-auth-menu],[data-auth-logout],[data-pro-open],[data-pro-close],[data-pro-check],[data-admin-go],#proPay';
+  var SEL = '[data-auth-open],[data-auth-close],[data-auth-retry],[data-auth-menu],[data-auth-logout],[data-pro-open],[data-pro-close],[data-pro-check],[data-ref-open],[data-ref-close],[data-admin-go],#proPay';
   document.addEventListener('click', function (e) {
     var el = e.target.closest ? e.target.closest(SEL) : null;
     if (!el) { if (sw && !(e.target.closest && e.target.closest('.auth-menu'))) sw.classList.remove('open'); return; }
@@ -329,6 +433,8 @@
     else if (el.hasAttribute('data-admin-go')) window.location.assign('/admin/');
     else if (el.hasAttribute('data-pro-open')) openPro();
     else if (el.hasAttribute('data-pro-close')) hide(pro);
+    else if (el.hasAttribute('data-ref-open')) openRef();
+    else if (el.hasAttribute('data-ref-close')) hide(refDlg);
     else if (el.hasAttribute('data-pro-check')) check(true);
     else if (el.id === 'proPay') pay();
     else if (el.hasAttribute('data-auth-logout')) {
@@ -353,5 +459,6 @@
     if (returning && state.user) check(false);
     // the bot's reminders link here
     if (location.hash === '#pro') openPro();
+    else if (location.hash === '#invite') openRef();
   });
 })();

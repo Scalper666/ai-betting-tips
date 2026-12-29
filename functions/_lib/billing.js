@@ -1,14 +1,14 @@
 // Paid periods: invoices at the payment provider (Trybit), the access a paid
-// invoice opens, and the bot's reminders. A file without an onRequest export
-// is not a route. Ported from AIScalp (functions/_lib/billing.ts there),
-// without the invitation rewards.
+// invoice opens, the inviter's share, days given by hand and the bot's
+// reminders. A file without an onRequest export is not a route. Ported from
+// AIScalp (functions/_lib/billing.ts there).
 //
 // An invoice is believed only when the provider's own API says it is paid.
 // The notification the provider sends is a signal to go and ask, nothing more:
 // a forged or replayed notification therefore opens nothing.
-import { nowSec, tg } from './auth.js';
+import { adminId, nowSec, refPercent, tg } from './auth.js';
 import { billCopy, proLink } from './billCopy.js';
-import { priceCents } from '../../src/lib/plans.js';
+import { priceCents, refShare, usdt } from '../../src/lib/plans.js';
 
 const API = 'https://api.trybit.com/v2';
 /** how long an invoice waits for the transfer */
@@ -108,18 +108,25 @@ const dateText = (sec, lang) => {
 };
 
 /**
- * Opens the period a paid invoice bought. The two writes are one transaction
- * and both look at the invoice's state, so an invoice counts once however
- * many times this runs.
+ * Opens the period a paid invoice bought and credits the inviter. The two
+ * writes are one transaction and both look at the invoice's state, so an
+ * invoice counts once however many times this runs. An invoice confirmed in
+ * the provider's test mode brought no money: it credits nobody.
  */
 async function apply(env, pay, test = false) {
   const now = nowSec();
+  const share = test ? 0 : refShare(pay.amount_c, refPercent(env));
   const done = await env.DB.batch([
     // a period bought before the last one ran out is added to what is left
     env.DB.prepare(`UPDATE users SET paid_until = MAX(COALESCE(paid_until, 0), ?1) + ?2, trial = 0, reminded = 0
       WHERE tg_id = ?3 AND EXISTS (SELECT 1 FROM payments WHERE id = ?4 AND status != 'paid')`)
       .bind(now, pay.days * 86400, pay.tg_id, pay.id),
-    env.DB.prepare("UPDATE payments SET status = 'paid', paid = ?1, test = ?3 WHERE id = ?2 AND status != 'paid'").bind(now, pay.id, test ? 1 : 0),
+    // the inviter is credited only while that account exists
+    env.DB.prepare(`UPDATE payments SET status = 'paid', paid = ?1, test = ?5,
+      ref_to = CASE WHEN ?3 > 0 THEN (SELECT i.tg_id FROM users u JOIN users i ON i.tg_id = u.ref_by WHERE u.tg_id = ?2) ELSE NULL END,
+      ref_c = CASE WHEN ?3 > 0 AND EXISTS (SELECT 1 FROM users u JOIN users i ON i.tg_id = u.ref_by WHERE u.tg_id = ?2) THEN ?3 ELSE 0 END
+      WHERE id = ?4 AND status != 'paid'`)
+      .bind(now, pay.tg_id, share, pay.id, test ? 1 : 0),
   ]);
   if (!done[1]?.meta?.changes) return;
 
@@ -127,6 +134,94 @@ async function apply(env, pay, test = false) {
   if (buyer?.paid_until) {
     await tg(env, 'sendMessage', { chat_id: pay.tg_id, text: billCopy(buyer.lang).paid.replace('{date}', dateText(buyer.paid_until, buyer.lang)) });
   }
+  const row = await env.DB.prepare('SELECT ref_to, ref_c FROM payments WHERE id = ?').bind(pay.id).first();
+  if (row?.ref_to && row.ref_c > 0) {
+    const inviter = await env.DB.prepare('SELECT lang FROM users WHERE tg_id = ?').bind(row.ref_to).first();
+    const sum = await refSummary(env, row.ref_to);
+    await tg(env, 'sendMessage', {
+      chat_id: row.ref_to,
+      text: billCopy(inviter?.lang).refEarned.replace('{sum}', usdt(row.ref_c)).replace('{balance}', usdt(sum.balance)),
+    });
+  }
+}
+
+/**
+ * An account's invitation reward: how many accounts came through its link,
+ * how many of them paid, and the money (USDT cents): credited, paid out,
+ * asked out and not paid yet, and what can be asked out now.
+ */
+export async function refSummary(env, uid) {
+  const r = await env.DB.prepare(`SELECT
+    (SELECT COUNT(*) FROM users WHERE ref_by = ?1) AS invited,
+    (SELECT COUNT(DISTINCT tg_id) FROM payments WHERE ref_to = ?1 AND status = 'paid' AND tg_id != 0) AS paying,
+    (SELECT COALESCE(SUM(ref_c), 0) FROM payments WHERE ref_to = ?1 AND status = 'paid') AS earned,
+    (SELECT COALESCE(SUM(amount_c), 0) FROM payouts WHERE tg_id = ?1 AND status = 'done') AS paidOut,
+    (SELECT COALESCE(SUM(amount_c), 0) FROM payouts WHERE tg_id = ?1 AND status = 'pending') AS pending`)
+    .bind(uid).first();
+  const s = { invited: Number(r?.invited ?? 0), paying: Number(r?.paying ?? 0), earned: Number(r?.earned ?? 0), paidOut: Number(r?.paidOut ?? 0), pending: Number(r?.pending ?? 0) };
+  return { ...s, balance: Math.max(0, s.earned - s.paidOut - s.pending) };
+}
+
+const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Tells the owner about a payout request, with the address ready to copy. */
+export async function announcePayout(env, id) {
+  const admin = adminId(env);
+  if (admin === null) return;
+  const p = await env.DB.prepare(`SELECT p.id, p.amount_c, p.network, p.wallet, p.tg_id, u.first_name, u.username
+    FROM payouts p LEFT JOIN users u ON u.tg_id = p.tg_id WHERE p.id = ?`).bind(id).first();
+  if (!p) return;
+  const who = p.username ? `@${p.username}` : (p.first_name ?? String(p.tg_id));
+  await tg(env, 'sendMessage', {
+    chat_id: admin,
+    parse_mode: 'HTML',
+    text: `Заявка на выплату #${p.id}: <b>${usdt(p.amount_c)} USDT</b> (${esc(p.network)})\n<code>${esc(p.wallet)}</code>\n${esc(who)}\n\nОтправил перевод: /paid ${p.id}\nОтказать: /reject ${p.id}`,
+  });
+}
+
+/**
+ * Closes an open payout request: sent (`done`) or declined, in which case the
+ * sum goes back to the account's balance. The account is told in the bot.
+ * False when there is no such open request. The bot's /paid and /reject and
+ * the admin page both end here.
+ */
+export async function closePayout(env, id, done) {
+  const took = await env.DB.prepare("UPDATE payouts SET status = ?, done = ? WHERE id = ? AND status = 'pending'")
+    .bind(done ? 'done' : 'rejected', nowSec(), id).run();
+  if (!took.meta?.changes) return false;
+  const p = await env.DB.prepare('SELECT p.tg_id, p.amount_c, p.network, u.lang FROM payouts p LEFT JOIN users u ON u.tg_id = p.tg_id WHERE p.id = ?').bind(id).first();
+  if (p && p.tg_id) {
+    const c = billCopy(p.lang);
+    await tg(env, 'sendMessage', { chat_id: p.tg_id, text: (done ? c.payoutDone : c.payoutRejected).replace('{sum}', usdt(p.amount_c)).replace('{net}', p.network) });
+  }
+  return true;
+}
+
+/**
+ * Days of access the owner gives an account by hand (a negative number takes
+ * days back). No money is involved, so no invoice is written and nobody is
+ * credited: the gift is kept in its own table. Answers the new end of the
+ * period, or null when there is no such account or nothing to take from.
+ */
+export async function grantDays(env, uid, days) {
+  const now = nowSec();
+  const secs = days * 86400;
+  const took = days > 0
+    ? await env.DB.prepare(`UPDATE users SET paid_until = MAX(COALESCE(paid_until, 0), ?1) + ?2, trial = 0, reminded = 0 WHERE tg_id = ?3`)
+      .bind(now, secs, uid).run()
+    // taking days back never reminds the account that its period "has ended"
+    : await env.DB.prepare(`UPDATE users SET paid_until = paid_until + ?2, reminded = CASE WHEN paid_until + ?2 <= ?1 THEN 3 ELSE reminded END
+        WHERE tg_id = ?3 AND paid_until IS NOT NULL`).bind(now, secs, uid).run();
+  if (!took.meta?.changes) return null;
+  const u = await env.DB.prepare('SELECT lang, paid_until FROM users WHERE tg_id = ?').bind(uid).first();
+  await env.DB.prepare('INSERT INTO grants (tg_id, days, until, created) VALUES (?, ?, ?, ?)').bind(uid, days, u?.paid_until ?? null, now).run();
+  if (days > 0 && u?.paid_until) {
+    await tg(env, 'sendMessage', {
+      chat_id: uid,
+      text: billCopy(u.lang).gift.replace('{days}', String(days)).replace('{date}', dateText(u.paid_until, u.lang)),
+    });
+  }
+  return u?.paid_until ?? null;
 }
 
 let lastSweepTry = 0;

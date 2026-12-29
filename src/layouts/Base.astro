@@ -179,7 +179,10 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
 </head>
 <body>
   <Header active={active} lang={lang} i18nPath={i18nPath} langs={langs} />
-  <slot />
+  {/* What the paid plan covers is one element, so the paywall markup the
+      edge adds for search engines (functions/_middleware.js) can point at it.
+      Legal pages are open to everyone and carry no such wrapper. */}
+  {free ? <slot /> : <div class="paywall"><slot /></div>}
   <Footer lang={lang} />
 
   <!-- Legal note, pinned to the bottom edge and dismissible. Dismissal is

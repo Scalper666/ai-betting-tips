@@ -1624,6 +1624,11 @@ button.auth-go{width:100%;cursor:pointer}
   background:var(--surface);box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center}
 .pro-card h2{margin:12px 0 8px;font-size:20px;line-height:1.2}
 .pro-card p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--text-dim)}
+/* what the period opens: a plain checklist, left-aligned under a centred heading */
+.pro-inc{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.pro-inc li{position:relative;padding:3px 0 3px 22px;font-size:13px;line-height:1.45;color:var(--text)}
+.pro-inc li::before{content:"";position:absolute;left:3px;top:8px;width:9px;height:5px;
+  border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
 .pro-prices{list-style:none;margin:0 0 16px;padding:0;border:1px solid var(--border);border-radius:12px;text-align:left}
 .pro-prices li{display:flex;align-items:baseline;gap:8px;padding:9px 12px;font-size:13.5px}
 .pro-prices li+li{border-top:1px solid var(--border)}
@@ -1637,6 +1642,12 @@ button.auth-go{width:100%;cursor:pointer}
   /* phones: the bar is lower, the dock with two promo buttons is taller */
   :root[data-lock="on"] .pro-lock{padding:70px 10px 176px;place-items:start center}
   .pro-card{padding:20px 16px 14px}
+  /* the checklist must not push the button under the dock */
+  .pro-card p{margin-bottom:10px}
+  .pro-inc{margin-bottom:10px}
+  .pro-inc li{padding:2px 0 2px 21px;font-size:12.5px;line-height:1.4}
+  .pro-prices{margin-bottom:12px}
+  .pro-prices li{padding:7px 12px}
 }
 
 /* the subscription window, on top of the login window's own styles */
@@ -1676,3 +1687,29 @@ button.auth-go{width:100%;cursor:pointer}
 .pro-msg[data-kind="error"],.pro-msg[data-kind="busy"]{color:var(--lose)}
 .auth-note a{color:var(--text-dim);text-decoration:underline}
 .mn-auth-user{flex-wrap:wrap}
+
+/* the invitation window: the link, what it brought, a payout request */
+.ref-dlg{max-width:452px}
+.ref-dlg h2{margin-bottom:10px}
+.ref-lead{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--text-dim)}
+.ref-field{display:block;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mute)}
+.ref-row{display:flex;gap:8px;margin-bottom:16px}
+.ref-dlg input,.ref-dlg select{width:100%;min-width:0;height:42px;padding:0 12px;border-radius:11px;border:1px solid var(--border-2);
+  background:var(--bg-2);color:var(--text);font-size:13.5px}
+.ref-row input{flex:1;font-variant-numeric:tabular-nums;text-overflow:ellipsis}
+.ref-row button{flex:none;padding:0 14px;border-radius:11px;border:1px solid var(--border-2);font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
+.ref-row button:hover{border-color:var(--mint)}
+.ref-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0 0 14px;border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;background:var(--border)}
+.ref-nums>div{padding:10px 12px;background:var(--surface)}
+.ref-nums dt{font-size:11.5px;line-height:1.35;color:var(--text-mute)}
+.ref-nums dd{margin:3px 0 0;font:800 18px/1.1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
+.ref-nums small{margin-left:2px;font-size:11px;font-weight:700;color:var(--text-mute)}
+.ref-nums .ref-bal{grid-column:1/-1}
+.ref-nums .ref-bal dd{color:var(--mint)}
+.ref-dlg[data-state="load"] .ref-nums,.ref-dlg[data-state="load"] .ref-row{opacity:.45}
+.ref-pay[hidden]{display:none}
+.ref-pay select,.ref-pay input{margin-bottom:12px}
+.ref-warn{margin:-4px 0 12px;font-size:12px;line-height:1.45;color:var(--text-mute)}
+.ref-dlg .pro-msg[data-kind="pending"]{color:var(--text)}
+.ref-dlg .pro-msg[data-kind="bad"],.ref-dlg .pro-msg[data-kind="err"],.ref-dlg .pro-msg[data-kind="load"]{color:var(--lose)}

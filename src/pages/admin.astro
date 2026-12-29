@@ -1,7 +1,9 @@
 ---
 // The owner's page: accounts, their access and the money, read from
-// /api/admin. Nothing can be changed from here. The server answers only the
-// owner's account (TG_ADMIN_ID); this page just says so to anyone else.
+// /api/admin. Two things can be done from here: giving an account days of
+// access by hand and closing a payout request of the invitation program.
+// The server answers only the owner's account (TG_ADMIN_ID); this page just
+// says so to anyone else.
 // Russian only: it has one reader. Kept out of search and of the sitemap.
 import Base from '../layouts/Base.astro';
 ---
@@ -41,6 +43,8 @@ import Base from '../layouts/Base.astro';
       <div class="adm-tabs" role="tablist">
         <button role="tab" data-tab="users" aria-selected="true">Пользователи <span id="admNUsers"></span></button>
         <button role="tab" data-tab="payments" aria-selected="false">Оплаты <span id="admNPays"></span></button>
+        <button role="tab" data-tab="payouts" aria-selected="false">Выплаты <span id="admNOuts"></span></button>
+        <button role="tab" data-tab="grants" aria-selected="false">Выданные дни <span id="admNGrants"></span></button>
       </div>
 
       <section class="adm-box" id="admUsers">
@@ -61,7 +65,7 @@ import Base from '../layouts/Base.astro';
             <option value="paid">По сумме оплат</option>
           </select>
         </div>
-        <div class="adm-head adm-ucols"><span>Пользователь</span><span>Доступ</span><span>Оплачено</span><span>Регистрация</span><span>Был на сайте</span></div>
+        <div class="adm-head adm-ucols"><span>Пользователь</span><span>Доступ</span><span>Оплачено</span><span>Регистрация</span><span>Был на сайте</span><span></span></div>
         <div id="admUserRows"></div>
         <div class="adm-foot" id="admUserFoot"></div>
       </section>
@@ -81,6 +85,20 @@ import Base from '../layouts/Base.astro';
         <div class="adm-head adm-pcols"><span>Создан</span><span>Пользователь</span><span>Период</span><span>Сумма</span><span>Статус</span><span>Счёт</span></div>
         <div id="admPayRows"></div>
         <div class="adm-foot" id="admPayFoot"></div>
+      </section>
+
+      <section class="adm-box" id="admOuts" hidden>
+        <p class="adm-note">Вознаграждение за приглашённых вы отправляете сами, в USDT на кошелёк из заявки. После перевода нажмите «Выплачено» - участник получит сообщение в боте. «Отклонить» возвращает сумму ему на баланс.</p>
+        <div class="adm-head adm-ocols"><span>Заявка</span><span>Пользователь</span><span>Сумма</span><span>Сеть и кошелёк</span><span>Статус</span><span></span></div>
+        <div id="admOutRows"></div>
+        <div class="adm-foot" id="admOutFoot"></div>
+      </section>
+
+      <section class="adm-box" id="admGrants" hidden>
+        <p class="adm-note">Дни, которые вы выдали или забрали вручную. В суммы оплат они не входят. Выдать дни можно на вкладке «Пользователи».</p>
+        <div class="adm-head adm-gcols"><span>Когда</span><span>Пользователь</span><span>Дней</span><span>Доступ после этого</span></div>
+        <div id="admGrantRows"></div>
+        <div class="adm-foot" id="admGrantFoot"></div>
       </section>
     </div>
   </div>
@@ -102,7 +120,7 @@ import Base from '../layouts/Base.astro';
     .adm-btn:hover{color:var(--text);border-color:var(--border-3)}
     .adm-btn:disabled{opacity:.5;cursor:default}
 
-    .adm-ledgers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+    .adm-ledgers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
     .adm-ledger{border:1px solid var(--border);border-radius:12px;background:var(--surface)}
     .adm-ledger h2{margin:0;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim)}
     .adm-ledger dl{margin:0;padding:6px 14px 8px}
@@ -133,7 +151,19 @@ import Base from '../layouts/Base.astro';
     .adm-head,.adm-row{display:grid;gap:8px 14px;padding:10px 14px;border-bottom:1px solid var(--border)}
     .adm-head{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mute)}
     .adm-row{align-items:center;font-size:12.5px;color:var(--text-dim)}
-    .adm-ucols{grid-template-columns:minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}
+    .adm-ucols{grid-template-columns:minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr) auto}
+    .adm-ocols{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1.8fr) minmax(0,.9fr) auto}
+    .adm-gcols{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.6fr) minmax(0,1.2fr)}
+    .adm-note{margin:0;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.5;color:var(--text-mute)}
+    .adm-acts{display:flex;flex-wrap:wrap;gap:6px}
+    .adm-btn.sm{height:28px;padding:0 10px;font-size:12px}
+    .adm-btn.go{border-color:var(--mint);color:var(--mint)}
+    .adm-wallet{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--text);user-select:all}
+    /* the "give days" form opens under its row */
+    .adm-give{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg-2);font-size:12.5px;color:var(--text-dim)}
+    .adm-give input{width:92px;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--border-2);background:var(--surface);font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+    .adm-give .adm-msg{flex-basis:100%;font-size:12px;color:var(--text-mute)}
+    .adm-give .adm-msg[data-kind="error"]{color:var(--lose)}
     .adm-pcols{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr)}
     .adm-cell{min-width:0;overflow-wrap:anywhere}
     .adm-cell>i{display:none;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mute)}
@@ -152,6 +182,7 @@ import Base from '../layouts/Base.astro';
       /* narrow screens: the header row goes, every cell names itself, nothing is hidden */
       .adm-ledgers{grid-template-columns:1fr}
       .adm-head{display:none}
+      .adm-cell:empty{display:none}
       .adm-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
       .adm-cell>i{display:block}
       .adm-cell.wide{grid-column:1/-1}
@@ -206,6 +237,10 @@ import Base from '../layouts/Base.astro';
         return r.json();
       });
     }
+    function act(body) {
+      return fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d.status = r.status; return d; }); });
+    }
 
     /* A list read page by page: "more" adds the next one, a new query starts over. */
     function paged(rowsEl, footEl, draw, onPage) {
@@ -241,18 +276,50 @@ import Base from '../layouts/Base.astro';
 
     var tab = 'users', payUser = null;
 
+    /* Days by hand: a form under the account's row. A minus takes days back. */
+    function giveForm(u, row) {
+      var next = row.nextElementSibling;
+      if (next && next.className === 'adm-give') { next.remove(); return; }
+      var input = h('input', { type: 'number', step: '1', min: '-3650', max: '3650', value: '30', 'aria-label': 'Сколько дней' });
+      var msg = h('span', { cls: 'adm-msg' }, 'Срок прибавляется к текущему периоду. Число с минусом забирает дни. Человеку придёт сообщение в боте.');
+      var send = h('button', { cls: 'adm-btn sm go', on: function () {
+        var days = Number(input.value);
+        if (!Number.isInteger(days) || days === 0 || Math.abs(days) > 3650) { msg.setAttribute('data-kind', 'error'); msg.textContent = 'Введите целое число дней от -3650 до 3650, не ноль.'; return; }
+        send.disabled = true;
+        act({ action: 'grant', user: u.id, days: days }).then(function (d) {
+          send.disabled = false;
+          if (!d.ok) {
+            msg.setAttribute('data-kind', 'error');
+            msg.textContent = d.error === 'none' ? 'Забирать нечего: у аккаунта не было оплаченного периода.' : 'Не получилось. Попробуйте ещё раз.';
+            return;
+          }
+          gate(); users.open(usersQuery());
+        }).catch(function () { send.disabled = false; msg.setAttribute('data-kind', 'error'); msg.textContent = 'Не получилось. Попробуйте ещё раз.'; });
+      } }, 'Выдать');
+      var form = h('div', { cls: 'adm-give' }, h('b', null, whoName(u)), 'дней:', input);
+      [7, 30, 90, 365].forEach(function (n) { form.appendChild(h('button', { cls: 'adm-btn sm', on: function () { input.value = n; } }, '+' + n)); });
+      form.appendChild(send); form.appendChild(msg);
+      row.parentNode.insertBefore(form, row.nextSibling);
+      input.focus(); input.select();
+    }
+
     var users = paged($('admUserRows'), $('admUserFoot'), function (u, now) {
       var a = accessOf(u, now);
       var pay = u.paidN > 0
         ? h('button', { cls: 'adm-link', on: function () { showPayments(u); } }, h('b', null, money(u.paidC) + ' USDT'), h('small', null, 'счетов: ' + u.paidN))
         : h('button', { cls: 'adm-link', on: function () { showPayments(u); } }, 'нет оплат');
       var p = person(u);
-      return h('div', { cls: 'adm-row adm-ucols' },
-        cell('Пользователь', true, p[0], p[1]),
+      var refs = [];
+      if (u.by) refs.push('пригласил ' + whoName(u.by));
+      if (u.invited > 0) refs.push('привёл: ' + u.invited);
+      var row = h('div', { cls: 'adm-row adm-ucols' },
+        cell('Пользователь', true, p[0], p[1], refs.length > 0 && h('small', null, refs.join(' · '))),
         cell('Доступ', false, tag(ACCESS[a]), u.paidUntil != null && h('small', null, 'до ' + dateText(u.paidUntil) + (a !== 'expired' ? ', ' + daysText(u.paidUntil, now) : ''))),
         cell('Оплачено', false, pay),
         cell('Регистрация', false, dateText(u.created), h('small', null, daysText(u.created, now))),
-        cell('Был на сайте', false, dateText(u.seen), h('small', null, daysText(u.seen, now) + (u.lang ? ' · ' + u.lang : ''))));
+        cell('Был на сайте', false, dateText(u.seen), h('small', null, daysText(u.seen, now) + (u.lang ? ' · ' + u.lang : ''))),
+        cell('', true, h('button', { cls: 'adm-btn sm', on: function () { giveForm(u, row); } }, 'Выдать дни')));
+      return row;
     });
 
     var pays = paged($('admPayRows'), $('admPayFoot'), function (x) {
@@ -269,16 +336,53 @@ import Base from '../layouts/Base.astro';
       s.appendChild(document.createTextNode('Оплачено в выборке: ')); s.appendChild(h('b', null, money(d.paidC) + ' USDT'));
     });
 
+    var OUT = { pending: ['Ждёт выплаты', 'wait'], done: ['Выплачено', 'good'], rejected: ['Отклонена', ''] };
+    function closeOut(x, done) {
+      var sum = money(x.amountC) + ' USDT';
+      if (!confirm(done ? 'Вы уже отправили ' + sum + ' на этот кошелёк? Заявка закроется как выплаченная, участнику придёт сообщение.'
+        : 'Отклонить заявку на ' + sum + '? Сумма вернётся участнику на баланс, ему придёт сообщение.')) return;
+      act({ action: 'payout', id: x.id, done: done }).then(function (d) {
+        if (!d.ok) alert(d.error === 'none' ? 'Эта заявка уже закрыта.' : 'Не получилось. Попробуйте ещё раз.');
+        gate(); outs.open('view=payouts');
+      }).catch(function () { alert('Не получилось. Попробуйте ещё раз.'); });
+    }
+    var outs = paged($('admOutRows'), $('admOutFoot'), function (x) {
+      var p = person(x.user);
+      var acts = x.status === 'pending' && h('div', { cls: 'adm-acts' },
+        h('button', { cls: 'adm-btn sm go', on: function () { closeOut(x, true); } }, 'Выплачено'),
+        h('button', { cls: 'adm-btn sm', on: function () { closeOut(x, false); } }, 'Отклонить'));
+      return h('div', { cls: 'adm-row adm-ocols' },
+        cell('Заявка', false, '#' + x.id, h('small', null, dateTime(x.created))),
+        cell('Пользователь', false, p[0], p[1]),
+        cell('Сумма', false, h('b', null, money(x.amountC) + ' USDT')),
+        cell('Сеть и кошелёк', true, x.network, x.wallet ? h('small', { cls: 'adm-wallet' }, x.wallet) : null),
+        cell('Статус', false, tag(OUT[x.status] || [x.status, '']), x.done != null && h('small', null, dateTime(x.done))),
+        cell('', true, acts));
+    });
+    var gifts = paged($('admGrantRows'), $('admGrantFoot'), function (x, now) {
+      var p = person(x.user);
+      return h('div', { cls: 'adm-row adm-gcols' },
+        cell('Когда', false, dateTime(x.created)),
+        cell('Пользователь', false, p[0], p[1]),
+        cell('Дней', false, h('b', null, (x.days > 0 ? '+' : '') + x.days)),
+        cell('Доступ после этого', false, x.until != null ? 'до ' + dateText(x.until) : '-'));
+    });
+
     function usersQuery() { return 'view=users&q=' + encodeURIComponent($('admQ').value.trim()) + '&status=' + $('admAccess').value + '&sort=' + $('admSort').value; }
     function paysQuery() { return 'view=payments&status=' + $('admPayState').value + (payUser ? '&user=' + payUser.id : ''); }
     function openTab() {
       Array.prototype.forEach.call(box.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tab)); });
       $('admUsers').hidden = tab !== 'users';
       $('admPays').hidden = tab !== 'payments';
+      $('admOuts').hidden = tab !== 'payouts';
+      $('admGrants').hidden = tab !== 'grants';
       var chip = $('admPayUser');
       chip.hidden = !payUser;
       if (payUser) chip.firstElementChild.textContent = whoName(payUser);
-      if (tab === 'users') users.open(usersQuery()); else pays.open(paysQuery());
+      if (tab === 'users') users.open(usersQuery());
+      else if (tab === 'payments') pays.open(paysQuery());
+      else if (tab === 'payouts') outs.open('view=payouts');
+      else gifts.open('view=grants');
     }
     function showPayments(u) { payUser = u; $('admPayState').value = ''; tab = 'payments'; openTab(); }
 
@@ -295,8 +399,12 @@ import Base from '../layouts/Base.astro';
       el.appendChild(ledger('Аккаунты', acc));
       el.appendChild(ledger('Деньги, USDT', [['Получено всего', money(s.money.paidC)], ['За 30 дней', money(s.money.paid30C)], ['За 7 дней', money(s.money.paid7C)],
         ['Оплаченных счетов', s.money.paidN], ['Покупателей', s.money.buyers], ['Счетов ждут оплаты', s.money.openN], ['Тестовых оплат (не в суммах)', s.money.testN]]));
+      el.appendChild(ledger('Приглашения, USDT', [['Пришли по ссылкам', s.ref.invited], ['Начислено пригласившим', money(s.ref.earnedC)], ['Выплачено', money(s.ref.paidC)],
+        ['Заявок ждут выплаты', s.ref.askedN + (s.ref.askedN ? ' на ' + money(s.ref.askedC) : '')], ['Остаток к выплате', money(s.ref.owedC)], ['Выдач дней вручную', s.grants]]));
       $('admNUsers').textContent = s.users.total;
       $('admNPays').textContent = s.money.paidN;
+      $('admNOuts').textContent = s.ref.askedN || '';
+      $('admNGrants').textContent = s.grants || '';
       $('admAt').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
     }
 

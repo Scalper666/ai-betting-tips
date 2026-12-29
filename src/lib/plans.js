@@ -23,3 +23,21 @@ export function usdt(cents) {
   const v = Math.round(cents) / 100;
   return v.toFixed(2).replace(/\.?0+$/, '');
 }
+
+/** The inviter's share of every payment, percent, and the smallest sum that can be asked out, USDT cents. */
+export const REF_PERCENT = 20;
+export const REF_MIN_PAYOUT_C = 1000;
+
+/** The inviter's share of a payment, USDT cents, rounded down to a cent. */
+export function refShare(cents, percent) {
+  if (!(cents > 0) || !(percent > 0)) return 0;
+  return Math.floor(cents * Math.min(percent, 100) / 100);
+}
+
+/** The networks a reward can be paid out in. */
+export const PAYOUT_NETWORKS = ['TRC20', 'BEP20', 'TON', 'ERC20', 'Arbitrum'];
+
+/** A wallet address is checked only for shape: it is the owner who pays it out, by hand. */
+export function walletLooksRight(wallet) {
+  return typeof wallet === 'string' && /^[A-Za-z0-9_-]{24,100}$/.test(wallet);
+}

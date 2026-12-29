@@ -3,16 +3,27 @@
 //   part="header"  the button in the header bar (account menu once logged in)
 //   part="menu"    the same in the burger menu, for phones
 //   part="dialog"  the login window, once per page
-//   part="pro"     the subscription window: periods, prices, the pay button
+//   part="pro"     the subscription window (periods, prices, the pay button)
+//                  and the invitation window (the link, the reward, a payout)
 //   part="lock"    what covers a page for a visitor without a paid period
 // Everything stays hidden until /api/auth/me says the login is configured
 // (public/auth.js sets data-auth on <html>), and the Pro parts until it says
 // the paid plan is on (data-pro), so the site looks the same as before on a
 // project without the settings.
 import { t } from '../i18n/index.js';
-import { PLANS, priceCents, usdt } from '../lib/plans.js';
+import { PAYOUT_NETWORKS, PLANS, REF_PERCENT, priceCents, usdt } from '../lib/plans.js';
+import stats from '../data/stats.json';
 const { lang = 'en', part = 'header' } = Astro.props;
 const T = (k) => t(lang, k);
+// what a paid period opens, said with the site's own numbers: the count of
+// settled picks is read from the public record at build time
+const settled = Number(stats?.overall?.settled) || 0;
+const includes = [
+  T('pro.inc1'),
+  T('pro.inc2'),
+  settled > 0 ? T('pro.inc3').replace('{n}', settled.toLocaleString('en-US')) : null,
+  T('pro.inc4'),
+].filter(Boolean);
 const plans = PLANS.map((p) => ({
   id: p.id,
   off: p.off,
@@ -34,6 +45,7 @@ const plans = PLANS.map((p) => ({
       <div class="tm-h">{T('auth.account')}</div>
       <div class="auth-who"><b data-auth-name></b><span data-auth-handle></span><span class="auth-pro" data-pro-only data-pro-line></span></div>
       <button data-pro-only data-pro-open>{T('pro.sub')}</button>
+      <button data-pro-only data-ref-open>{T('ref.menu')}</button>
       <button data-admin-only data-admin-go>Admin</button>
       <button data-auth-logout>{T('auth.logout')}</button>
       <p class="auth-del">{T('auth.delete')}</p>
@@ -50,6 +62,7 @@ const plans = PLANS.map((p) => ({
       <span class="auth-ava" data-auth-initial></span>
       <b data-auth-name></b>
       <button data-pro-only data-pro-open>{T('pro.sub')}</button>
+      <button data-pro-only data-ref-open>{T('ref.menu')}</button>
       <button data-admin-only data-admin-go>Admin</button>
       <button data-auth-logout>{T('auth.logout')}</button>
     </div>
@@ -90,6 +103,9 @@ const plans = PLANS.map((p) => ({
       <span class="pro-badge">PRO</span>
       <h2 id="proLockT">{T('pro.lockTitle')}</h2>
       <p>{T('pro.lockBody')}</p>
+      <ul class="pro-inc">
+        {includes.map((x) => (<li>{x}</li>))}
+      </ul>
       <ul class="pro-prices">
         {plans.map((p) => (<li><span>{p.name}</span><b>{p.sum} USDT</b>{p.off > 0 && <i>-{p.off}%</i>}</li>))}
       </ul>
@@ -129,5 +145,34 @@ const plans = PLANS.map((p) => ({
       data-soon={T('pro.paySoon')} data-error={T('pro.payError')} data-busy={T('pro.payBusy')}
       data-checking={T('pro.checking')} data-paid={T('pro.paid')} data-notyet={T('pro.notYet')}></p>
     <p class="auth-note">{T('pro.payNote')}{' '}<a href="/terms/#pro">{T('pro.terms')}</a></p>
+  </dialog>
+  <dialog class="auth-dlg ref-dlg" id="refDlg" data-state="load" aria-labelledby="refTtl">
+    <button class="auth-x" data-ref-close aria-label={T('auth.close')}>✕</button>
+    <h2 id="refTtl">{T('ref.menu')}</h2>
+    <p class="ref-lead" id="refLead" data-tpl={T('ref.lead')}>{T('ref.lead').replace('{n}', String(REF_PERCENT))}</p>
+    <label class="ref-field" for="refUrl">{T('ref.link')}</label>
+    <div class="ref-row">
+      <input id="refUrl" type="text" readonly />
+      <button type="button" id="refCopy" data-copy={T('ref.copy')} data-copied={T('ref.copied')}>{T('ref.copy')}</button>
+    </div>
+    <dl class="ref-nums">
+      <div><dt>{T('ref.invited')}</dt><dd id="refInvited">0</dd></div>
+      <div><dt>{T('ref.paying')}</dt><dd id="refPaying">0</dd></div>
+      <div><dt>{T('ref.earned')}</dt><dd><span id="refEarned">0</span> <small>USDT</small></dd></div>
+      <div><dt>{T('ref.paidOut')}</dt><dd><span id="refPaidOut">0</span> <small>USDT</small></dd></div>
+      <div class="ref-bal"><dt>{T('ref.balance')}</dt><dd><span id="refBalance">0</span> <small>USDT</small></dd></div>
+    </dl>
+    <form class="ref-pay" id="refForm" hidden>
+      <label class="ref-field" for="refNet">{T('ref.network')}</label>
+      <select id="refNet">{PAYOUT_NETWORKS.map((n) => (<option value={n}>{n}</option>))}</select>
+      <label class="ref-field" for="refWallet">{T('ref.wallet')}</label>
+      <input id="refWallet" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" />
+      <p class="ref-warn">{T('ref.walletWarn')}</p>
+      <button class="auth-go pro-go" id="refSend" type="submit" data-tpl={T('ref.payoutSend')}></button>
+    </form>
+    <p class="pro-msg" id="refMsg" aria-live="polite"
+      data-min={T('ref.payoutMin')} data-pending={T('ref.payoutPending')} data-bad={T('ref.payoutBad')}
+      data-err={T('ref.payoutErr')} data-off={T('ref.payoutOff')} data-load={T('ref.loadErr')}></p>
+    <p class="auth-note"><a href="/terms/#invite">{T('ref.terms')}</a></p>
   </dialog>
 )}

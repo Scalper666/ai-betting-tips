@@ -21,16 +21,19 @@ export const onRequestPost = async ({ request, env }) => {
     if (!(await ensureWebhook(env, request))) return json({ error: 'bot' }, 502);
 
     let lang = 'en';
+    // the invitation code the visitor arrived with, if any
+    let ref = null;
     try {
       const body = await request.json();
       if (typeof body.lang === 'string' && LANGS.includes(body.lang)) lang = body.lang;
-    } catch { /* no body: English */ }
+      if (typeof body.ref === 'string' && /^[A-Za-z0-9_-]{6,16}$/.test(body.ref)) ref = body.ref;
+    } catch { /* no body: English, no invitation */ }
 
     const code = randomId();
     const token = randomId(24);
     const pin = randomPin();
-    await env.DB.prepare('INSERT INTO login_codes (code, poll, pin, lang, ip, created) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(code, await sha256(token), pin, lang, ip, now).run();
+    await env.DB.prepare('INSERT INTO login_codes (code, poll, pin, lang, ip, created, ref) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(code, await sha256(token), pin, lang, ip, now, ref).run();
 
     return json({ url: `https://t.me/${env.TG_BOT_USERNAME}?start=${code}`, pin, token, ttl: CODE_TTL });
   } catch {

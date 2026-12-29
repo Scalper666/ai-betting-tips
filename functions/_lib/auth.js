@@ -28,16 +28,19 @@
 //   TRYBIT_CURRENCIES  optional: the coins an invoice may be paid in, comma
 //                      separated; every coin of the project when unset
 //   TRYBIT_API_URL     optional: the provider's API address, for local tests
-//   GUEST_MINUTES      optional: free minutes a visitor gets before the lock;
-//                      0 when unset (owner's decision: the whole site is paid)
+//   GUEST_MINUTES      optional: minutes a new visitor reads before the lock;
+//                      5 when unset, "0" for no guest time at all
 //   TRIAL_DAYS         optional: free days a new account gets; 0 when unset
 //   TG_ADMIN_ID        optional: the owner's Telegram id; that account alone
-//                      opens /admin/ (accounts and payments, read-only)
+//                      opens /admin/ (accounts, payments, payout requests,
+//                      days given by hand) and gets the payout requests in the bot
+//   REF_PERCENT        optional: the inviter's share of a payment; 20 when unset
+//   REF_MIN_PAYOUT     optional: the smallest reward that can be asked out,
+//                      USDT; 10 when unset
 //
-// Ported from AIScalp (functions/_lib/auth.ts there). The users and payments
-// tables keep the invitation columns (ref, ref_by, ref_to, ref_c) unused, so
-// invitation rewards can be added later without a migration.
+// Ported from AIScalp (functions/_lib/auth.ts there).
 import { cookieValue, readSession, sha256 } from './token.js';
+import { REF_MIN_PAYOUT_C, REF_PERCENT } from '../../src/lib/plans.js';
 
 export function configured(env) {
   return Boolean(env.DB && env.TG_BOT_TOKEN && env.TG_BOT_USERNAME && env.TG_WEBHOOK_SECRET && env.SESSION_SECRET);
@@ -58,9 +61,26 @@ export function isAdmin(env, u) {
   return Boolean(u) && adminId(env) === u.tg_id;
 }
 
+/** Minutes a new visitor reads before the lock: five unless the setting says otherwise ("0" switches it off). */
 export function guestMinutes(env) {
-  const n = Number(env.GUEST_MINUTES);
+  const raw = env.GUEST_MINUTES;
+  if (raw === undefined || raw === null || String(raw).trim() === '') return 5;
+  const n = Number(raw);
   return Number.isFinite(n) && n > 0 && n <= 1440 ? Math.round(n) : 0;
+}
+
+/** The inviter's share of a payment, percent. */
+export function refPercent(env) {
+  const raw = env.REF_PERCENT;
+  if (raw === undefined || raw === null || String(raw).trim() === '') return REF_PERCENT;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 && n <= 90 ? n : REF_PERCENT;
+}
+
+/** The smallest reward that can be asked out, USDT cents. */
+export function refMinPayout(env) {
+  const n = Number(env.REF_MIN_PAYOUT);
+  return Number.isFinite(n) && n > 0 && n <= 100000 ? Math.round(n * 100) : REF_MIN_PAYOUT_C;
 }
 
 export function trialDays(env) {
@@ -119,7 +139,9 @@ export async function ensureSchema(db) {
       tg_id INTEGER,
       first_name TEXT,
       username TEXT,
-      confirmed INTEGER NOT NULL DEFAULT 0
+      confirmed INTEGER NOT NULL DEFAULT 0,
+      -- the invitation code the visitor arrived with
+      ref TEXT
     )`),
     db.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
     // one row per invoice; sums are USDT cents
@@ -141,9 +163,35 @@ export async function ensureSchema(db) {
     )`),
     db.prepare('CREATE INDEX IF NOT EXISTS payments_user ON payments (tg_id, created)'),
     db.prepare('CREATE INDEX IF NOT EXISTS payments_invoice ON payments (invoice)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS payments_ref ON payments (ref_to)'),
+    // a reward asked out; the owner pays it by hand and closes the request
+    db.prepare(`CREATE TABLE IF NOT EXISTS payouts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      tg_id INTEGER NOT NULL,
+      amount_c INTEGER NOT NULL,
+      network TEXT NOT NULL,
+      wallet TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created INTEGER NOT NULL,
+      done INTEGER
+    )`),
+    // days of access the owner gave (or took back) by hand, as a record
+    db.prepare(`CREATE TABLE IF NOT EXISTS grants (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      tg_id INTEGER NOT NULL,
+      days INTEGER NOT NULL,
+      until INTEGER,
+      created INTEGER NOT NULL
+    )`),
     // what is left of a deleted account: a keyed fingerprint and the access it had
     db.prepare('CREATE TABLE IF NOT EXISTS gone (h TEXT PRIMARY KEY, paid_until INTEGER, trial INTEGER NOT NULL DEFAULT 0, reminded INTEGER NOT NULL DEFAULT 0)'),
   ]);
+  // a database made before the invitations has no place for the code yet
+  const version = await db.prepare("SELECT v FROM meta WHERE k = 'schema'").first();
+  if (version?.v !== '2') {
+    try { await db.prepare('ALTER TABLE login_codes ADD COLUMN ref TEXT').run(); } catch { /* the column is there */ }
+    await db.prepare("INSERT INTO meta (k, v) VALUES ('schema', '2') ON CONFLICT(k) DO UPDATE SET v = excluded.v").run();
+  }
   schemaReady = true;
 }
 
@@ -188,7 +236,8 @@ export function publicUser(u) {
  */
 export async function ensureWebhook(env, request) {
   if (new URL(request.url).hostname !== SITE_HOST) return true;
-  const want = (await sha256(`${env.TG_BOT_TOKEN}|${env.TG_WEBHOOK_SECRET}|1`)).slice(0, 16);
+  // the trailing number is the version of the command list below
+  const want = (await sha256(`${env.TG_BOT_TOKEN}|${env.TG_WEBHOOK_SECRET}|2`)).slice(0, 16);
   const row = await env.DB.prepare("SELECT v FROM meta WHERE k = 'webhook'").first();
   if (row?.v === want) return true;
   const set = await tg(env, 'setWebhook', {
@@ -200,6 +249,7 @@ export async function ensureWebhook(env, request) {
   await tg(env, 'setMyCommands', {
     commands: [
       { command: 'start', description: 'Sign in to ai-betting-tips.com' },
+      { command: 'ref', description: 'My invitation link' },
       { command: 'delete', description: 'Delete my account' },
     ],
   });

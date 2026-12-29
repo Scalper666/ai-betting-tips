@@ -1,12 +1,16 @@
-// GET /api/admin?view=stats|users|payments: the owner's view of the accounts
-// and the money. Read-only: nothing here changes a row.
+// GET /api/admin?view=stats|users|payments|payouts|grants: the owner's view
+// of the accounts and the money.
+// POST /api/admin {action:'grant', user, days}: gives an account days of
+// access by hand (a negative number takes them back).
+// POST /api/admin {action:'payout', id, done}: closes a payout request as
+// sent or declined.
 //
 // Only the account whose Telegram id is TG_ADMIN_ID gets an answer. Everyone
 // else, a guest included, gets the 404 a missing address gives, so the
 // address tells a stranger nothing. Ported from AIScalp (functions/api/admin.ts
-// there), without the invitation rewards and payouts.
+// there); the two actions are this site's own.
 import { configured, currentUser, isAdmin, json, nowSec } from '../_lib/auth.js';
-import { INVOICE_HOURS } from '../_lib/billing.js';
+import { closePayout, grantDays, INVOICE_HOURS } from '../_lib/billing.js';
 
 const PAGE = 50;
 const DAY = 86400;
@@ -42,11 +46,24 @@ async function stats(env, now) {
     (SELECT COALESCE(SUM(amount_c), 0) FROM payments WHERE ${REAL} AND paid >= ${now - 7 * DAY}) AS paid7C,
     (SELECT COUNT(DISTINCT tg_id) FROM payments WHERE ${REAL} AND tg_id != 0) AS buyers,
     (SELECT COUNT(*) FROM payments WHERE status = 'paid' AND test = 1) AS testN,
-    (SELECT COUNT(*) FROM payments WHERE status = 'pending' AND created > ${open}) AS openN`).first();
+    (SELECT COUNT(*) FROM payments WHERE status = 'pending' AND created > ${open}) AS openN,
+    (SELECT COALESCE(SUM(ref_c), 0) FROM payments WHERE status = 'paid') AS refEarnedC,
+    (SELECT COALESCE(SUM(amount_c), 0) FROM payouts WHERE status = 'done') AS refPaidC,
+    (SELECT COALESCE(SUM(amount_c), 0) FROM payouts WHERE status = 'pending') AS refAskedC,
+    (SELECT COUNT(*) FROM payouts WHERE status = 'pending') AS refAskedN,
+    (SELECT COALESCE(SUM(ref_c), 0) FROM payments WHERE status = 'paid' AND ref_to IS NOT NULL) AS refLiveC,
+    (SELECT COALESCE(SUM(amount_c), 0) FROM payouts WHERE status = 'done' AND tg_id != 0) AS refLivePaidC,
+    (SELECT COUNT(*) FROM users WHERE ref_by IS NOT NULL) AS refInvited,
+    (SELECT COUNT(*) FROM grants) AS grantN`).first();
   const n = (k) => Number(r?.[k] ?? 0);
   return {
     users: { total: n('total'), new1: n('new1'), new7: n('new7'), new30: n('new30'), seen7: n('seen7'), seen30: n('seen30'), trial: n('trial'), pro: n('pro'), expired: n('expired'), fresh: n('fresh') },
     money: { paidN: n('paidN'), paidC: n('paidC'), paid30C: n('paid30C'), paid7C: n('paid7C'), buyers: n('buyers'), testN: n('testN'), openN: n('openN') },
+    // what the invitations cost: credited to inviters, sent out, asked out and
+    // still owed. A deleted account's unpaid reward is gone with it, so what is
+    // owed is counted over the accounts that still exist.
+    ref: { invited: n('refInvited'), earnedC: n('refEarnedC'), paidC: n('refPaidC'), askedC: n('refAskedC'), askedN: n('refAskedN'), owedC: Math.max(0, n('refLiveC') - n('refLivePaidC')) },
+    grants: n('grantN'),
   };
 }
 
@@ -77,10 +94,12 @@ async function users(env, now, p) {
   const order = USER_SORT[p.get('sort') ?? ''] ?? USER_SORT.created;
   const offset = nat(p.get('offset'));
   const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users u ${cond}`).bind(...binds).first();
-  const rows = await env.DB.prepare(`SELECT u.tg_id, u.first_name, u.username, u.lang, u.created, u.seen, u.paid_until, u.trial,
+  const rows = await env.DB.prepare(`SELECT u.tg_id, u.first_name, u.username, u.lang, u.created, u.seen, u.paid_until, u.trial, u.ref_by,
+      i.first_name AS ref_name, i.username AS ref_username,
+      (SELECT COUNT(*) FROM users k WHERE k.ref_by = u.tg_id) AS invited,
       (SELECT COALESCE(SUM(x.amount_c), 0) FROM payments x WHERE x.tg_id = u.tg_id AND x.status = 'paid' AND x.test = 0) AS paid_c,
       (SELECT COUNT(*) FROM payments x WHERE x.tg_id = u.tg_id AND x.status = 'paid' AND x.test = 0) AS paid_n
-    FROM users u ${cond}
+    FROM users u LEFT JOIN users i ON i.tg_id = u.ref_by ${cond}
     ORDER BY ${order} LIMIT ${PAGE} OFFSET ${offset}`).bind(...binds).all();
   return {
     total: Number(total?.n ?? 0),
@@ -90,6 +109,9 @@ async function users(env, now, p) {
       id: u.tg_id, name: u.first_name, username: u.username, lang: u.lang,
       created: u.created, seen: u.seen, paidUntil: u.paid_until, trial: Boolean(u.trial),
       paidC: Number(u.paid_c), paidN: Number(u.paid_n),
+      invited: Number(u.invited),
+      // who invited this account, when somebody did
+      by: u.ref_by ? { id: u.ref_by, name: u.ref_name, username: u.ref_username } : null,
     })),
   };
 }
@@ -128,6 +150,65 @@ async function payments(env, now, p) {
   };
 }
 
+async function payouts(env) {
+  const rows = await env.DB.prepare(`SELECT p.id, p.tg_id, p.amount_c, p.network, p.wallet, p.status, p.created, p.done, u.first_name, u.username
+    FROM payouts p LEFT JOIN users u ON u.tg_id = p.tg_id ORDER BY p.status = 'pending' DESC, p.id DESC LIMIT 200`).all();
+  return {
+    rows: (rows.results ?? []).map((x) => ({
+      id: x.id, user: { id: x.tg_id, name: x.first_name, username: x.username },
+      amountC: x.amount_c, network: x.network, wallet: x.wallet, status: x.status, created: x.created, done: x.done,
+    })),
+    total: (rows.results ?? []).length,
+  };
+}
+
+async function grants(env) {
+  const rows = await env.DB.prepare(`SELECT g.id, g.tg_id, g.days, g.until, g.created, u.first_name, u.username
+    FROM grants g LEFT JOIN users u ON u.tg_id = g.tg_id ORDER BY g.id DESC LIMIT 200`).all();
+  return {
+    rows: (rows.results ?? []).map((x) => ({
+      id: x.id, user: { id: x.tg_id, name: x.first_name, username: x.username }, days: x.days, until: x.until, created: x.created,
+    })),
+    total: (rows.results ?? []).length,
+  };
+}
+
+/** the most days one action gives or takes: ten years */
+const MAX_DAYS = 3650;
+
+export const onRequestPost = async ({ request, env }) => {
+  const missing = () => json({ error: 'not found' }, 404);
+  if (!configured(env)) return missing();
+  try {
+    const user = await currentUser(request, env);
+    if (!user || !isAdmin(env, user)) return missing();
+    // an action is taken only from the site's own page: another site cannot send one with the owner's cookie
+    if (request.headers.get('origin') !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: 'bad' }, 400); }
+
+    if (body?.action === 'grant') {
+      const uid = Number(body.user);
+      const days = Number(body.days);
+      if (!Number.isSafeInteger(uid) || uid <= 0) return json({ error: 'user' }, 400);
+      if (!Number.isSafeInteger(days) || days === 0 || Math.abs(days) > MAX_DAYS) return json({ error: 'days' }, 400);
+      const until = await grantDays(env, uid, days);
+      // no such account, or days taken from an account that never had a period
+      if (until === null) return json({ error: 'none' }, 404);
+      return json({ ok: true, paidUntil: until });
+    }
+    if (body?.action === 'payout') {
+      const id = Number(body.id);
+      if (!Number.isSafeInteger(id) || id <= 0 || typeof body.done !== 'boolean') return json({ error: 'bad' }, 400);
+      if (!(await closePayout(env, id, body.done))) return json({ error: 'none' }, 404);
+      return json({ ok: true });
+    }
+    return json({ error: 'action' }, 400);
+  } catch {
+    return json({ error: 'server' }, 500);
+  }
+};
+
 export const onRequestGet = async ({ request, env }) => {
   const missing = () => json({ error: 'not found' }, 404);
   if (!configured(env)) return missing();
@@ -140,6 +221,8 @@ export const onRequestGet = async ({ request, env }) => {
       case 'stats': return json(await stats(env, now));
       case 'users': return json(await users(env, now, p));
       case 'payments': return json(await payments(env, now, p));
+      case 'payouts': return json(await payouts(env));
+      case 'grants': return json(await grants(env));
       default: return json({ error: 'view' }, 400);
     }
   } catch {

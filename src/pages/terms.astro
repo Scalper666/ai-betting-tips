@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 
-import { PLANS, priceCents, usdt } from '../lib/plans.js';
+import { PLANS, REF_MIN_PAYOUT_C, REF_PERCENT, priceCents, usdt } from '../lib/plans.js';
 
 const updated = 'December 2026';
 const plans = PLANS.map((p) => ({ name: p.months === 12 ? '1 year' : `${p.months} month${p.months > 1 ? 's' : ''}`, sum: usdt(priceCents(p)) }));
@@ -22,8 +22,6 @@ const plans = PLANS.map((p) => ({ name: p.months === 12 ? '1 year' : `${p.months
   <div class="container">
     <div class="prose">
       <p class="updated">Last updated: {updated}</p>
-      <div class="note"><strong>Template notice:</strong> these terms are a practical starting point for an affiliate content site. Review them — and the governing-law section in particular — with a professional before you rely on them.</div>
-
       <h2>1. Acceptance</h2>
       <p>These Terms of Use govern your access to and use of ai-betting-tips.com (the “Site”), operated by an independent publisher (“we”, “us”). Registered company details will appear here once a legal entity is incorporated. If you do not agree with these terms, please do not use the Site.</p>
 
@@ -60,10 +58,21 @@ const plans = PLANS.map((p) => ({ name: p.months === 12 ? '1 year' : `${p.months
       </ul>
       <p>Questions about a payment? Email <a href="mailto:contact@ai-betting-tips.com">contact@ai-betting-tips.com</a>.</p>
 
-      <h2>10. Changes</h2>
+      <h2 id="invite">10. Invitation program</h2>
+      <p>Every account has a personal invitation link, shown under "Invite friends" in the account menu and by the /ref command of the login bot.</p>
+      <ul>
+        <li><strong>Who counts as invited</strong> - a person who opens the Site through your link and then creates a new account in the same browser. An account that already exists cannot be attached to a link later, and you cannot invite yourself.</li>
+        <li><strong>Reward</strong> - {REF_PERCENT}% of every Pro payment made by the accounts you invited, credited in USDT when the payment is confirmed. Days given by us free of charge and test payments bring no reward.</li>
+        <li><strong>Payout</strong> - you can ask for the whole balance once it reaches {usdt(REF_MIN_PAYOUT_C)} USDT, by naming a network and a USDT wallet address in the "Invite friends" window. We send payouts by hand, as a rule within 7 days. One request can be open at a time. A transfer sent to the address and network you named cannot be recalled, so check both.</li>
+        <li><strong>Fair use</strong> - do not promise winnings or guaranteed profit when you share the link, do not send spam, and do not address people under 18 or in countries where the Site is not available. Rewards obtained through fake accounts, self-invitation or misleading advertising can be cancelled.</li>
+        <li><strong>Deleting the account</strong> - a balance that has not been paid out is lost when you delete your account. The bot warns you about it first.</li>
+      </ul>
+      <p>We may change the percentage or close the program. Rewards already credited stay payable under the rules above.</p>
+
+      <h2>11. Changes</h2>
       <p>We may update the Site and these terms at any time. Continued use after changes are posted means you accept the updated terms.</p>
 
-      <h2>11. Governing law &amp; contact</h2>
+      <h2>12. Governing law &amp; contact</h2>
       <p>The governing jurisdiction will be stated here once the operating entity is incorporated. In the meantime, nothing in these terms limits any consumer rights you hold under the law of the country you live in. Questions about these terms? Email <a href="mailto:contact@ai-betting-tips.com">contact@ai-betting-tips.com</a>.</p>
     </div>
   </div>

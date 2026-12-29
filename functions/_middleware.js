@@ -91,14 +91,46 @@ This service is not available in your country due to local regulations on bettin
     );
   }
   const res = await context.next();
-  // 304s and non-HTML assets have nothing to strip
-  if (country && NO_CRYPTO_AD.has(country) && res.body
-      && (res.headers.get('content-type') || '').includes('text/html')) {
-    const drop = { element(el) { el.remove(); } };
+  // 304s and non-HTML assets have nothing to rewrite
+  if (!res.body || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const noAd = Boolean(country && NO_CRYPTO_AD.has(country));
+  const paid = paidPlanOn(context.env);
+  if (!noAd && !paid) return res;
+
+  const rw = new HTMLRewriter();
+  if (noAd) {
     // every BingX copy (header, row under it, bottom dock, burger menu). The
     // row and the dock stay: both also carry the AIScalp button, which is
     // shown everywhere.
-    return new HTMLRewriter().on('a.bx-bingx', drop).transform(res);
+    rw.on('a.bx-bingx', { element(el) { el.remove(); } });
   }
-  return res;
+  if (paid) {
+    // Search engines are told the truth about a page under the lock: its
+    // content is paid, and which element holds it (Google's paywalled-content
+    // markup). Without it a page whose text is in the HTML but covered for
+    // visitors can be read as cloaking. The legal pages carry data-free on
+    // <html> (src/layouts/Base.astro), are open to everyone and get nothing.
+    let open = false;
+    rw.on('html', { element(el) { open = el.hasAttribute('data-free'); } });
+    rw.on('head', {
+      element(el) {
+        if (open) return;
+        el.append(`<script type="application/ld+json">${JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          url: url.origin + url.pathname,
+          isAccessibleForFree: false,
+          hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.paywall' },
+        })}</script>`, { html: true });
+      },
+    });
+  }
+  return rw.transform(res);
+}
+
+/** The same switch /api/auth/me answers with as `pro`: login, payments and AUTH_PRO all in place. */
+function paidPlanOn(env) {
+  return Boolean(env && env.AUTH_PRO === 'on'
+    && env.DB && env.TG_BOT_TOKEN && env.TG_BOT_USERNAME && env.TG_WEBHOOK_SECRET && env.SESSION_SECRET
+    && env.TRYBIT_API_KEY && env.TRYBIT_SECRET && env.TRYBIT_SHOP_ID);
 }
