@@ -76,7 +76,10 @@ export async function onRequest(context) {
   }
 
   const country = context.request.cf?.country;
-  if (country && BLOCKED.has(country)) {
+  // The login bot's webhook is called by Telegram's own servers, which sit in
+  // countries on the list (Singapore among them). The endpoint checks
+  // Telegram's secret header itself, so it is safe to let through.
+  if (country && BLOCKED.has(country) && path !== '/api/tg/webhook') {
     return new Response(
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not available</title>
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">

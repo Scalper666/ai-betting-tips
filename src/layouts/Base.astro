@@ -3,6 +3,7 @@ import '../styles/app.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PromoCta from '../components/PromoCta.astro';
+import AuthUi from '../components/AuthUi.astro';
 import { langsFor, homePath, t } from '../i18n/index.js';
 import { SHOW_OPERATORS } from '../lib/operators.js';
 
@@ -131,6 +132,12 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
       if (sessionStorage.getItem('abt-ainote') === 'off')
         document.documentElement.setAttribute('data-ainote', 'off');
     } catch (e) {}
+    // login button: repeat what auth.js learned on an earlier page, so the
+    // header does not jump when the script confirms it
+    try {
+      var au = JSON.parse(localStorage.getItem('abt-auth') || 'null');
+      if (au && au.enabled) document.documentElement.setAttribute('data-auth', au.user ? 'user' : 'guest');
+    } catch (e) {}
   </script>
   <!-- Google Analytics 4 -->
   <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-6BCWRLQQ2Y"></script>
@@ -189,6 +196,7 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
   <div class="mn-back" id="mnBack"></div>
   <nav class="mobile-nav" id="mobileNav">
     <div class="mn-top"><span class="logo"><span class="name">AI <em>Betting</em> Tips</span></span><span class="mn-close" id="mnClose">✕</span></div>
+    <AuthUi lang={lang} part="menu" />
     <PromoCta lang={lang} brand="bingx" variant="menu" />
     <PromoCta lang={lang} brand="aiscalp" variant="menu" />
     <a href="/screener">🔍 AI Screener</a>
@@ -204,6 +212,9 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
     <a href="/news">📰 News</a>
   </nav>
 
+  <AuthUi lang={lang} part="dialog" />
+
   <script src="/app.js" is:inline></script>
+  <script src="/auth.js" is:inline defer></script>
 </body>
 </html>

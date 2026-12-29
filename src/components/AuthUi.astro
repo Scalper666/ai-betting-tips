@@ -1,0 +1,71 @@
+---
+// Telegram login, three placements of one feature:
+//   part="header"  the button in the header bar (account menu once logged in)
+//   part="menu"    the same in the burger menu, for phones
+//   part="dialog"  the login window, once per page
+// Everything stays hidden until /api/auth/me says the login is configured
+// (public/auth.js sets data-auth on <html>), so the site looks the same as
+// before on a project without the bot settings.
+import { t } from '../i18n/index.js';
+const { lang = 'en', part = 'header' } = Astro.props;
+const T = (k) => t(lang, k);
+---
+{part === 'header' && (
+  <div class="auth-switch">
+    <button class="auth-btn auth-guest" data-auth-open>
+      <svg class="tg-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.6l11.2-4.3c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.4-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.2-.9z"/></svg>
+      <span class="auth-lbl">{T('auth.login')}</span>
+    </button>
+    <button class="auth-btn auth-user" data-auth-menu aria-label={T('auth.account')}>
+      <span class="auth-ava" data-auth-initial></span><span class="auth-lbl" data-auth-name></span>
+    </button>
+    <div class="theme-menu auth-menu">
+      <div class="tm-h">{T('auth.account')}</div>
+      <div class="auth-who"><b data-auth-name></b><span data-auth-handle></span></div>
+      <button data-auth-logout>{T('auth.logout')}</button>
+      <p class="auth-del">{T('auth.delete')}</p>
+    </div>
+  </div>
+)}
+{part === 'menu' && (
+  <div class="mn-auth">
+    <button class="mn-auth-in auth-guest" data-auth-open>
+      <svg class="tg-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.6l11.2-4.3c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.4-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.2-.9z"/></svg>
+      {T('auth.title')}
+    </button>
+    <div class="mn-auth-user auth-user">
+      <span class="auth-ava" data-auth-initial></span>
+      <b data-auth-name></b>
+      <button data-auth-logout>{T('auth.logout')}</button>
+    </div>
+  </div>
+)}
+{part === 'dialog' && (
+  <dialog class="auth-dlg" id="authDlg" data-state="load" aria-labelledby="authTtl">
+    <button class="auth-x" data-auth-close aria-label={T('auth.close')}>✕</button>
+    <h2 id="authTtl">
+      <svg class="tg-ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.6l11.2-4.3c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.4-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.2-.9z"/></svg>
+      {T('auth.title')}
+    </h2>
+    <div class="auth-flow">
+      <ol class="auth-steps">
+        <li>
+          <p>{T('auth.step1')}</p>
+          <a class="auth-go" id="authGo" target="_blank" rel="noopener">{T('auth.open')} <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <p>{T('auth.step2')}</p>
+          <div class="auth-pin" id="authPin" aria-live="polite"><span>·</span><span>·</span><span>·</span><span>·</span></div>
+        </li>
+      </ol>
+      <p class="auth-wait"><i class="auth-spin" aria-hidden="true"></i>{T('auth.waiting')}</p>
+    </div>
+    <div class="auth-stop">
+      <p class="auth-msg" data-m="expired">{T('auth.expired')}</p>
+      <p class="auth-msg" data-m="failed">{T('auth.failed')}</p>
+      <p class="auth-msg" data-m="busy">{T('auth.busy')}</p>
+      <button class="auth-retry" data-auth-retry>{T('auth.retry')}</button>
+    </div>
+    <p class="auth-note">{T('auth.note')}</p>
+  </dialog>
+)}

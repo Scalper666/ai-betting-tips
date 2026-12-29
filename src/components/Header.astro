@@ -5,6 +5,7 @@ import { slugify } from '../lib/utils.js';
 import { SHOW_OPERATORS } from '../lib/operators.js';
 import { NAV_TOOLS } from '../lib/navTools.js';
 import PromoCta from './PromoCta.astro';
+import AuthUi from './AuthUi.astro';
 
 const { active = '', lang = 'en', i18nPath = null, langs: langsProp = null } = Astro.props;
 // top live leagues for the nav — hardcoded links 404 when a league leaves the feed
@@ -75,7 +76,8 @@ const langs = langsProp ?? (i18nPath ? langsFor(i18nPath) : ['en', ...langsFor('
       </div>
     </nav>
     <div class="hdr-actions">
-      {/* auth actions hidden until accounts exist (user request) */}
+      {/* Telegram login: hidden until the bot settings exist (see AuthUi.astro) */}
+      <AuthUi lang={lang} part="header" />
       <div class="fz-ctl" title="Text size">
         <button data-fz-step="-1" aria-label="Smaller text">A−</button>
         <button data-fz-step="1" aria-label="Larger text">A+</button>
