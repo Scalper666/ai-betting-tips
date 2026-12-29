@@ -48,6 +48,8 @@ export const onRequestGet = async ({ request, env, waitUntil }) => {
   // a cookie that no longer opens an account is taken away
   const headers = hadCookie && !user ? { 'set-cookie': sessionCookie('', 0) } : undefined;
   // the owner's account is told so: the page shows it the link to /admin/
-  const mine = user ? { ...publicUser(user), ...(isAdmin(env, user) ? { admin: true } : {}) } : null;
-  return json({ ...base, user: mine }, 200, headers);
+  const owner = isAdmin(env, user);
+  const mine = user ? { ...publicUser(user), ...(owner ? { admin: true } : {}) } : null;
+  // the owner can buy a period before the paid plan is on: the test purchase
+  return json({ ...base, pay: base.pay || (owner && payConfigured(env)), user: mine }, 200, headers);
 };

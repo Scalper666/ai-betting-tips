@@ -47,6 +47,8 @@
     catch (e) { return new Date(sec * 1000).toISOString().slice(0, 10); }
   }
   function hasPro(v) { return !!(v && v.user && v.user.paidUntil * 1000 > Date.now()); }
+  /* The subscription window: for everyone once the paid plan is on, before that for the owner (the test purchase). */
+  function canBuy(v) { return !!(v && (v.pro || (v.pay && v.user && v.user.admin))); }
 
   /* Whether this page is covered. The same rule is repeated in Base.astro. */
   var guestTimer = null;
@@ -82,7 +84,7 @@
     each('[data-auth-handle]', function (el) { el.textContent = u && u.username ? '@' + u.username : ''; });
 
     if (u && u.admin) root.setAttribute('data-admin', 'on'); else root.removeAttribute('data-admin');
-    if (v.pro) root.setAttribute('data-pro', 'on'); else root.removeAttribute('data-pro');
+    if (canBuy(v)) root.setAttribute('data-pro', 'on'); else root.removeAttribute('data-pro');
     var lock = locked(v);
     if (lock) root.setAttribute('data-lock', 'on'); else root.removeAttribute('data-lock');
     setInert(lock);
@@ -227,7 +229,7 @@
   }
 
   function openPro() {
-    if (!pro || !state || !state.pro) return;
+    if (!pro || !canBuy(state)) return;
     closeNav();
     each('.auth-switch', function (el) { el.classList.remove('open'); });
     if (!show(pro)) return;
@@ -286,6 +288,8 @@
         if (d.status === 'paid' && d.user) {
           lsSet(ORDER_KEY, null);
           showInvoice(null);
+          // the answer names the account only: the owner's mark is kept
+          if (state.user && state.user.admin) d.user.admin = true;
           write({ enabled: true, pro: state.pro, pay: state.pay, guestMinutes: state.guestMinutes, user: d.user });
           if (pro && !pro.open) show(pro);
           say('paid', dateText(d.user.paidUntil));
@@ -345,7 +349,7 @@
   var covered = root.getAttribute('data-lock') === 'on' && Date.now() - cached.t > 60000;
   var first = (stale || returning || covered) ? refresh() : Promise.resolve();
   first.then(function () {
-    if (!state || !state.pro) return;
+    if (!canBuy(state)) return;
     if (returning && state.user) check(false);
     // the bot's reminders link here
     if (location.hash === '#pro') openPro();

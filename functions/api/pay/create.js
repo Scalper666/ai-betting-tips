@@ -1,13 +1,13 @@
 // POST /api/pay/create {plan}: opens an invoice for a paid period and answers
 // with the address of the provider's payment page. Only for a logged-in
 // account: the period is added to the account that asked.
-import { configured, currentUser, json, nowSec, payConfigured } from '../../_lib/auth.js';
+import { configured, currentUser, isAdmin, json, nowSec, payConfigured } from '../../_lib/auth.js';
 import { createInvoice, INVOICE_HOURS } from '../../_lib/billing.js';
 import { planById, priceCents } from '../../../src/lib/plans.js';
 import { randomId } from '../../_lib/token.js';
 
 export const onRequestPost = async ({ request, env }) => {
-  if (!configured(env) || !payConfigured(env) || env.AUTH_PRO !== 'on') return json({ error: 'off' }, 503);
+  if (!configured(env) || !payConfigured(env)) return json({ error: 'off' }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad' }, 400); }
   const plan = planById(body?.plan);
@@ -16,6 +16,8 @@ export const onRequestPost = async ({ request, env }) => {
   try {
     const user = await currentUser(request, env);
     if (!user) return json({ error: 'login' }, 401);
+    // before the paid plan is switched on only the owner can buy: that is the test purchase
+    if (env.AUTH_PRO !== 'on' && !isAdmin(env, user)) return json({ error: 'off' }, 503);
     const now = nowSec();
     const amount = priceCents(plan);
 
