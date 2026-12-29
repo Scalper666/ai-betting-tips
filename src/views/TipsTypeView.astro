@@ -32,10 +32,10 @@ const schema = ai?.faq?.length ? { '@context': 'https://schema.org', ...faqSchem
 // the exact phrase instead of the generic template title.
 const enAcca = lang === 'en' && type.slug === 'accumulator';
 const pageTitle = enAcca
-  ? 'AI Accumulator Tips — Today’s Model Acca & Free Builder'
+  ? 'AI Accumulator Tips — Today’s Model Acca & Builder'
   : F('tt.title', { name: tname });
 const pageDesc = enAcca
-  ? 'Free AI accumulator tips: a daily acca built by our Poisson model from its highest-confidence picks, plus an AI acca builder, honest variance maths and our fully settled record.'
+  ? 'AI accumulator tips: a daily acca built by our Poisson model from its highest-confidence picks, plus an AI acca builder, honest variance maths and our fully settled record.'
   : F('tt.desc', { name: tname.toLowerCase() });
 
 const picks = picksForType(type.slug);

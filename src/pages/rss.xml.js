@@ -38,7 +38,7 @@ export async function GET() {
 <rss version="2.0"><channel>
 <title>AI Betting Tips</title>
 <link>${SITE}/</link>
-<description>Free football predictions, openly settled results and honest bookmaker reviews.</description>
+<description>AI football predictions, openly settled results and honest bookmaker reviews.</description>
 <language>en</language>
 ${items.map((i) => `<item><title>${esc(i.title)}</title><link>${esc(i.link)}</link><guid>${esc(i.link)}</guid><pubDate>${i.date.toUTCString()}</pubDate><description>${esc(i.desc)}</description></item>`).join('\n')}
 </channel></rss>`;

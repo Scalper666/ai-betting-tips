@@ -16,7 +16,7 @@ const partsLabel = parts.map((p) => `${p.count} ${FOLD_NAME[p.k].toLowerCase()}`
 const others = SYSTEMS.filter((x) => x.slug !== sys.slug);
 
 const title = `${sys.name} Calculator — Work Out Returns on All ${sys.bets} Bets`;
-const description = `Free ${sys.name} bet calculator: enter your ${sys.n} selections, mark each winner, loser or void, and see the stake, returns and profit across all ${sys.bets} bets instantly.`;
+const description = `${sys.name} bet calculator: enter your ${sys.n} selections, mark each winner, loser or void, and see the stake, returns and profit across all ${sys.bets} bets instantly.`;
 
 const faq = [
   { q: `What is a ${sys.name} bet?`, a: `A system bet on ${sys.n} selections made of ${partsLabel} — ${sys.bets} bets in total, each carrying its own stake. ${sys.blurb}` },

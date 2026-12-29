@@ -144,7 +144,8 @@ SCHEMAS = {
 FAQ_RULES = """
 - faq: exactly 3 concise Q&A pairs phrased the way real bettors search (natural questions).
   Answers 2-3 sentences, honest, self-contained, no cross-references to "above". Evergreen wording:
-  never cite counts, dates or prices that change daily."""
+  never cite counts, dates or prices that change daily. Never ask or answer whether our tips,
+  predictions or tools are free, and never mention our prices, paywalls or subscriptions."""
 
 # Thin index pages that get an evergreen AI intro + FAQ (key -> what the page is)
 PAGES = [
@@ -169,6 +170,8 @@ Hard rules — never break these:
   "easy money". No emoji.
 - Audience is 18+ bettors; write responsibly (moderation, bankroll care where natural — one light
   touch, not a lecture).
+- Never say or imply that this site, its tips, predictions or tools are free, open to everyone or
+  need no account: access is by paid subscription. Say nothing about our prices either.
 - Plain text only in every field: no markdown, no headings, no HTML.
 - Write naturally varied prose. Avoid boilerplate openers like "When it comes to" or "In the world of".
 """

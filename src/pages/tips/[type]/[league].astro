@@ -61,8 +61,8 @@ const liveLeagues = new Set((predictions.tips ?? []).map((t) => slugify(t.league
 const leagueHref = liveLeagues.has(slugify(league)) ? `/league/${slugify(league)}` : '/predictions';
 const typeHub = ['over-under', 'draw'].includes(m.type) ? `/tips/${m.type}` : '/predictions';
 
-const title = `${league} ${m.name} — Free Predictions & Our Record`;
-const description = `Free ${m.name.toLowerCase()} for the ${league}: ${m.short} with odds, plus our fully settled record on this market — every tip archived before kick-off.`;
+const title = `${league} ${m.name} - AI Predictions & Our Record`;
+const description = `AI ${m.name.toLowerCase()} for the ${league}: ${m.short} with odds, plus our fully settled record on this market — every tip archived before kick-off.`;
 
 const schema = ai?.faq?.length ? { '@context': 'https://schema.org', ...faqSchema(ai.faq) } : null;
 ---

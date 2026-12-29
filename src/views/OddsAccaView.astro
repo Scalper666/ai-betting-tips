@@ -27,7 +27,7 @@ const slipIsToday = slip && slip.legs.every((r) => r.kickoff.slice(0, 10) === to
 const stakes = [1, 5, 10, 50];
 
 const title = `${bracket.name} Daily Tips — Today's AI-Built ${bracket.name} Accumulator`;
-const description = `Free ${bracket.name.toLowerCase()} daily tips: an accumulator built twice a day from our model's rated picks, with the model's real hit chance and our settled record — no "sure odds" claims.`;
+const description = `AI ${bracket.name.toLowerCase()} daily tips: an accumulator built twice a day from our model's rated picks, with the model's real hit chance and our settled record — no "sure odds" claims.`;
 const schema = { '@context': 'https://schema.org', ...faqSchema(bracket.faq) };
 ---
 <Base title={title} description={description} schema={schema} updated={BUILD_ISO} active="predictions">

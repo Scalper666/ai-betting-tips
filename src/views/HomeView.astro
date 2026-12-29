@@ -21,7 +21,7 @@ const { lang = 'en' } = Astro.props;
 const T = (k) => t(lang, k);
 const F = (k, vars) => Object.entries(vars).reduce((str, [kk, v]) => str.split(`{${kk}}`).join(String(v)), T(k));
 const L = (pth) => lhref(lang, pth);
-// sidebar "Free tips by email" box - off until the newsletter actually sends
+// sidebar "Tips by email" box - off until the newsletter actually sends
 const SHOW_SIDE_NEWSLETTER = false;
 
 const tips = predictions.tips ?? [];
@@ -261,7 +261,7 @@ const accaValue = accaLegs.length > 0 && accaLegs.every((r) => r.edge > 0);
           })();
         </script>
 
-        <!-- FREE FOOTBALL PREDICTIONS -->
+        <!-- AI FOOTBALL PREDICTIONS -->
         <section data-filter-scope="preds">
           <div class="sec-head">
             <h2 class="sec-title">{T('home.preds.pre')} <b>{T('home.preds.bold')}</b></h2>
@@ -491,7 +491,7 @@ const accaValue = accaLegs.length > 0 && accaLegs.every((r) => r.edge > 0);
           <div class="feat-grid">
             <div class="feat"><div class="fi">✅</div><h4>{T('home.why.f1h')}</h4><p>{T('home.why.f1p')}</p></div>
             <div class="feat v"><div class="fi">🔍</div><h4>{T('home.why.f2h')}</h4><p>{T('home.why.f2p')}</p></div>
-            <div class="feat"><div class="fi">🆓</div><h4>{T('home.why.f3h')}</h4><p>{T('home.why.f3p')}</p></div>
+            <div class="feat"><div class="fi">🤖</div><h4>{T('home.why.f3h')}</h4><p>{T('home.why.f3p')}</p></div>
           </div>
         </section>
 
