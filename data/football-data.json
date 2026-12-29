@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T13:56:23+00:00",
+ "updated_at": "2026-12-29T20:37:12+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -19,25 +19,35 @@
     {
      "pos": 2,
      "team": "Man City",
-     "p": 17,
+     "p": 18,
      "w": 10,
-     "d": 4,
+     "d": 5,
      "l": 3,
      "gd": 12,
-     "pts": 34
+     "pts": 35
     },
     {
      "pos": 3,
      "team": "Brighton Hove",
-     "p": 17,
+     "p": 18,
      "w": 10,
-     "d": 3,
+     "d": 4,
      "l": 4,
      "gd": 25,
-     "pts": 33
+     "pts": 34
     },
     {
      "pos": 4,
+     "team": "Leeds United",
+     "p": 18,
+     "w": 8,
+     "d": 6,
+     "l": 4,
+     "gd": 11,
+     "pts": 30
+    },
+    {
+     "pos": 5,
      "team": "Liverpool",
      "p": 17,
      "w": 8,
@@ -47,7 +57,7 @@
      "pts": 30
     },
     {
-     "pos": 5,
+     "pos": 6,
      "team": "Aston Villa",
      "p": 17,
      "w": 7,
@@ -55,16 +65,6 @@
      "l": 3,
      "gd": 8,
      "pts": 28
-    },
-    {
-     "pos": 6,
-     "team": "Leeds United",
-     "p": 17,
-     "w": 7,
-     "d": 6,
-     "l": 4,
-     "gd": 8,
-     "pts": 27
     },
     {
      "pos": 7,
@@ -88,16 +88,6 @@
     },
     {
      "pos": 9,
-     "team": "Hull City",
-     "p": 17,
-     "w": 6,
-     "d": 7,
-     "l": 4,
-     "gd": 6,
-     "pts": 25
-    },
-    {
-     "pos": 10,
      "team": "Newcastle",
      "p": 17,
      "w": 7,
@@ -107,14 +97,24 @@
      "pts": 25
     },
     {
+     "pos": 10,
+     "team": "Hull City",
+     "p": 18,
+     "w": 6,
+     "d": 7,
+     "l": 5,
+     "gd": 3,
+     "pts": 25
+    },
+    {
      "pos": 11,
      "team": "Tottenham",
-     "p": 17,
+     "p": 18,
      "w": 6,
-     "d": 5,
+     "d": 6,
      "l": 6,
      "gd": 1,
-     "pts": 23
+     "pts": 24
     },
     {
      "pos": 12,
@@ -128,22 +128,22 @@
     },
     {
      "pos": 13,
+     "team": "Everton",
+     "p": 18,
+     "w": 4,
+     "d": 7,
+     "l": 7,
+     "gd": -7,
+     "pts": 19
+    },
+    {
+     "pos": 14,
      "team": "Nottingham",
      "p": 17,
      "w": 4,
      "d": 6,
      "l": 7,
      "gd": -6,
-     "pts": 18
-    },
-    {
-     "pos": 14,
-     "team": "Everton",
-     "p": 17,
-     "w": 4,
-     "d": 6,
-     "l": 7,
-     "gd": -7,
      "pts": 18
     },
     {
@@ -211,17 +211,17 @@
     "Arsenal": "/crests/arsenal.png",
     "Man City": "/crests/man-city.png",
     "Brighton Hove": "/crests/brighton-hove.png",
+    "Leeds United": "/crests/leeds-united.png",
     "Liverpool": "/crests/liverpool.png",
     "Aston Villa": "/crests/aston-villa.png",
-    "Leeds United": "/crests/leeds-united.png",
     "Brentford": "/crests/brentford.png",
     "Chelsea": "/crests/chelsea.png",
-    "Hull City": "/crests/hull-city.png",
     "Newcastle": "/crests/newcastle.png",
+    "Hull City": "/crests/hull-city.png",
     "Tottenham": "/crests/tottenham.png",
     "Bournemouth": "/crests/bournemouth.png",
-    "Nottingham": "/crests/nottingham.png",
     "Everton": "/crests/everton.png",
+    "Nottingham": "/crests/nottingham.png",
     "Sunderland": "/crests/sunderland.png",
     "Coventry City": "/crests/coventry-city.png",
     "Man United": "/crests/man-united.png",
@@ -4088,7 +4088,15 @@
      "goals": 16,
      "assists": 1,
      "pens": 1,
-     "played": 17
+     "played": 18
+    },
+    {
+     "name": "Dominic Calvert-Lewin",
+     "team": "Leeds United",
+     "goals": 10,
+     "assists": 2,
+     "pens": 2,
+     "played": 18
     },
     {
      "name": "Nicolas Jackson",
@@ -4097,14 +4105,6 @@
      "assists": 1,
      "pens": null,
      "played": 16
-    },
-    {
-     "name": "Dominic Calvert-Lewin",
-     "team": "Leeds United",
-     "goals": 9,
-     "assists": 2,
-     "pens": 1,
-     "played": 17
     },
     {
      "name": "João Pedro",
@@ -4144,7 +4144,7 @@
      "goals": 7,
      "assists": 2,
      "pens": null,
-     "played": 17
+     "played": 18
     },
     {
      "name": "Alexander Isak",
@@ -4190,17 +4190,17 @@
      "name": "Pascal Groß",
      "team": "Brighton Hove",
      "goals": 6,
-     "assists": 4,
+     "assists": 5,
      "pens": 2,
-     "played": 17
+     "played": 18
     },
     {
-     "name": "Evanilson",
-     "team": "Bournemouth",
+     "name": "Charalampos Kostoulas",
+     "team": "Brighton Hove",
      "goals": 6,
-     "assists": 5,
+     "assists": 2,
      "pens": null,
-     "played": 17
+     "played": 18
     }
    ]
   },
@@ -16108,7 +16108,7 @@
     "RC Lens": "/crests/rc-lens.png",
     "Nice": "/crests/nice.png",
     "Toulouse": "/crests/toulouse.png",
-    "Le Mans": "/crests/le-mans.png",
+    "Le Mans": "/crests/le-mans.svg",
     "Troyes": "/crests/troyes.png",
     "Strasbourg": "/crests/strasbourg.png",
     "Auxerre": "/crests/auxerre.png",
@@ -24938,42 +24938,42 @@
     {
      "pos": 1,
      "team": "Middlesbrough",
-     "p": 23,
+     "p": 24,
      "w": 13,
-     "d": 6,
+     "d": 7,
      "l": 4,
      "gd": 16,
-     "pts": 45
+     "pts": 46
     },
     {
      "pos": 2,
      "team": "Wolverhampton",
-     "p": 23,
+     "p": 24,
      "w": 12,
-     "d": 7,
+     "d": 8,
      "l": 4,
      "gd": 14,
-     "pts": 43
+     "pts": 44
     },
     {
      "pos": 3,
      "team": "West Brom",
-     "p": 23,
+     "p": 24,
      "w": 12,
-     "d": 7,
+     "d": 8,
      "l": 4,
      "gd": 14,
-     "pts": 43
+     "pts": 44
     },
     {
      "pos": 4,
      "team": "Stoke",
-     "p": 23,
+     "p": 24,
      "w": 13,
-     "d": 3,
+     "d": 4,
      "l": 7,
      "gd": 6,
-     "pts": 42
+     "pts": 43
     },
     {
      "pos": 5,
@@ -24988,15 +24988,25 @@
     {
      "pos": 6,
      "team": "Swansea",
-     "p": 23,
+     "p": 24,
      "w": 10,
-     "d": 6,
+     "d": 7,
      "l": 7,
      "gd": 7,
-     "pts": 36
+     "pts": 37
     },
     {
      "pos": 7,
+     "team": "Sheffield Utd",
+     "p": 24,
+     "w": 9,
+     "d": 9,
+     "l": 6,
+     "gd": 8,
+     "pts": 36
+    },
+    {
+     "pos": 8,
      "team": "West Ham",
      "p": 23,
      "w": 9,
@@ -25006,7 +25016,7 @@
      "pts": 35
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Southampton",
      "p": 23,
      "w": 11,
@@ -25016,77 +25026,77 @@
      "pts": 35
     },
     {
-     "pos": 9,
-     "team": "Sheffield Utd",
-     "p": 23,
-     "w": 9,
-     "d": 8,
-     "l": 6,
-     "gd": 8,
-     "pts": 35
-    },
-    {
      "pos": 10,
      "team": "Wrexham",
-     "p": 23,
+     "p": 24,
      "w": 9,
      "d": 8,
-     "l": 6,
-     "gd": 3,
+     "l": 7,
+     "gd": 2,
      "pts": 35
     },
     {
      "pos": 11,
      "team": "Norwich",
-     "p": 23,
+     "p": 24,
      "w": 9,
-     "d": 6,
+     "d": 7,
      "l": 8,
      "gd": 11,
-     "pts": 33
+     "pts": 34
     },
     {
      "pos": 12,
      "team": "QPR",
-     "p": 23,
+     "p": 24,
      "w": 8,
-     "d": 9,
+     "d": 10,
      "l": 6,
      "gd": 5,
-     "pts": 33
+     "pts": 34
     },
     {
      "pos": 13,
      "team": "Bolton",
-     "p": 23,
+     "p": 24,
      "w": 10,
-     "d": 3,
+     "d": 4,
      "l": 10,
      "gd": -5,
-     "pts": 33
+     "pts": 34
     },
     {
      "pos": 14,
-     "team": "Portsmouth",
-     "p": 23,
-     "w": 8,
-     "d": 6,
-     "l": 9,
-     "gd": -1,
-     "pts": 30
+     "team": "Blackburn",
+     "p": 24,
+     "w": 9,
+     "d": 5,
+     "l": 10,
+     "gd": -4,
+     "pts": 32
     },
     {
      "pos": 15,
-     "team": "Blackburn",
-     "p": 23,
+     "team": "Portsmouth",
+     "p": 24,
      "w": 8,
-     "d": 5,
-     "l": 10,
-     "gd": -5,
-     "pts": 29
+     "d": 7,
+     "l": 9,
+     "gd": -1,
+     "pts": 31
     },
     {
      "pos": 16,
+     "team": "Charlton",
+     "p": 24,
+     "w": 7,
+     "d": 8,
+     "l": 9,
+     "gd": -8,
+     "pts": 29
+    },
+    {
+     "pos": 17,
      "team": "Cardiff",
      "p": 23,
      "w": 7,
@@ -25096,84 +25106,74 @@
      "pts": 28
     },
     {
-     "pos": 17,
-     "team": "Charlton",
-     "p": 23,
-     "w": 7,
-     "d": 7,
-     "l": 9,
-     "gd": -8,
-     "pts": 28
-    },
-    {
      "pos": 18,
      "team": "Millwall",
-     "p": 23,
+     "p": 24,
      "w": 7,
-     "d": 6,
+     "d": 7,
      "l": 10,
      "gd": -5,
-     "pts": 27
+     "pts": 28
     },
     {
      "pos": 19,
      "team": "Lincoln City",
-     "p": 23,
+     "p": 24,
      "w": 5,
-     "d": 7,
+     "d": 8,
      "l": 11,
      "gd": -15,
-     "pts": 22
+     "pts": 23
     },
     {
      "pos": 20,
      "team": "Watford",
-     "p": 23,
+     "p": 24,
      "w": 5,
-     "d": 6,
+     "d": 7,
      "l": 12,
      "gd": -16,
-     "pts": 21
+     "pts": 22
     },
     {
      "pos": 21,
      "team": "Derby County",
-     "p": 23,
+     "p": 24,
      "w": 4,
-     "d": 8,
+     "d": 9,
      "l": 11,
      "gd": -17,
-     "pts": 20
+     "pts": 21
     },
     {
      "pos": 22,
      "team": "Bristol City",
-     "p": 23,
+     "p": 24,
      "w": 5,
-     "d": 5,
+     "d": 6,
      "l": 13,
      "gd": -21,
-     "pts": 20
+     "pts": 21
     },
     {
      "pos": 23,
      "team": "Burnley",
-     "p": 23,
+     "p": 24,
      "w": 2,
-     "d": 11,
+     "d": 12,
      "l": 10,
      "gd": -14,
-     "pts": 17
+     "pts": 18
     },
     {
      "pos": 24,
      "team": "Preston NE",
-     "p": 23,
+     "p": 24,
      "w": 3,
-     "d": 7,
+     "d": 8,
      "l": 13,
      "gd": -16,
-     "pts": 16
+     "pts": 17
     }
    ],
    "crests": {
@@ -25183,17 +25183,17 @@
     "Stoke": "/crests/stoke.png",
     "Birmingham": "/crests/birmingham.png",
     "Swansea": "/crests/swansea.png",
+    "Sheffield Utd": "/crests/sheffield-utd.png",
     "West Ham": "/crests/west-ham.png",
     "Southampton": "/crests/southampton.png",
-    "Sheffield Utd": "/crests/sheffield-utd.png",
     "Wrexham": "/crests/wrexham.png",
     "Norwich": "/crests/norwich.png",
     "QPR": "/crests/qpr.png",
     "Bolton": "/crests/bolton.png",
-    "Portsmouth": "/crests/portsmouth.png",
     "Blackburn": "/crests/blackburn.png",
-    "Cardiff": "/crests/cardiff.png",
+    "Portsmouth": "/crests/portsmouth.png",
     "Charlton": "/crests/charlton.png",
+    "Cardiff": "/crests/cardiff.png",
     "Millwall": "/crests/millwall.png",
     "Lincoln City": "/crests/lincoln-city.png",
     "Watford": "/crests/watford.png",
@@ -30165,9 +30165,24 @@
      "a": "Southampton",
      "hs": 2,
      "as": 1
+    },
+    {
+     "d": "2026-12-29",
+     "h": "Wrexham",
+     "a": "Blackburn",
+     "hs": 0,
+     "as": 1
     }
    ],
    "scorers": [
+    {
+     "name": "Jack Moylan",
+     "team": "Cardiff",
+     "goals": 17,
+     "assists": 3,
+     "pens": 4,
+     "played": 9
+    },
     {
      "name": "William Lankshear",
      "team": "Middlesbrough",
@@ -30177,17 +30192,9 @@
      "played": 7
     },
     {
-     "name": "Jack Moylan",
-     "team": "Cardiff",
-     "goals": 16,
-     "assists": 3,
-     "pens": 4,
-     "played": 9
-    },
-    {
      "name": "Andri Guðjohnsen",
      "team": "Blackburn",
-     "goals": 11,
+     "goals": 12,
      "assists": 1,
      "pens": null,
      "played": 7
@@ -30220,7 +30227,7 @@
      "name": "Yousef Salech",
      "team": "Cardiff",
      "goals": 8,
-     "assists": 2,
+     "assists": 3,
      "pens": null,
      "played": 7
     },
@@ -30265,6 +30272,14 @@
      "played": 6
     },
     {
+     "name": "Joseph Opoku",
+     "team": "Swansea",
+     "goals": 7,
+     "assists": 4,
+     "pens": null,
+     "played": 8
+    },
+    {
      "name": "Recco Hackett-Fairchild",
      "team": "Lincoln City",
      "goals": 7,
@@ -30279,14 +30294,6 @@
      "assists": 3,
      "pens": 3,
      "played": 7
-    },
-    {
-     "name": "Jarrod Bowen",
-     "team": "West Ham",
-     "goals": 7,
-     "assists": 7,
-     "pens": 1,
-     "played": 8
     }
    ]
   },
@@ -33907,6 +33914,16 @@
     },
     {
      "pos": 9,
+     "team": "Famalicão",
+     "p": 16,
+     "w": 5,
+     "d": 5,
+     "l": 6,
+     "gd": -1,
+     "pts": 20
+    },
+    {
+     "pos": 10,
      "team": "Alverca",
      "p": 15,
      "w": 5,
@@ -33914,16 +33931,6 @@
      "l": 7,
      "gd": 0,
      "pts": 18
-    },
-    {
-     "pos": 10,
-     "team": "Famalicão",
-     "p": 15,
-     "w": 4,
-     "d": 5,
-     "l": 6,
-     "gd": -2,
-     "pts": 17
     },
     {
      "pos": 11,
@@ -33978,11 +33985,11 @@
     {
      "pos": 16,
      "team": "Casa Pia",
-     "p": 15,
+     "p": 16,
      "w": 2,
      "d": 5,
-     "l": 8,
-     "gd": -15,
+     "l": 9,
+     "gd": -16,
      "pts": 11
     },
     {
@@ -34015,8 +34022,8 @@
     "Gil Vicente": "/crests/gil-vicente.png",
     "Arouca": "/crests/arouca.png",
     "Acad. Viseu": "/crests/acad-viseu.png",
-    "Alverca": "/crests/alverca.png",
     "Famalicão": "/crests/famalicao.png",
+    "Alverca": "/crests/alverca.png",
     "CD Nacional": "/crests/cd-nacional.png",
     "Moreirense": "/crests/moreirense.png",
     "Vitória SC": "/crests/vitoria-sc.png",
@@ -37143,7 +37150,15 @@
      "goals": 18,
      "assists": 5,
      "pens": 6,
-     "played": 15
+     "played": 16
+    },
+    {
+     "name": "Georgios Koutsias",
+     "team": "Famalicão",
+     "goals": 9,
+     "assists": 1,
+     "pens": 3,
+     "played": 16
     },
     {
      "name": "Borja Sainz",
@@ -37159,15 +37174,7 @@
      "goals": 9,
      "assists": 2,
      "pens": 2,
-     "played": 15
-    },
-    {
-     "name": "Georgios Koutsias",
-     "team": "Famalicão",
-     "goals": 8,
-     "assists": null,
-     "pens": 2,
-     "played": 15
+     "played": 16
     },
     {
      "name": "Barbero",
@@ -37183,7 +37190,7 @@
      "goals": 8,
      "assists": 4,
      "pens": null,
-     "played": 15
+     "played": 16
     },
     {
      "name": "Gabriel Veiga",
@@ -37207,7 +37214,7 @@
      "goals": 6,
      "assists": 2,
      "pens": null,
-     "played": 13
+     "played": 14
     },
     {
      "name": "Leandro Antonetti",
@@ -37234,6 +37241,14 @@
      "played": 11
     },
     {
+     "name": "Óscar Aranda",
+     "team": "Famalicão",
+     "goals": 6,
+     "assists": 1,
+     "pens": 1,
+     "played": 15
+    },
+    {
      "name": "Gonçalo Paciência",
      "team": "Santa Clara",
      "goals": 5,
@@ -37248,14 +37263,6 @@
      "assists": 2,
      "pens": 1,
      "played": 16
-    },
-    {
-     "name": "Victor Froholdt",
-     "team": "Porto",
-     "goals": 5,
-     "assists": 2,
-     "pens": null,
-     "played": 15
     }
    ]
   },
