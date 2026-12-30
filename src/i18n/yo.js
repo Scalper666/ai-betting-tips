@@ -622,6 +622,7 @@ export const YO = {
   "pro.doneBack": "Padà sí ojú òpó",
   "pro.doneTitle": "A ti sanwó fún ìwọlé rẹ",
   "pro.ended": "Pro parí ní {date}",
+  "pro.fee": "A máa fi owó nẹ́tíwọ́ọ̀kì kún un nígbà ìsanwó.",
   "pro.hasOpen": "O ní ìwé ìsanwó tí a kò tíì san.",
   "pro.inc1": "Àsọtẹ́lẹ̀ AI fún ìdíje kọ̀ọ̀kan: odds tó tọ́, àǹfààní iye, ìwọ̀n ìgbẹ́kẹ̀lé",
   "pro.inc2": "AI screener: gbogbo tẹ́tẹ́ tí a tò gẹ́gẹ́ bí iye",

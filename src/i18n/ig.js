@@ -622,6 +622,7 @@ export const IG = {
   "pro.doneBack": "Laghachi na saịtị",
   "pro.doneTitle": "Akwụọla ụgwọ maka ohere gị",
   "pro.ended": "Pro kwụsịrị na {date}",
+  "pro.fee": "A na-agbakwunye ụgwọ netwọk mgbe a na-akwụ ụgwọ.",
   "pro.hasOpen": "Ị nwere akwụkwọ ụgwọ a na-akwụbeghị.",
   "pro.inc1": "Amụma AI maka egwuregwu ọ bụla: odds ziri ezi, uru nke value, ọkwa ntụkwasị obi",
   "pro.inc2": "AI screener: nzọ niile ahaziri dịka uru ha si dị",

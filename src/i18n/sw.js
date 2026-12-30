@@ -622,6 +622,7 @@ export const SW = {
   "pro.doneBack": "Rudi kwenye tovuti",
   "pro.doneTitle": "Ufikiaji wako umelipiwa",
   "pro.ended": "Pro iliisha tarehe {date}",
+  "pro.fee": "Ada ya mtandao huongezwa wakati wa kulipa.",
   "pro.hasOpen": "Una ankara ambayo haijalipwa.",
   "pro.inc1": "Ubashiri wa AI kwa kila mechi: odds za haki, faida ya thamani, kiwango cha uhakika",
   "pro.inc2": "AI screener: beti zote zimepangwa kwa thamani",

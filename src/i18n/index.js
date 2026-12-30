@@ -371,6 +371,7 @@ export const D = {
   'pro.payBusy': { en: 'Too many invoices in an hour. Please wait.', es: 'Demasiadas facturas en una hora. Espera.', pt: 'Faturas demais em uma hora. Aguarde.', de: 'Zu viele Rechnungen in einer Stunde. Bitte warten.' },
   'pro.checking': { en: 'Checking the payment', es: 'Comprobando el pago', pt: 'Verificando o pagamento', de: 'Zahlung wird geprüft' },
   'pro.notYet': { en: 'The payment has not arrived yet. The network needs a few minutes: the bot will write when Pro opens.', es: 'El pago aún no ha llegado. La red necesita unos minutos: el bot escribirá cuando Pro se abra.', pt: 'O pagamento ainda não chegou. A rede precisa de alguns minutos: o bot escreverá quando o Pro abrir.', de: 'Die Zahlung ist noch nicht eingegangen. Das Netzwerk braucht einige Minuten: Der Bot schreibt, sobald Pro offen ist.' },
+  'pro.fee': { en: 'The network fee is added at payment.', es: 'La comisión de la red se añade al pagar.', pt: 'A taxa da rede é adicionada no pagamento.', de: 'Die Netzwerkgebühr kommt bei der Zahlung hinzu.' },
   'pro.hasOpen': { en: 'You have an unpaid invoice.', es: 'Tienes una factura sin pagar.', pt: 'Há uma fatura não paga.', de: 'Es gibt eine unbezahlte Rechnung.' },
   'pro.openInvoice': { en: 'Open the invoice', es: 'Abrir la factura', pt: 'Abrir a fatura', de: 'Rechnung öffnen' },
   'pro.check': { en: 'Check the payment', es: 'Comprobar el pago', pt: 'Verificar o pagamento', de: 'Zahlung prüfen' },

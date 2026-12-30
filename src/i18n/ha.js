@@ -622,6 +622,7 @@ export const HA = {
   "pro.doneBack": "Koma shafin",
   "pro.doneTitle": "An biya kuɗin shiga",
   "pro.ended": "Pro ya ƙare ranar {date}",
+  "pro.fee": "Ana ƙara kuɗin hanyar sadarwa lokacin biya.",
   "pro.hasOpen": "Kana da takardar biya da ba a biya ba.",
   "pro.inc1": "Hasashen AI ga kowane wasa: odds na gaskiya, ribar ƙima, matakin tabbaci",
   "pro.inc2": "AI screener: duk caca an jera su bisa ƙima",
