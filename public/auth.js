@@ -245,6 +245,7 @@
     closeNav();
     each('.auth-switch', function (el) { el.classList.remove('open'); });
     if (!show(pro)) return;
+    pro.removeAttribute('data-paid');
     say('');
     paintPay();
     paintPro(state);
@@ -253,7 +254,17 @@
   if (pro) {
     pro.addEventListener('click', function (e) { if (e.target === pro) hide(pro); });
     pro.addEventListener('change', paintPay);
-    pro.addEventListener('close', function () { clearTimeout(watch); });
+    pro.addEventListener('close', function () { clearTimeout(watch); pro.removeAttribute('data-paid'); });
+  }
+
+  /* The invoice is paid: the prices give way to the period bought and the way back to the site. */
+  function paidView(until) {
+    if (!pro) return;
+    say('');
+    document.getElementById('proDoneLine').textContent = (proStatus.getAttribute('data-until') || '').replace('{date}', dateText(until));
+    pro.setAttribute('data-paid', '');
+    if (!pro.open) { closeNav(); show(pro); }
+    document.getElementById('proDoneGo').focus();
   }
 
   function pay() {
@@ -303,8 +314,7 @@
           // the answer names the account only: the owner's mark is kept
           if (state.user && state.user.admin) d.user.admin = true;
           write({ enabled: true, pro: state.pro, pay: state.pay, guestMinutes: state.guestMinutes, user: d.user });
-          if (pro && !pro.open) show(pro);
-          say('paid', dateText(d.user.paidUntil));
+          paidView(d.user.paidUntil);
         } else if (d.status === 'pending') {
           showInvoice(d.url || null);
           // back from the payment page before the network confirmed the transfer:
