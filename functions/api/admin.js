@@ -1,4 +1,4 @@
-// GET /api/admin?view=stats|users|payments|payouts|grants: the owner's view
+// GET /api/admin?view=stats|funnel|users|payments|payouts|grants: the owner's view
 // of the accounts and the money.
 // POST /api/admin {action:'grant', user, days}: gives an account days of
 // access by hand (a negative number takes them back).
@@ -10,6 +10,7 @@
 // address tells a stranger nothing. Ported from AIScalp (functions/api/admin.ts
 // there); the two actions are this site's own.
 import { configured, currentUser, isAdmin, json, nowSec } from '../_lib/auth.js';
+import { funnel } from '../_lib/steps.js';
 import { closePayout, grantDays, INVOICE_HOURS } from '../_lib/billing.js';
 
 const PAGE = 50;
@@ -219,6 +220,7 @@ export const onRequestGet = async ({ request, env }) => {
     const now = nowSec();
     switch (p.get('view')) {
       case 'stats': return json(await stats(env, now));
+      case 'funnel': return json(await funnel(env, now, Math.min(nat(p.get('days')), 3650)));
       case 'users': return json(await users(env, now, p));
       case 'payments': return json(await payments(env, now, p));
       case 'payouts': return json(await payouts(env));

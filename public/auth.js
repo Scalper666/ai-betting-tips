@@ -16,7 +16,11 @@
 
    Invitations: a visitor who arrives with ?ref=CODE keeps the code in this
    browser; it goes to the server with the login, and the account it creates
-   is counted for the inviter. The first code a browser saw is the one kept. */
+   is counted for the inviter. The first code a browser saw is the one kept.
+
+   Steps: how many browsers got how far on the way to a payment is counted by
+   day for the owner (functions/api/step.js). This browser remembers what it
+   has already reported, each step once, and where its first visit came from. */
 (function () {
   'use strict';
   var KEY = 'abt-auth';
@@ -53,6 +57,87 @@
     var came = new URLSearchParams(location.search).get('ref');
     if (came && REF_RE.test(came) && !ls(REF_KEY)) lsSet(REF_KEY, came);
   } catch (e) {}
+
+  /* ---- the way to a payment, step by step (src/lib/steps.js has the lists) ---- */
+  var STEPS_KEY = 'abt-steps';
+  // a robot, or a browser that asks not to be tracked, is not counted
+  var uncounted = !!(navigator.webdriver || navigator.globalPrivacyControl);
+  function sourceOf(host, tagged) {
+    var s = (tagged || host || '').toLowerCase();
+    if (!s) return 'direct';
+    if (/chatgpt|openai|perplexity|gemini|copilot|claude\.ai|deepseek/.test(s)) return 'ai';
+    if (/telegram|^t\.me$|^tg$/.test(s)) return 'telegram';
+    if (/aiscalp/.test(s)) return 'aiscalp';
+    if (/(^|\.)google\./.test(s) || /^google|android\.gm|googlequicksearchbox/.test(s)) return 'google';
+    if (/(^|\.)bing\.|^bing$/.test(s)) return 'bing';
+    if (/(^|\.)(yandex|ya)\.|^yandex$/.test(s)) return 'yandex';
+    if (/duckduckgo|yahoo|ecosia|search\.brave|startpage|baidu|qwant|seznam/.test(s)) return 'search';
+    if (/facebook|instagram|twitter|^t\.co$|(^|\.)x\.com$|reddit|youtube|tiktok|linkedin|pinterest|whatsapp|discord|threads/.test(s)) return 'social';
+    return 'other';
+  }
+  function pageKind(path) {
+    var p = path.replace(/^\/(es|pt|de|fr|sw|ha|yo|ig|am)(?=\/|$)/, '').replace(/^\/|\/$/g, '').split('/');
+    if (!p[0]) return 'home';
+    if (p[0] === 'predictions' && p[1] && !/^(daily|today|tomorrow|weekend)$/.test(p[1])) return 'match';
+    if (/^(predictions|tips|bet-of-the-day)$/.test(p[0])) return 'tips';
+    if (/^(tools|screener|dropping-odds)$/.test(p[0])) return 'tools';
+    if (/^(guides|glossary|research)$/.test(p[0])) return 'guides';
+    if (p[0] === 'news') return 'news';
+    if (/^(bookmakers|betting-apps|bonuses|casinos|countries)$/.test(p[0])) return 'books';
+    if (/^(league|table|teams?|h2h|results|seasons|top-scorers|tipsters|model)$/.test(p[0])) return 'stats';
+    if (/^(terms|privacy|about|contact|responsible-gambling|editorial-policy)$/.test(p[0])) return 'legal';
+    return 'other';
+  }
+  function readSteps() {
+    try { var v = JSON.parse(ls(STEPS_KEY) || 'null'); if (v && Array.isArray(v.sent)) return v; } catch (e) {}
+    return null;
+  }
+  /* The first page this browser opened here, and what led to it. */
+  function origin() {
+    if (uncounted) return null;
+    var v = readSteps();
+    if (!v) {
+      var q = new URLSearchParams(location.search), host = '';
+      try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      if (host === location.hostname) host = '';
+      v = { sent: [], from: { src: REF_RE.test(q.get('ref') || '') ? 'invite' : sourceOf(host, q.get('utm_source')), page: pageKind(location.pathname), lang: lang } };
+      lsSet(STEPS_KEY, JSON.stringify(v));
+    }
+    return v.from;
+  }
+  function counted(step) { var v = readSteps(); return !v || v.owner || v.sent.indexOf(step) >= 0; }
+  function mark(step) {
+    if (uncounted || !state || !state.enabled || !state.pro) return;
+    var from = origin(), v = readSteps();
+    // a browser that cannot remember would be counted on every page: it is left out
+    if (!v || v.owner) return;
+    if (state.user && state.user.admin) { v.owner = true; lsSet(STEPS_KEY, JSON.stringify(v)); return; }
+    if (v.sent.indexOf(step) >= 0 || /^\/admin(\/|$)/.test(location.pathname)) return;
+    v.sent.push(step);
+    lsSet(STEPS_KEY, JSON.stringify(v));
+    fetch('/api/step', {
+      method: 'POST', credentials: 'omit', keepalive: true,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ step: step, from: from })
+    }).catch(function () {});
+  }
+  /* The lock counts once it has been in sight for a second, "stayed" after ten. */
+  var lockTimer = null, lockSecs = 0;
+  function watchLock() {
+    if (lockTimer || uncounted || (counted('lock') && counted('stay'))) return;
+    lockTimer = setInterval(function () {
+      if (document.hidden) return;
+      if (root.getAttribute('data-lock') !== 'on' || !state || state.user) { clearInterval(lockTimer); lockTimer = null; return; }
+      lockSecs++;
+      if (lockSecs === 1) mark('lock');
+      if (lockSecs >= 10) { mark('stay'); clearInterval(lockTimer); lockTimer = null; }
+    }, 1000);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.bx') : null;
+    if (a) mark((a.classList.contains('bx-aiscalp') ? 'as' : 'bx') + (state && state.user ? 'u' : ''));
+  }, true);
+
   function money(c) { return (Math.round(c) / 100).toFixed(2).replace(/\.?0+$/, ''); }
   function dateText(sec) {
     try { return new Date(sec * 1000).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }); }
@@ -99,6 +184,8 @@
     if (canBuy(v)) root.setAttribute('data-pro', 'on'); else root.removeAttribute('data-pro');
     var lock = locked(v);
     if (lock) root.setAttribute('data-lock', 'on'); else root.removeAttribute('data-lock');
+    if (u && u.admin) mark('lock'); // the owner's browser is taken out of the figures for good
+    else if (lock && !u) watchLock();
     setInert(lock);
     paintPro(v);
   }
@@ -140,7 +227,7 @@
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ lang: lang, ref: storedRef() })
+      body: JSON.stringify({ lang: lang, ref: storedRef(), from: origin() })
     })
       .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
       .then(function (x) {
@@ -194,7 +281,14 @@
   function show(d) { if (d.open) return false; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); return true; }
   function hide(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
 
-  function openDlg() { closeNav(); if (show(dlg)) begin(); }
+  function openDlg() {
+    closeNav();
+    if (!show(dlg)) return;
+    // whoever presses the login under the lock has seen it and has stayed
+    if (root.getAttribute('data-lock') === 'on') { mark('lock'); mark('stay'); }
+    mark('login');
+    begin();
+  }
   function closeDlg() { stop(); hide(dlg); }
   dlg.addEventListener('close', stop);
   // a click on the dimmed area around a window closes it
@@ -249,6 +343,7 @@
     say('');
     paintPay();
     paintPro(state);
+    if (state.user && !hasPro(state)) mark('plans');
     if (state.user && ls(ORDER_KEY)) check(false);
   }
   if (pro) {
@@ -275,7 +370,7 @@
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ plan: c.value })
+      body: JSON.stringify({ plan: c.value, from: origin() })
     })
       .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }); })
       .then(function (x) {
@@ -462,6 +557,7 @@
   }, true); // capture: the other header menus stop their clicks from bubbling
 
   /* ---- start ---- */
+  origin();
   var cached = read();
   paint(cached);
   var stale = !cached || Date.now() - cached.t > (cached.enabled ? TTL_ON : TTL_OFF);

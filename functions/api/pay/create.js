@@ -3,6 +3,7 @@
 // account: the period is added to the account that asked.
 import { configured, currentUser, isAdmin, json, nowSec, payConfigured } from '../../_lib/auth.js';
 import { createInvoice, INVOICE_HOURS } from '../../_lib/billing.js';
+import { addStep, originTag } from '../../_lib/steps.js';
 import { planById, priceCents } from '../../../src/lib/plans.js';
 import { randomId } from '../../_lib/token.js';
 
@@ -34,8 +35,12 @@ export const onRequestPost = async ({ request, env }) => {
     const order = `A${randomId(10).replace(/[^A-Za-z0-9]/g, '')}`;
     const made = await createInvoice(env, order, plan);
     if (!made) return json({ error: 'provider' }, 502);
-    await env.DB.prepare('INSERT INTO payments (id, tg_id, plan, days, amount_c, created, invoice, link) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(order, user.tg_id, plan.id, plan.days, amount, now, made.invoice, made.link).run();
+    const before = await env.DB.prepare('SELECT 1 AS x FROM payments WHERE tg_id = ? LIMIT 1').bind(user.tg_id).first();
+    const tag = originTag(request, body.from);
+    await env.DB.prepare('INSERT INTO payments (id, tg_id, plan, days, amount_c, created, invoice, link, tag) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(order, user.tg_id, plan.id, plan.days, amount, now, made.invoice, made.link, tag).run();
+    // the owner's figures: people, not invoices; the owner and the test mode are left out
+    if (!before && !isAdmin(env, user) && env.TRYBIT_TEST !== 'on') await addStep(env, 'invoice', tag);
     return json({ url: made.link, order });
   } catch {
     return json({ error: 'server' }, 500);

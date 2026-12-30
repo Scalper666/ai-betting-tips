@@ -8,6 +8,7 @@
 // a forged or replayed notification therefore opens nothing.
 import { adminId, nowSec, refPercent, tg } from './auth.js';
 import { billCopy, proLink } from './billCopy.js';
+import { addStep } from './steps.js';
 import { priceCents, refShare, usdt } from '../../src/lib/plans.js';
 
 const API = 'https://api.trybit.com/v2';
@@ -129,6 +130,7 @@ async function apply(env, pay, test = false) {
       .bind(now, pay.tg_id, share, pay.id, test ? 1 : 0),
   ]);
   if (!done[1]?.meta?.changes) return;
+  await countBuyer(env, pay, test, now);
 
   const buyer = await env.DB.prepare('SELECT lang, paid_until FROM users WHERE tg_id = ?').bind(pay.tg_id).first();
   if (buyer?.paid_until) {
@@ -143,6 +145,22 @@ async function apply(env, pay, test = false) {
       text: billCopy(inviter?.lang).refEarned.replace('{sum}', usdt(row.ref_c)).replace('{balance}', usdt(sum.balance)),
     });
   }
+}
+
+/**
+ * The owner's figures: a first real payment is one more buyer. The note of
+ * where the visit began has done its work then; one left on an invoice that
+ * was never paid goes after three days.
+ */
+async function countBuyer(env, pay, test, now) {
+  try {
+    if (!test && pay.tg_id !== adminId(env)) {
+      const r = await env.DB.prepare(`SELECT (SELECT tag FROM payments WHERE id = ?1) AS tag,
+        (SELECT COUNT(*) FROM payments WHERE tg_id = ?2 AND status = 'paid' AND test = 0) AS n`).bind(pay.id, pay.tg_id).first();
+      if (Number(r?.n) === 1) await addStep(env, 'paid', r.tag);
+    }
+    await env.DB.prepare('UPDATE payments SET tag = NULL WHERE tag IS NOT NULL AND (id = ? OR created < ?)').bind(pay.id, now - 3 * 86400).run();
+  } catch { /* the period is open all the same */ }
 }
 
 /**

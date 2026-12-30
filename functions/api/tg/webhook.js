@@ -15,6 +15,7 @@ import { adminId, CODE_TTL, configured, ensureSchema, json, nowSec, refPercent, 
 import { billCopy, inviteLink } from '../../_lib/billCopy.js';
 import { closePayout, refSummary } from '../../_lib/billing.js';
 import { botCopy } from '../../_lib/botCopy.js';
+import { addStep } from '../../_lib/steps.js';
 import { fingerprint, randomId, sameText } from '../../_lib/token.js';
 import { usdt } from '../../../src/lib/plans.js';
 
@@ -161,7 +162,7 @@ async function onOwner(env, chat, text) {
 async function onButton(env, q) {
   const [verb, code] = (q.data ?? '').split(':');
   const row = code && CODE_RE.test(code)
-    ? await env.DB.prepare('SELECT code, pin, lang, created, tg_id, confirmed, ref FROM login_codes WHERE code = ?').bind(code).first()
+    ? await env.DB.prepare('SELECT code, pin, lang, created, tg_id, confirmed, ref, tag FROM login_codes WHERE code = ?').bind(code).first()
     : null;
   const copy = botCopy(row?.lang ?? q.from.language_code);
   const edit = (text) => (q.message
@@ -178,6 +179,8 @@ async function onButton(env, q) {
   if (verb === 'ok') {
     const now = nowSec();
     const h = await fingerprint(q.from.id, env.SESSION_SECRET);
+    // an account that was here before, deleted ones included, is not a new one in the owner's figures
+    const known = await env.DB.prepare('SELECT 1 AS x FROM users WHERE tg_id = ?1 UNION ALL SELECT 1 FROM gone WHERE h = ?2 LIMIT 1').bind(q.from.id, h).first();
     await env.DB.batch([
       // A new account gets its own invitation code and remembers who invited
       // it (never itself). A returning one keeps both: only the profile moves.
@@ -190,6 +193,7 @@ async function onButton(env, q) {
       env.DB.prepare('DELETE FROM gone WHERE h = ?').bind(h),
       env.DB.prepare('UPDATE login_codes SET confirmed = 1 WHERE code = ?').bind(row.code),
     ]);
+    if (!known && !row.confirmed && q.from.id !== adminId(env)) await addStep(env, 'account', row.tag);
     await tg(env, 'answerCallbackQuery', { callback_query_id: q.id });
     await edit(copy.done);
     return;

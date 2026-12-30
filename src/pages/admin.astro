@@ -40,6 +40,41 @@ import Base from '../layouts/Base.astro';
 
       <div class="adm-ledgers" id="admStats"></div>
 
+      <section class="adm-conv" aria-labelledby="admConvTtl">
+        <header class="adm-conv-top">
+          <h2 id="admConvTtl">Конверсия</h2>
+          <select id="admDays" aria-label="За какое время">
+            <option value="1">Сегодня</option>
+            <option value="7" selected>7 дней</option>
+            <option value="30">30 дней</option>
+            <option value="0">Всё время</option>
+          </select>
+        </header>
+        <p class="adm-err" id="admConvErr" hidden>Конверсию загрузить не удалось. Нажмите «Обновить».</p>
+        <div class="adm-conv-grid">
+          <section class="adm-ledger"><h3>Путь до оплаты</h3><div class="adm-way" id="admWay"></div></section>
+          <div class="adm-conv-side">
+            <section class="adm-ledger"><h3>Подписки за всё время</h3><dl id="admSubs"></dl></section>
+            <section class="adm-ledger"><h3>Кто нажал на баннеры</h3><dl id="admClicks"></dl></section>
+          </div>
+        </div>
+        <section class="adm-ledger">
+          <div class="adm-from-top">
+            <h3>Откуда приходят те, кто платит</h3>
+            <select id="admDim" aria-label="Разбить по">
+              <option value="src">По источнику</option>
+              <option value="lang">По языку сайта</option>
+              <option value="cc">По стране</option>
+              <option value="page">По странице входа</option>
+            </select>
+          </div>
+          <div class="adm-head adm-fcols"><span id="admDimName"></span><span>Замок</span><span>10 секунд</span><span>Вход</span><span>Аккаунт</span><span>Тарифы</span><span>Счёт</span><span>Оплатил</span><span>Из замка в оплату</span></div>
+          <div id="admFromRows"></div>
+          <div class="adm-foot" id="admFromFoot"></div>
+        </section>
+        <p class="adm-conv-note" id="admConvNote"></p>
+      </section>
+
       <div class="adm-tabs" role="tablist">
         <button role="tab" data-tab="users" aria-selected="true">Пользователи <span id="admNUsers"></span></button>
         <button role="tab" data-tab="payments" aria-selected="false">Оплаты <span id="admNPays"></span></button>
@@ -128,6 +163,31 @@ import Base from '../layouts/Base.astro';
     .adm-ledger dt{color:var(--text-dim)}
     .adm-ledger dd{margin:0;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
 
+    .adm-conv{margin-bottom:24px}
+    .adm-conv-top,.adm-from-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+    .adm-conv-top{margin-bottom:10px}
+    .adm-conv h2{margin:0;font:800 18px/1.2 'Space Grotesk',sans-serif;color:var(--text)}
+    .adm-conv select{height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--border-2);background:var(--bg-2);font-size:13px;color:var(--text)}
+    .adm-ledger h3{margin:0;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim)}
+    .adm-from-top{padding:0 10px 0 0;border-bottom:1px solid var(--border)}
+    .adm-from-top h3{border-bottom:0}
+    .adm-from-top select{margin:6px 0}
+    .adm-conv-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+    .adm-conv-side{display:grid;gap:12px;align-content:start}
+    /* the steps share the height of the two ledgers beside them */
+    .adm-conv-grid>.adm-ledger{display:flex;flex-direction:column}
+    .adm-way{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:6px 14px 16px}
+    .adm-step{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:baseline;padding:9px 0 0;font-size:13.5px;color:var(--text-dim)}
+    .adm-step small{font-size:12px;color:var(--text-mute);font-variant-numeric:tabular-nums}
+    .adm-step b{min-width:28px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+    .adm-step i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--border);overflow:hidden}
+    .adm-step i::before{content:"";display:block;width:var(--w);height:100%;border-radius:2px;background:var(--mint)}
+    .adm-fcols{grid-template-columns:minmax(0,1.7fr) repeat(7,minmax(0,.8fr)) minmax(0,1.1fr)}
+    .adm-fcols>:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+    #admFromRows .adm-row:last-child{border-bottom:0}
+    .adm-foot:empty{display:none}
+    .adm-conv-note{margin:10px 2px 0;font-size:12px;line-height:1.55;color:var(--text-mute)}
+
     .adm-tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:12px;border-bottom:1px solid var(--border)}
     .adm-tabs button{position:relative;padding:0 0 9px;font-size:14px;font-weight:700;color:var(--text-mute);cursor:pointer}
     .adm-tabs button:hover{color:var(--text-dim)}
@@ -180,7 +240,10 @@ import Base from '../layouts/Base.astro';
     .adm-foot[data-kind="error"]{color:var(--lose)}
     @media (max-width:900px){
       /* narrow screens: the header row goes, every cell names itself, nothing is hidden */
-      .adm-ledgers{grid-template-columns:1fr}
+      .adm-ledgers,.adm-conv-grid{grid-template-columns:1fr}
+      .adm-row.adm-fcols{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .adm-row.adm-fcols>:not(:first-child){text-align:left}
+      .adm-from-top select{margin:0 14px 10px}
       .adm-head{display:none}
       .adm-cell:empty{display:none}
       .adm-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -408,6 +471,74 @@ import Base from '../layouts/Base.astro';
       $('admAt').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
     }
 
+    /* The way to a payment: figures by day from /api/step and the server's own counts. */
+    var WAY = [['lock', 'Гость увидел замок'], ['stay', 'Задержался на 10 секунд'], ['login', 'Нажал «Войти через Telegram»'], ['account', 'Создал аккаунт'],
+      ['plans', 'Открыл тарифы'], ['invoice', 'Создал счёт'], ['paid', 'Оплатил']];
+    var DIM = {
+      src: ['Источник', { google: 'Google', bing: 'Bing', yandex: 'Яндекс', search: 'Другие поисковики', ai: 'ИИ-чаты', telegram: 'Telegram', social: 'Соцсети', aiscalp: 'AIScalp', invite: 'Приглашение', direct: 'Прямой заход', other: 'Другие сайты' }],
+      lang: ['Язык сайта', { en: 'Английский', es: 'Испанский', pt: 'Португальский', de: 'Немецкий', fr: 'Французский', sw: 'Суахили', ha: 'Хауса', yo: 'Йоруба', ig: 'Игбо', am: 'Амхарский' }],
+      cc: ['Страна', {}],
+      page: ['Страница входа', { home: 'Главная', match: 'Прогноз на матч', tips: 'Списки прогнозов', tools: 'Калькуляторы и скринер', guides: 'Гайды и глоссарий', news: 'Новости', books: 'Букмекеры и бонусы', stats: 'Таблицы и статистика', legal: 'Правила и контакты', other: 'Другие страницы' }]
+    };
+    var TOP = 12;
+    var conv = null, convTurn = 0, wide = false, regions = null;
+    try { regions = new Intl.DisplayNames(['ru'], { type: 'region' }); } catch (e) {}
+    function share(a, b) {
+      if (!b) return '';
+      var p = a / b * 100;
+      return (p > 0 && p < 10 ? p.toLocaleString('ru', { maximumFractionDigits: 1 }) : Math.round(p)) + '%';
+    }
+    function valueName(dim, v) {
+      if (v === 'none') return 'Не определено';
+      if (dim === 'cc') { try { return regions.of(v) || v; } catch (e) { return v; } }
+      return DIM[dim][1][v] || v;
+    }
+    function fill(el, rows) {
+      el.textContent = '';
+      rows.forEach(function (r) { el.appendChild(h('div', null, h('dt', null, r[0]), h('dd', null, r[1]))); });
+    }
+    function drawFrom() {
+      var dim = $('admDim').value, rows = $('admFromRows'), foot = $('admFromFoot');
+      $('admDimName').textContent = DIM[dim][0];
+      rows.textContent = ''; foot.textContent = '';
+      var list = Object.keys(conv.by[dim]).map(function (v) { return { v: v, n: conv.by[dim][v] }; })
+        .filter(function (x) { return WAY.some(function (w) { return x.n[w[0]] > 0; }); })
+        .sort(function (a, b) { return b.n.paid - a.n.paid || b.n.invoice - a.n.invoice || b.n.account - a.n.account || b.n.lock - a.n.lock; });
+      if (!list.length) { foot.textContent = 'За это время ещё ничего не посчитано.'; return; }
+      var names = ['Замок', '10 секунд', 'Вход', 'Аккаунт', 'Тарифы', 'Счёт', 'Оплатил'];
+      list.slice(0, wide ? list.length : TOP).forEach(function (x) {
+        var row = h('div', { cls: 'adm-row adm-fcols' }, cell(DIM[dim][0], true, h('b', null, valueName(dim, x.v))));
+        WAY.forEach(function (w, i) { row.appendChild(cell(names[i], false, x.n[w[0]])); });
+        row.appendChild(cell('В оплату', false, h('b', null, share(x.n.paid, x.n.lock) || '-')));
+        rows.appendChild(row);
+      });
+      if (list.length > TOP && !wide) foot.appendChild(h('button', { cls: 'adm-btn', on: function () { wide = true; drawFrom(); } }, 'Показать все: ' + list.length));
+    }
+    function drawConv() {
+      var way = $('admWay'), all = conv.all, s = conv.subs;
+      way.textContent = '';
+      WAY.forEach(function (w, i) {
+        var n = all[w[0]];
+        way.appendChild(h('div', { cls: 'adm-step' }, h('span', null, w[1]), h('small', null, i ? share(n, all[WAY[i - 1][0]]) : ''), h('b', null, n),
+          h('i', { style: '--w:' + (all.lock ? Math.min(100, n / all.lock * 100) : 0) + '%' })));
+      });
+      var sold = ['m1', 'm3', 'y1'].map(function (id) { var p = s.plans[id]; return ['Куплено: ' + PLAN[id], p ? p.n + ' на ' + money(p.c) + ' USDT' : 0]; });
+      fill($('admSubs'), sold.concat([['Доступ открыт сейчас', s.active + ' из ' + s.buyers], ['Продлили хотя бы раз', s.renewed], ['Срок закончился, не продлили', s.once],
+        ['Доля продливших', share(s.renewed, s.renewed + s.once) || '-']]));
+      function press(n) { return n + (all.lock ? ' (' + share(n, all.lock) + ')' : ''); }
+      fill($('admClicks'), [['BingX: гости', press(all.bx)], ['BingX: с аккаунтом', all.bxu], ['AIScalp: гости', press(all.as)], ['AIScalp: с аккаунтом', all.asu]]);
+      $('admConvNote').textContent = (conv.from ? 'Считается с ' + dateTime(conv.from) + '. ' : 'Счёт начнётся с первого гостя. ')
+        + 'Процент в пути - доля от предыдущего шага. Кто нажал вход раньше 10 секунд, тоже считается задержавшимся. У баннеров процент - от гостей, увидевших замок. Каждый браузер учитывается на каждом шаге один раз, в день, когда этот шаг сделал; сутки - по UTC. '
+        + 'Счёт и оплата - первые у человека, продления видны в подписках. Ваш аккаунт, тестовые оплаты, роботы и браузеры с запретом слежки не учтены.';
+      drawFrom();
+    }
+    function openConv() {
+      var mine = ++convTurn;
+      $('admConvErr').hidden = true;
+      ask('view=funnel&days=' + $('admDays').value).then(function (d) { if (mine === convTurn) { conv = d; drawConv(); } })
+        .catch(function () { if (mine === convTurn) $('admConvErr').hidden = false; });
+    }
+
     /* The server decides who the owner is: the board opens on its answer alone. */
     var auth; // undefined until auth.js speaks: the login state as the site knows it
     function gate() {
@@ -416,7 +547,7 @@ import Base from '../layouts/Base.astro';
         var first = box.getAttribute('data-state') !== 'board';
         box.setAttribute('data-state', 'board');
         drawStats(s);
-        if (first) openTab();
+        if (first) { openTab(); openConv(); }
       }).catch(function (e) {
         if (e.status !== 404) { if (box.getAttribute('data-state') === 'board') $('admStatsErr').hidden = false; else box.setAttribute('data-state', auth && auth.user ? 'denied' : 'guest'); return; }
         box.setAttribute('data-state', auth && !auth.enabled ? 'off' : auth && auth.user ? 'denied' : 'guest');
@@ -437,7 +568,9 @@ import Base from '../layouts/Base.astro';
     $('admSort').addEventListener('change', function () { users.open(usersQuery()); });
     $('admPayState').addEventListener('change', function () { pays.open(paysQuery()); });
     $('admPayUser').lastElementChild.addEventListener('click', function () { payUser = null; openTab(); });
-    $('admRefresh').addEventListener('click', function () { gate(); openTab(); });
+    $('admRefresh').addEventListener('click', function () { gate(); openTab(); openConv(); });
+    $('admDays').addEventListener('change', openConv);
+    $('admDim').addEventListener('change', function () { wide = false; if (conv) drawFrom(); });
     Array.prototype.forEach.call(box.querySelectorAll('[data-tab]'), function (b) {
       b.addEventListener('click', function () { tab = b.getAttribute('data-tab'); openTab(); });
     });

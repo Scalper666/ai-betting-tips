@@ -139,7 +139,10 @@ export async function ensureSchema(db) {
       username TEXT,
       confirmed INTEGER NOT NULL DEFAULT 0,
       -- the invitation code the visitor arrived with
-      ref TEXT
+      ref TEXT,
+      -- where the visit began (functions/_lib/steps.js): goes into the day's
+      -- figures if an account is created, and away with the code either way
+      tag TEXT
     )`),
     db.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
     // one row per invoice; sums are USDT cents
@@ -157,7 +160,9 @@ export async function ensureSchema(db) {
       ref_to INTEGER,
       ref_c INTEGER NOT NULL DEFAULT 0,
       -- 1: confirmed in the provider's test mode, no money came
-      test INTEGER NOT NULL DEFAULT 0
+      test INTEGER NOT NULL DEFAULT 0,
+      -- where the buyer's visit began, until the payment is counted
+      tag TEXT
     )`),
     db.prepare('CREATE INDEX IF NOT EXISTS payments_user ON payments (tg_id, created)'),
     db.prepare('CREATE INDEX IF NOT EXISTS payments_invoice ON payments (invoice)'),
@@ -181,14 +186,18 @@ export async function ensureSchema(db) {
       until INTEGER,
       created INTEGER NOT NULL
     )`),
+    // the owner's figures by day (functions/_lib/steps.js)
+    db.prepare('CREATE TABLE IF NOT EXISTS steps (day INTEGER NOT NULL, s TEXT NOT NULL, dim TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, s, dim, v)) WITHOUT ROWID'),
     // what is left of a deleted account: a keyed fingerprint and the access it had
     db.prepare('CREATE TABLE IF NOT EXISTS gone (h TEXT PRIMARY KEY, paid_until INTEGER, trial INTEGER NOT NULL DEFAULT 0, reminded INTEGER NOT NULL DEFAULT 0)'),
   ]);
-  // a database made before the invitations has no place for the code yet
+  // a database made by an earlier version lacks the columns added since
   const version = await db.prepare("SELECT v FROM meta WHERE k = 'schema'").first();
-  if (version?.v !== '2') {
-    try { await db.prepare('ALTER TABLE login_codes ADD COLUMN ref TEXT').run(); } catch { /* the column is there */ }
-    await db.prepare("INSERT INTO meta (k, v) VALUES ('schema', '2') ON CONFLICT(k) DO UPDATE SET v = excluded.v").run();
+  if (version?.v !== '3') {
+    for (const add of ['login_codes ADD COLUMN ref TEXT', 'login_codes ADD COLUMN tag TEXT', 'payments ADD COLUMN tag TEXT']) {
+      try { await db.prepare(`ALTER TABLE ${add}`).run(); } catch { /* the column is there */ }
+    }
+    await db.prepare("INSERT INTO meta (k, v) VALUES ('schema', '3') ON CONFLICT(k) DO UPDATE SET v = excluded.v").run();
   }
   schemaReady = true;
 }
