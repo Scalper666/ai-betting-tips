@@ -29,7 +29,7 @@
 //                      separated; every coin of the project when unset
 //   TRYBIT_API_URL     optional: the provider's API address, for local tests
 //   GUEST_MINUTES      optional: minutes a new visitor reads before the lock;
-//                      5 when unset, "0" for no guest time at all
+//                      none when unset: the lock is there at once
 //   TRIAL_DAYS         optional: free days a new account gets; 0 when unset
 //   TG_ADMIN_ID        optional: the owner's Telegram id; that account alone
 //                      opens /admin/ (accounts, payments, payout requests,
@@ -61,11 +61,9 @@ export function isAdmin(env, u) {
   return Boolean(u) && adminId(env) === u.tg_id;
 }
 
-/** Minutes a new visitor reads before the lock: five unless the setting says otherwise ("0" switches it off). */
+/** Minutes a new visitor reads before the lock: none unless the setting gives some. */
 export function guestMinutes(env) {
-  const raw = env.GUEST_MINUTES;
-  if (raw === undefined || raw === null || String(raw).trim() === '') return 5;
-  const n = Number(raw);
+  const n = Number(env.GUEST_MINUTES);
   return Number.isFinite(n) && n > 0 && n <= 1440 ? Math.round(n) : 0;
 }
 
