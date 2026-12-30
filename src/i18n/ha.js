@@ -643,7 +643,7 @@ export const HA = {
   "pro.perMonth": "{sum} USDT a wata",
   "pro.plans": "Duba farashi",
   "pro.sub": "Biyan kuɗi",
-  "pro.terms": "Sharuɗɗan biya da mayar da kuɗi",
+  "pro.terms": "Sharuɗɗan biya (ba a mayar da kuɗi)",
   "pro.until": "Pro a buɗe yake har zuwa {date}",
   "pro.y1": "Shekara 1",
   "promo.as2": "screener na pump ɗin crypto",

@@ -643,7 +643,7 @@ export const SW = {
   "pro.perMonth": "{sum} USDT kwa mwezi",
   "pro.plans": "Tazama bei",
   "pro.sub": "Usajili",
-  "pro.terms": "Masharti ya malipo na marejesho",
+  "pro.terms": "Masharti ya malipo (hakuna marejesho ya pesa)",
   "pro.until": "Pro iko wazi hadi {date}",
   "pro.y1": "Mwaka 1",
   "promo.as2": "kichujio cha pump za crypto",

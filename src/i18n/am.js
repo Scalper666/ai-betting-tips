@@ -643,7 +643,7 @@ export const AM = {
   "pro.perMonth": "{sum} USDT በወር",
   "pro.plans": "ዋጋዎችን ይመልከቱ",
   "pro.sub": "ምዝገባ",
-  "pro.terms": "የክፍያ እና የተመላሽ ገንዘብ ውሎች",
+  "pro.terms": "የክፍያ ውሎች (ገንዘብ ተመላሽ አይደረግም)",
   "pro.until": "Pro እስከ {date} ድረስ ክፍት ነው",
   "pro.y1": "1 ዓመት",
   "promo.as2": "የክሪፕቶ ፓምፕ ስክሪነር",

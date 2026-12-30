@@ -643,7 +643,7 @@ export const YO = {
   "pro.perMonth": "{sum} USDT lóṣù",
   "pro.plans": "Wo iye owó",
   "pro.sub": "Ìforúkọsílẹ̀",
-  "pro.terms": "Àwọn òfin ìsanwó àti ìdápadà owó",
+  "pro.terms": "Àwọn òfin ìsanwó (kò sí ìdápadà owó)",
   "pro.until": "Pro ṣí títí di {date}",
   "pro.y1": "Ọdún 1",
   "promo.as2": "screener pump crypto",

@@ -420,6 +420,11 @@
     });
   }
 
+  /* a link in a window to the page already open only moves that page: the window has to go */
+  [dlg, pro, refDlg].forEach(function (d) {
+    if (d) d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="/terms/"]')) hide(d); });
+  });
+
   /* ---- clicks ---- */
   var sw = document.querySelector('.auth-switch');
   var SEL = '[data-auth-open],[data-auth-close],[data-auth-retry],[data-auth-menu],[data-auth-logout],[data-pro-open],[data-pro-close],[data-pro-check],[data-ref-open],[data-ref-close],[data-admin-go],#proPay';
@@ -457,7 +462,9 @@
   first.then(function () {
     if (!canBuy(state)) return;
     if (returning && state.user) check(false);
-    // the bot's reminders link here
+    // the bot's reminders link here; on the terms page the same words are the
+    // names of its sections, and a window would cover the text
+    if (root.hasAttribute('data-free')) return;
     if (location.hash === '#pro') openPro();
     else if (location.hash === '#invite') openRef();
   });

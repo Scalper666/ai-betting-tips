@@ -96,7 +96,7 @@ export const FR = {
   'pro.method': "Paiement en cryptomonnaie (Trybit)",
   'pro.methodNote': "USDT, BTC, ETH, USDC, TON et d’autres cryptomonnaies. La monnaie et le réseau se choisissent sur la page de paiement.",
   'pro.payNote': "Prix en USDT, paiement dans la monnaie de votre choix via Trybit. Pas de renouvellement automatique : le bot vous prévient 3 jours avant la fin.",
-  'pro.terms': "Conditions de paiement et de remboursement",
+  'pro.terms': "Conditions de paiement (sans remboursement)",
   'pro.paySoon': "Le paiement sera disponible plus tard.",
   'pro.payError': "La facture n’a pas été créée. Réessayez dans une minute.",
   'pro.payBusy': "Trop de factures en une heure. Patientez.",

@@ -643,7 +643,7 @@ export const IG = {
   "pro.perMonth": "{sum} USDT kwa ọnwa",
   "pro.plans": "Lee ọnụahịa",
   "pro.sub": "Ndebanye aha",
-  "pro.terms": "Usoro ịkwụ ụgwọ na nkwụghachi ego",
+  "pro.terms": "Usoro ịkwụ ụgwọ (enweghị nkwụghachi ego)",
   "pro.until": "Pro mepere ruo {date}",
   "pro.y1": "Afọ 1",
   "promo.as2": "screener pump crypto",
