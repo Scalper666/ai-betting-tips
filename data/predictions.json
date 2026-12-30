@@ -1,1366 +1,242 @@
 {
-  "updated_at": "2026-12-30T19:13:25.307886+00:00",
+  "updated_at": "2026-12-30T22:15:52.259803+00:00",
   "source": "the-odds-api.com",
-  "quota_remaining": "16160",
+  "quota_remaining": "16110",
   "stats": {
-    "total": 228,
+    "total": 217,
     "by_sport": {
-      "⚽": 228
+      "⚽": 217
     },
-    "high_confidence": 0,
-    "avg_edge_pct": -2.1
+    "high_confidence": 2,
+    "avg_edge_pct": -1.93
   },
   "tips": [
     {
-      "id": "f75d58e41afc77de7f5e1fbf892a579d",
+      "id": "9c2249676e25040a6e28e430b8067ed3",
       "sport_key": "soccer_epl",
       "sport_icon": "⚽",
       "league": "Premier League",
       "league_short": "EPL",
-      "kickoff": "2026-12-30T19:30:00Z",
-      "home": "Manchester United",
-      "away": "Sunderland",
+      "kickoff": "2026-12-30T20:15:00Z",
+      "home": "Ipswich Town",
+      "away": "Chelsea",
       "best_h2h": {
-        "Manchester United": {
-          "price": 1.55,
-          "bookmaker": "1xBet"
+        "Chelsea": {
+          "price": 1.0,
+          "bookmaker": "Betclic (FR)"
         },
-        "Sunderland": {
-          "price": 6.8,
-          "bookmaker": "Betfair"
+        "Ipswich Town": {
+          "price": 100.0,
+          "bookmaker": "Betclic (FR)"
         },
         "Draw": {
-          "price": 4.8,
-          "bookmaker": "Betfair"
+          "price": 100.0,
+          "bookmaker": "Betclic (FR)"
         }
       },
       "odds_board": [
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Betclic (FR)",
           "prices": {
-            "Manchester United": 1.53,
-            "Sunderland": 6.8,
-            "Draw": 4.8
+            "Chelsea": 1.0,
+            "Ipswich Town": 100.0,
+            "Draw": 100.0
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Nordic Bet",
           "prices": {
-            "Manchester United": 1.53,
-            "Sunderland": 6.8,
-            "Draw": 4.7
+            "Chelsea": 1.0,
+            "Ipswich Town": 34.0,
+            "Draw": 29.0
           }
         },
         {
-          "bookmaker": "1xBet",
+          "bookmaker": "Betsson",
           "prices": {
-            "Manchester United": 1.55,
-            "Sunderland": 6.5,
-            "Draw": 4.58
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Manchester United": 1.52,
-            "Sunderland": 6.7,
-            "Draw": 4.66
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Manchester United": 1.53,
-            "Sunderland": 6.65,
-            "Draw": 4.55
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Manchester United": 1.51,
-            "Sunderland": 6.75,
-            "Draw": 4.6
+            "Chelsea": 1.0,
+            "Ipswich Town": 34.0,
+            "Draw": 29.0
           }
         }
       ],
       "recommendation": {
-        "text": "Over 2.75 goals",
-        "price": 1.84,
-        "bookmaker": "Pinnacle",
-        "confidence": 53,
-        "edge_pct": -2.37,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.75,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.681,
-        "xg_away": 1.186,
-        "p_home": 0.4895,
-        "p_draw": 0.241,
-        "p_away": 0.2695,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1134
-          },
-          {
-            "score": "1-0",
-            "p": 0.0956
-          },
-          {
-            "score": "2-1",
-            "p": 0.0953
-          },
-          {
-            "score": "2-0",
-            "p": 0.0803
-          },
-          {
-            "score": "0-1",
-            "p": 0.0674
-          },
-          {
-            "score": "1-2",
-            "p": 0.0672
-          }
-        ],
-        "p_btts": 0.5653
-      },
-      "value_picks": [
-        {
-          "outcome": "Draw",
-          "best_price": 4.8,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.2149,
-          "implied_prob": 0.2083,
-          "edge_pct": 3.16,
-          "kelly": 0.0083,
-          "confidence": 21
-        }
-      ]
-    },
-    {
-      "id": "dd26c58d8d16d61459d2f466db206ed5",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2026-12-30T19:30:00Z",
-      "home": "Fulham",
-      "away": "Arsenal",
-      "best_h2h": {
-        "Arsenal": {
-          "price": 1.6,
-          "bookmaker": "1xBet"
-        },
-        "Fulham": {
-          "price": 7.6,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 4.3,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Arsenal": 1.56,
-            "Fulham": 7.6,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Arsenal": 1.56,
-            "Fulham": 7.6,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Arsenal": 1.6,
-            "Fulham": 6.45,
-            "Draw": 4.21
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Arsenal": 1.54,
-            "Fulham": 7.32,
-            "Draw": 4.25
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Arsenal": 1.56,
-            "Fulham": 7.0,
-            "Draw": 4.2
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Arsenal": 1.54,
-            "Fulham": 7.5,
-            "Draw": 4.1
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 1.98,
-        "bookmaker": "Matchbook",
-        "confidence": 50,
-        "edge_pct": -0.26,
+        "text": "Under 4.5 goals",
+        "price": 1.22,
+        "bookmaker": "MyBookie.ag",
+        "confidence": 84,
+        "edge_pct": 3.07,
         "type": "totals",
         "side": "Under",
-        "point": 2.5,
-        "official": false,
+        "point": 4.5,
+        "official": true,
         "basis": "model+market"
       },
       "model": {
-        "xg_home": 0.792,
-        "xg_away": 1.616,
-        "p_home": 0.1824,
-        "p_draw": 0.2478,
-        "p_away": 0.5698,
+        "xg_home": 1.406,
+        "xg_away": 1.96,
+        "p_home": 0.2761,
+        "p_draw": 0.2192,
+        "p_away": 0.5047,
         "scorelines": [
           {
+            "score": "1-1",
+            "p": 0.0951
+          },
+          {
+            "score": "1-2",
+            "p": 0.0932
+          },
+          {
             "score": "0-1",
-            "p": 0.1455
+            "p": 0.0677
+          },
+          {
+            "score": "2-1",
+            "p": 0.0669
           },
           {
             "score": "0-2",
-            "p": 0.1175
-          },
-          {
-            "score": "1-1",
-            "p": 0.1152
-          },
-          {
-            "score": "1-2",
-            "p": 0.093
-          },
-          {
-            "score": "0-0",
-            "p": 0.0901
-          },
-          {
-            "score": "1-0",
-            "p": 0.0713
-          }
-        ],
-        "p_btts": 0.4382
-      },
-      "value_picks": []
-    },
-    {
-      "id": "614e16c3fea8e90c03ccb61f5f66eea7",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2026-12-30T19:30:00Z",
-      "home": "Crystal Palace",
-      "away": "Bournemouth",
-      "best_h2h": {
-        "Bournemouth": {
-          "price": 2.16,
-          "bookmaker": "Matchbook"
-        },
-        "Crystal Palace": {
-          "price": 3.7,
-          "bookmaker": "1xBet"
-        },
-        "Draw": {
-          "price": 3.8,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Bournemouth": 2.16,
-            "Crystal Palace": 3.6,
-            "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Bournemouth": 2.14,
-            "Crystal Palace": 3.65,
-            "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Bournemouth": 2.11,
-            "Crystal Palace": 3.7,
-            "Draw": 3.7
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Bournemouth": 2.12,
-            "Crystal Palace": 3.55,
-            "Draw": 3.75
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Bournemouth": 2.15,
-            "Crystal Palace": 3.55,
-            "Draw": 3.65
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Bournemouth": 2.15,
-            "Crystal Palace": 3.55,
-            "Draw": 3.65
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.75 goals",
-        "price": 1.98,
-        "bookmaker": "Pinnacle",
-        "confidence": 49,
-        "edge_pct": -2.27,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.75,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.326,
-        "xg_away": 1.624,
-        "p_home": 0.313,
-        "p_draw": 0.2424,
-        "p_away": 0.4446,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1127
-          },
-          {
-            "score": "1-2",
-            "p": 0.0915
-          },
-          {
-            "score": "0-1",
-            "p": 0.085
-          },
-          {
-            "score": "2-1",
-            "p": 0.0747
-          },
-          {
-            "score": "1-0",
-            "p": 0.0694
-          },
-          {
-            "score": "0-2",
-            "p": 0.069
-          }
-        ],
-        "p_btts": 0.5897
-      },
-      "value_picks": []
-    },
-    {
-      "id": "7173e037440dfe4d2677523af25d7a9c",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2026-12-30T19:30:00Z",
-      "home": "Newcastle United",
-      "away": "Nottingham Forest",
-      "best_h2h": {
-        "Newcastle United": {
-          "price": 2.0,
-          "bookmaker": "Betfair"
-        },
-        "Nottingham Forest": {
-          "price": 4.17,
-          "bookmaker": "Pinnacle"
-        },
-        "Draw": {
-          "price": 3.82,
-          "bookmaker": "BetOnline.ag"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Newcastle United": 2.0,
-            "Nottingham Forest": 4.1,
-            "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Newcastle United": 2.0,
-            "Nottingham Forest": 4.1,
-            "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Newcastle United": 1.98,
-            "Nottingham Forest": 4.03,
-            "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Newcastle United": 1.96,
-            "Nottingham Forest": 4.02,
-            "Draw": 3.82
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Newcastle United": 1.95,
-            "Nottingham Forest": 4.1,
-            "Draw": 3.75
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Newcastle United": 1.93,
-            "Nottingham Forest": 4.17,
-            "Draw": 3.75
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.75 goals",
-        "price": 2.0,
-        "bookmaker": "Pinnacle",
-        "confidence": 49,
-        "edge_pct": -2.3,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.75,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.53,
-        "xg_away": 1.151,
-        "p_home": 0.4602,
-        "p_draw": 0.2538,
-        "p_away": 0.286,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1206
-          },
-          {
-            "score": "1-0",
-            "p": 0.1048
-          },
-          {
-            "score": "2-1",
-            "p": 0.0923
-          },
-          {
-            "score": "2-0",
-            "p": 0.0802
-          },
-          {
-            "score": "0-1",
-            "p": 0.0788
-          },
-          {
-            "score": "1-2",
-            "p": 0.0694
-          }
-        ],
-        "p_btts": 0.5357
-      },
-      "value_picks": []
-    },
-    {
-      "id": "59173e89b34c91bdb63264dfe7bc8d44",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2026-12-30T19:30:00Z",
-      "home": "Coventry City",
-      "away": "Brentford",
-      "best_h2h": {
-        "Brentford": {
-          "price": 1.83,
-          "bookmaker": "Betfair"
-        },
-        "Coventry City": {
-          "price": 4.7,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 4.26,
-          "bookmaker": "1xBet"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Brentford": 1.83,
-            "Coventry City": 4.7,
-            "Draw": 4.1
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Brentford": 1.83,
-            "Coventry City": 4.7,
-            "Draw": 4.1
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Brentford": 1.77,
-            "Coventry City": 4.62,
-            "Draw": 4.26
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Brentford": 1.81,
-            "Coventry City": 4.4,
-            "Draw": 4.2
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Brentford": 1.8,
-            "Coventry City": 4.57,
-            "Draw": 4.07
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Brentford": 1.8,
-            "Coventry City": 4.4,
-            "Draw": 4.2
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 3.0 goals",
-        "price": 2.09,
-        "bookmaker": "Pinnacle",
-        "confidence": 47,
-        "edge_pct": -2.15,
-        "type": "totals",
-        "side": "Over",
-        "point": 3.0,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.111,
-        "xg_away": 1.975,
-        "p_home": 0.2093,
-        "p_draw": 0.2163,
-        "p_away": 0.5744,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1002
-          },
-          {
-            "score": "1-2",
-            "p": 0.099
-          },
-          {
-            "score": "0-1",
-            "p": 0.0902
-          },
-          {
-            "score": "0-2",
-            "p": 0.0891
-          },
-          {
-            "score": "1-3",
-            "p": 0.0652
-          },
-          {
-            "score": "0-3",
-            "p": 0.0587
-          }
-        ],
-        "p_btts": 0.5776
-      },
-      "value_picks": [
-        {
-          "outcome": "Coventry City",
-          "best_price": 4.7,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.2226,
-          "implied_prob": 0.2128,
-          "edge_pct": 4.63,
-          "kelly": 0.0125,
-          "confidence": 22
-        }
-      ]
-    },
-    {
-      "id": "ff10d6d866152ad58b51dba063e53230",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2026-12-30T19:45:00Z",
-      "home": "Hibernian",
-      "away": "St Mirren",
-      "best_h2h": {
-        "Hibernian": {
-          "price": 1.84,
-          "bookmaker": "Betfair"
-        },
-        "St Mirren": {
-          "price": 4.8,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 4.0,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Hibernian": 1.84,
-            "St Mirren": 4.8,
-            "Draw": 4.0
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Hibernian": 1.84,
-            "St Mirren": 4.8,
-            "Draw": 4.0
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Hibernian": 1.81,
-            "St Mirren": 4.4,
-            "Draw": 3.92
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Hibernian": 1.78,
-            "St Mirren": 4.3,
-            "Draw": 3.85
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Hibernian": 1.77,
-            "St Mirren": 4.13,
-            "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Hibernian": 1.75,
-            "St Mirren": 4.15,
-            "Draw": 3.8
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.5 goals",
-        "price": 1.8,
-        "bookmaker": "Matchbook",
-        "confidence": 55,
-        "edge_pct": -0.4,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.602,
-        "xg_away": 0.896,
-        "p_home": 0.5395,
-        "p_draw": 0.2501,
-        "p_away": 0.2104,
-        "scorelines": [
-          {
-            "score": "1-0",
-            "p": 0.1317
-          },
-          {
-            "score": "1-1",
-            "p": 0.1181
-          },
-          {
-            "score": "2-0",
-            "p": 0.1055
-          },
-          {
-            "score": "2-1",
-            "p": 0.0946
-          },
-          {
-            "score": "0-0",
-            "p": 0.0822
-          },
-          {
-            "score": "0-1",
-            "p": 0.0737
-          }
-        ],
-        "p_btts": 0.4726
-      },
-      "value_picks": [
-        {
-          "outcome": "St Mirren",
-          "best_price": 4.8,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.2192,
-          "implied_prob": 0.2083,
-          "edge_pct": 5.22,
-          "kelly": 0.0137,
-          "confidence": 22
-        }
-      ]
-    },
-    {
-      "id": "1ab7c73655a4bd8084c599fdfed40988",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2026-12-30T19:45:00Z",
-      "home": "Rangers",
-      "away": "Dundee FC",
-      "best_h2h": {
-        "Dundee FC": {
-          "price": 25.0,
-          "bookmaker": "Betfair"
-        },
-        "Rangers": {
-          "price": 1.15,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 10.5,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Dundee FC": 25.0,
-            "Rangers": 1.15,
-            "Draw": 10.5
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Dundee FC": 25.0,
-            "Rangers": 1.15,
-            "Draw": 10.5
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Dundee FC": 19.0,
-            "Rangers": 1.14,
-            "Draw": 9.5
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Dundee FC": 16.67,
-            "Rangers": 1.14,
-            "Draw": 9.64
-          }
-        },
-        {
-          "bookmaker": "888sport",
-          "prices": {
-            "Dundee FC": 19.0,
-            "Rangers": 1.12,
-            "Draw": 8.0
-          }
-        },
-        {
-          "bookmaker": "William Hill",
-          "prices": {
-            "Dundee FC": 19.0,
-            "Rangers": 1.12,
-            "Draw": 8.0
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 3.5 goals",
-        "price": 1.93,
-        "bookmaker": "Tipico",
-        "confidence": 52,
-        "edge_pct": -0.36,
-        "type": "totals",
-        "side": "Under",
-        "point": 3.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 2.117,
-        "xg_away": 0.959,
-        "p_home": 0.6397,
-        "p_draw": 0.1995,
-        "p_away": 0.1608,
-        "scorelines": [
-          {
-            "score": "2-0",
-            "p": 0.1034
-          },
-          {
-            "score": "2-1",
-            "p": 0.0992
-          },
-          {
-            "score": "1-0",
-            "p": 0.0977
-          },
-          {
-            "score": "1-1",
-            "p": 0.0937
-          },
-          {
-            "score": "3-0",
-            "p": 0.073
-          },
-          {
-            "score": "3-1",
-            "p": 0.07
-          }
-        ],
-        "p_btts": 0.5423
-      },
-      "value_picks": []
-    },
-    {
-      "id": "d7690d3de319809afb38e627cffedcf4",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2026-12-30T19:45:00Z",
-      "home": "Aberdeen",
-      "away": "Motherwell",
-      "best_h2h": {
-        "Aberdeen": {
-          "price": 2.4,
-          "bookmaker": "Matchbook"
-        },
-        "Motherwell": {
-          "price": 3.3,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 3.6,
-          "bookmaker": "Matchbook"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Aberdeen": 2.4,
-            "Motherwell": 3.25,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Aberdeen": 2.36,
-            "Motherwell": 3.3,
-            "Draw": 3.55
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Aberdeen": 2.31,
-            "Motherwell": 3.22,
-            "Draw": 3.48
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Aberdeen": 2.25,
-            "Motherwell": 3.0,
-            "Draw": 3.5
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Aberdeen": 2.3,
-            "Motherwell": 3.05,
-            "Draw": 3.3
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Aberdeen": 2.21,
-            "Motherwell": 3.06,
-            "Draw": 3.44
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.5 goals",
-        "price": 1.94,
-        "bookmaker": "Matchbook",
-        "confidence": 51,
-        "edge_pct": -0.56,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 0.916,
-        "xg_away": 1.472,
-        "p_home": 0.2347,
-        "p_draw": 0.2642,
-        "p_away": 0.5011,
-        "scorelines": [
-          {
-            "score": "0-1",
-            "p": 0.1351
-          },
-          {
-            "score": "1-1",
-            "p": 0.1238
-          },
-          {
-            "score": "0-2",
-            "p": 0.0994
-          },
-          {
-            "score": "0-0",
-            "p": 0.0918
-          },
-          {
-            "score": "1-2",
-            "p": 0.0911
-          },
-          {
-            "score": "1-0",
-            "p": 0.0841
-          }
-        ],
-        "p_btts": 0.4623
-      },
-      "value_picks": []
-    },
-    {
-      "id": "17aa0a8fc30c9f26db7f7b3036ad89e1",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2026-12-30T19:45:00Z",
-      "home": "Dundee United",
-      "away": "Celtic",
-      "best_h2h": {
-        "Celtic": {
-          "price": 1.53,
-          "bookmaker": "Betfair"
-        },
-        "Dundee United": {
-          "price": 6.0,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 5.4,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Celtic": 1.53,
-            "Dundee United": 6.0,
-            "Draw": 5.4
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Celtic": 1.53,
-            "Dundee United": 6.0,
-            "Draw": 5.4
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Celtic": 1.51,
-            "Dundee United": 5.74,
-            "Draw": 5.04
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Celtic": 1.48,
-            "Dundee United": 5.5,
-            "Draw": 5.0
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Celtic": 1.48,
-            "Dundee United": 5.5,
-            "Draw": 4.8
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Celtic": 1.49,
-            "Dundee United": 5.37,
-            "Draw": 4.7
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 3.5 goals",
-        "price": 2.02,
-        "bookmaker": "Matchbook",
-        "confidence": 49,
-        "edge_pct": -1.04,
-        "type": "totals",
-        "side": "Over",
-        "point": 3.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.128,
-        "xg_away": 1.869,
-        "p_home": 0.2277,
-        "p_draw": 0.2256,
-        "p_away": 0.5467,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1053
-          },
-          {
-            "score": "1-2",
-            "p": 0.0984
-          },
-          {
-            "score": "0-1",
-            "p": 0.0934
-          },
-          {
-            "score": "0-2",
-            "p": 0.0872
-          },
-          {
-            "score": "1-3",
-            "p": 0.0613
-          },
-          {
-            "score": "2-1",
-            "p": 0.0594
-          }
-        ],
-        "p_btts": 0.5719
-      },
-      "value_picks": [
-        {
-          "outcome": "Draw",
-          "best_price": 5.4,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.1936,
-          "implied_prob": 0.1852,
-          "edge_pct": 4.56,
-          "kelly": 0.0104,
-          "confidence": 19
-        }
-      ]
-    },
-    {
-      "id": "e7ff75466d68b3ed4cf5991364aaf453",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2026-12-30T19:45:00Z",
-      "home": "Kilmarnock",
-      "away": "Falkirk F.C.",
-      "best_h2h": {
-        "Falkirk F.C.": {
-          "price": 3.35,
-          "bookmaker": "Betfair"
-        },
-        "Kilmarnock": {
-          "price": 2.26,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 3.85,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Falkirk F.C.": 3.35,
-            "Kilmarnock": 2.26,
-            "Draw": 3.85
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Falkirk F.C.": 3.35,
-            "Kilmarnock": 2.26,
-            "Draw": 3.85
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Falkirk F.C.": 3.22,
-            "Kilmarnock": 2.18,
-            "Draw": 3.81
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Falkirk F.C.": 3.15,
-            "Kilmarnock": 2.14,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Falkirk F.C.": 3.1,
-            "Kilmarnock": 2.15,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Falkirk F.C.": 3.1,
-            "Kilmarnock": 2.13,
-            "Draw": 3.6
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 2.32,
-        "bookmaker": "Matchbook",
-        "confidence": 43,
-        "edge_pct": -0.9,
-        "type": "totals",
-        "side": "Under",
-        "point": 2.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.776,
-        "xg_away": 1.464,
-        "p_home": 0.4511,
-        "p_draw": 0.2298,
-        "p_away": 0.3191,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1018
-          },
-          {
-            "score": "2-1",
-            "p": 0.0904
-          },
-          {
-            "score": "1-2",
-            "p": 0.0745
-          },
-          {
-            "score": "1-0",
-            "p": 0.0696
+            "p": 0.0663
           },
           {
             "score": "2-2",
-            "p": 0.0662
-          },
-          {
-            "score": "2-0",
-            "p": 0.0618
+            "p": 0.0656
           }
         ],
-        "p_btts": 0.6385
+        "p_btts": 0.6486
       },
       "value_picks": []
     },
     {
-      "id": "790a640b1f3643b34515321d27c49149",
-      "sport_key": "soccer_spl",
+      "id": "9d9180226dc7290c9f2031a598678ed0",
+      "sport_key": "soccer_portugal_primeira_liga",
       "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2026-12-30T19:45:00Z",
-      "home": "St Johnstone",
-      "away": "Hearts",
+      "league": "Primeira Liga",
+      "league_short": "PPL",
+      "kickoff": "2026-12-30T20:15:00Z",
+      "home": "Estoril",
+      "away": "Alverca",
       "best_h2h": {
-        "Hearts": {
-          "price": 1.71,
-          "bookmaker": "BetOnline.ag"
+        "Alverca": {
+          "price": 34.0,
+          "bookmaker": "Winamax (FR)"
         },
-        "St Johnstone": {
-          "price": 5.1,
-          "bookmaker": "Betfair"
+        "Estoril": {
+          "price": 41.0,
+          "bookmaker": "Unibet (SE)"
         },
         "Draw": {
-          "price": 4.4,
-          "bookmaker": "Betfair"
+          "price": 1.42,
+          "bookmaker": "Pinnacle"
         }
       },
       "odds_board": [
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Coolbet",
           "prices": {
-            "Hearts": 1.7,
-            "St Johnstone": 5.1,
-            "Draw": 4.4
+            "Alverca": 17.5,
+            "Estoril": 18.5,
+            "Draw": 1.07
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Winamax (DE)",
           "prices": {
-            "Hearts": 1.7,
-            "St Johnstone": 5.1,
-            "Draw": 4.4
+            "Alverca": 30.0,
+            "Estoril": 29.0,
+            "Draw": 1.02
+          }
+        },
+        {
+          "bookmaker": "Winamax (FR)",
+          "prices": {
+            "Alverca": 34.0,
+            "Estoril": 34.0,
+            "Draw": 1.01
+          }
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "prices": {
+            "Alverca": 29.0,
+            "Estoril": 41.0,
+            "Draw": 1.01
+          }
+        },
+        {
+          "bookmaker": "Betclic (FR)",
+          "prices": {
+            "Alverca": 16.75,
+            "Estoril": 16.0,
+            "Draw": 1.07
           }
         },
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Hearts": 1.69,
-            "St Johnstone": 4.67,
-            "Draw": 4.35
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Hearts": 1.65,
-            "St Johnstone": 4.5,
-            "Draw": 4.2
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Hearts": 1.71,
-            "St Johnstone": 4.3,
-            "Draw": 4.0
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Hearts": 1.65,
-            "St Johnstone": 4.55,
-            "Draw": 4.1
+            "Alverca": 5.09,
+            "Estoril": 6.3,
+            "Draw": 1.42
           }
         }
       ],
       "recommendation": {
-        "text": "Over 3.5 goals",
-        "price": 2.33,
-        "bookmaker": "Marathon Bet",
-        "confidence": 40,
-        "edge_pct": -6.2,
+        "text": "Under 2.5 goals",
+        "price": 1.47,
+        "bookmaker": "Pinnacle",
+        "confidence": 75,
+        "edge_pct": 10.22,
         "type": "totals",
-        "side": "Over",
-        "point": 3.5,
-        "official": false,
-        "basis": "market"
+        "side": "Under",
+        "point": 2.5,
+        "official": true,
+        "basis": "model+market"
       },
-      "model": null,
+      "model": {
+        "xg_home": 1.289,
+        "xg_away": 1.423,
+        "p_home": 0.3409,
+        "p_draw": 0.2568,
+        "p_away": 0.4023,
+        "scorelines": [
+          {
+            "score": "1-1",
+            "p": 0.1218
+          },
+          {
+            "score": "0-1",
+            "p": 0.0945
+          },
+          {
+            "score": "1-2",
+            "p": 0.0867
+          },
+          {
+            "score": "1-0",
+            "p": 0.0856
+          },
+          {
+            "score": "2-1",
+            "p": 0.0785
+          },
+          {
+            "score": "0-2",
+            "p": 0.0672
+          }
+        ],
+        "p_btts": 0.5499
+      },
       "value_picks": [
         {
-          "outcome": "St Johnstone",
-          "best_price": 5.1,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.2027,
-          "implied_prob": 0.1961,
-          "edge_pct": 3.39,
-          "kelly": 0.0083,
-          "confidence": 20
+          "outcome": "Draw",
+          "best_price": 1.42,
+          "bookmaker": "Pinnacle",
+          "fair_prob": 0.7905,
+          "implied_prob": 0.7042,
+          "edge_pct": 12.26,
+          "kelly": 0.2918,
+          "confidence": 79
         }
       ]
     },
@@ -1370,83 +246,83 @@
       "sport_icon": "⚽",
       "league": "Premier League",
       "league_short": "EPL",
-      "kickoff": "2026-12-30T20:15:00Z",
+      "kickoff": "2026-12-30T20:16:00Z",
       "home": "Aston Villa",
       "away": "Liverpool",
       "best_h2h": {
         "Aston Villa": {
-          "price": 2.7,
+          "price": 220.0,
           "bookmaker": "Betfair"
         },
         "Liverpool": {
-          "price": 2.7,
+          "price": 1.12,
           "bookmaker": "Pinnacle"
         },
         "Draw": {
-          "price": 3.91,
-          "bookmaker": "GTbets"
+          "price": 100.0,
+          "bookmaker": "Betclic (FR)"
         }
       },
       "odds_board": [
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Aston Villa": 2.7,
-            "Liverpool": 2.64,
-            "Draw": 3.9
+            "Aston Villa": 220.0,
+            "Liverpool": 1.11,
+            "Draw": 10.0
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betclic (FR)",
           "prices": {
-            "Aston Villa": 2.7,
-            "Liverpool": 2.66,
-            "Draw": 3.85
+            "Aston Villa": 100.0,
+            "Liverpool": 1.0,
+            "Draw": 100.0
           }
         },
         {
-          "bookmaker": "1xBet",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Aston Villa": 2.58,
-            "Liverpool": 2.69,
-            "Draw": 3.9
+            "Aston Villa": 49.94,
+            "Liverpool": 1.12,
+            "Draw": 7.67
           }
         },
         {
-          "bookmaker": "Coolbet",
+          "bookmaker": "William Hill",
           "prices": {
-            "Aston Villa": 2.65,
-            "Liverpool": 2.6,
-            "Draw": 3.86
+            "Aston Villa": 71.0,
+            "Liverpool": 1.08,
+            "Draw": 9.0
           }
         },
         {
-          "bookmaker": "Unibet (SE)",
+          "bookmaker": "Winamax (DE)",
           "prices": {
-            "Aston Villa": 2.65,
-            "Liverpool": 2.55,
-            "Draw": 3.9
+            "Aston Villa": 70.0,
+            "Liverpool": 1.07,
+            "Draw": 9.0
           }
         },
         {
-          "bookmaker": "Unibet (NL)",
+          "bookmaker": "Betsson",
           "prices": {
-            "Aston Villa": 2.65,
-            "Liverpool": 2.55,
-            "Draw": 3.9
+            "Aston Villa": 34.0,
+            "Liverpool": 1.0,
+            "Draw": 29.0
           }
         }
       ],
       "recommendation": {
-        "text": "Over 3.25 goals",
-        "price": 1.87,
+        "text": "Under 5.5 goals",
+        "price": 1.95,
         "bookmaker": "Pinnacle",
-        "confidence": 52,
-        "edge_pct": -2.43,
+        "confidence": 67,
+        "edge_pct": 29.86,
         "type": "totals",
-        "side": "Over",
-        "point": 3.25,
-        "official": false,
+        "side": "Under",
+        "point": 5.5,
+        "official": true,
         "basis": "model+market"
       },
       "model": {
@@ -1486,269 +362,6 @@
       "value_picks": []
     },
     {
-      "id": "9c2249676e25040a6e28e430b8067ed3",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2026-12-30T20:15:00Z",
-      "home": "Ipswich Town",
-      "away": "Chelsea",
-      "best_h2h": {
-        "Chelsea": {
-          "price": 1.75,
-          "bookmaker": "1xBet"
-        },
-        "Ipswich Town": {
-          "price": 5.4,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 4.1,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Chelsea": 1.74,
-            "Ipswich Town": 5.4,
-            "Draw": 4.1
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Chelsea": 1.73,
-            "Ipswich Town": 5.4,
-            "Draw": 4.1
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Chelsea": 1.75,
-            "Ipswich Town": 5.13,
-            "Draw": 4.04
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Chelsea": 1.74,
-            "Ipswich Town": 5.3,
-            "Draw": 3.9
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Chelsea": 1.72,
-            "Ipswich Town": 5.25,
-            "Draw": 4.0
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Chelsea": 1.73,
-            "Ipswich Town": 5.3,
-            "Draw": 3.9
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 2.14,
-        "bookmaker": "Matchbook",
-        "confidence": 46,
-        "edge_pct": -0.49,
-        "type": "totals",
-        "side": "Under",
-        "point": 2.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.406,
-        "xg_away": 1.96,
-        "p_home": 0.2761,
-        "p_draw": 0.2192,
-        "p_away": 0.5047,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.0951
-          },
-          {
-            "score": "1-2",
-            "p": 0.0932
-          },
-          {
-            "score": "0-1",
-            "p": 0.0677
-          },
-          {
-            "score": "2-1",
-            "p": 0.0669
-          },
-          {
-            "score": "0-2",
-            "p": 0.0663
-          },
-          {
-            "score": "2-2",
-            "p": 0.0656
-          }
-        ],
-        "p_btts": 0.6486
-      },
-      "value_picks": [
-        {
-          "outcome": "Ipswich Town",
-          "best_price": 5.4,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.1929,
-          "implied_prob": 0.1852,
-          "edge_pct": 4.16,
-          "kelly": 0.0095,
-          "confidence": 19
-        }
-      ]
-    },
-    {
-      "id": "9d9180226dc7290c9f2031a598678ed0",
-      "sport_key": "soccer_portugal_primeira_liga",
-      "sport_icon": "⚽",
-      "league": "Primeira Liga",
-      "league_short": "PPL",
-      "kickoff": "2026-12-30T20:15:00Z",
-      "home": "Estoril",
-      "away": "Alverca",
-      "best_h2h": {
-        "Alverca": {
-          "price": 2.68,
-          "bookmaker": "Betfair"
-        },
-        "Estoril": {
-          "price": 2.92,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 3.45,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Alverca": 2.68,
-            "Estoril": 2.92,
-            "Draw": 3.45
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Alverca": 2.68,
-            "Estoril": 2.92,
-            "Draw": 3.45
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Alverca": 2.66,
-            "Estoril": 2.79,
-            "Draw": 3.39
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Alverca": 2.67,
-            "Estoril": 2.72,
-            "Draw": 3.42
-          }
-        },
-        {
-          "bookmaker": "GTbets",
-          "prices": {
-            "Alverca": 2.59,
-            "Estoril": 2.65,
-            "Draw": 3.39
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Alverca": 2.6,
-            "Estoril": 2.65,
-            "Draw": 3.3
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Estoril to win",
-        "price": 2.92,
-        "bookmaker": "Betfair",
-        "confidence": 35,
-        "edge_pct": 3.32,
-        "type": "h2h",
-        "outcome": "Estoril",
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.289,
-        "xg_away": 1.423,
-        "p_home": 0.3409,
-        "p_draw": 0.2568,
-        "p_away": 0.4023,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1218
-          },
-          {
-            "score": "0-1",
-            "p": 0.0945
-          },
-          {
-            "score": "1-2",
-            "p": 0.0867
-          },
-          {
-            "score": "1-0",
-            "p": 0.0856
-          },
-          {
-            "score": "2-1",
-            "p": 0.0785
-          },
-          {
-            "score": "0-2",
-            "p": 0.0672
-          }
-        ],
-        "p_btts": 0.5499
-      },
-      "value_picks": [
-        {
-          "outcome": "Estoril",
-          "best_price": 2.92,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.3538,
-          "implied_prob": 0.3425,
-          "edge_pct": 3.32,
-          "kelly": 0.0173,
-          "confidence": 35
-        }
-      ]
-    },
-    {
       "id": "3db4d9ab526996b32653b5a59ab623f0",
       "sport_key": "soccer_efl_champ",
       "sport_icon": "⚽",
@@ -1759,11 +372,11 @@
       "away": "Wolverhampton Wanderers",
       "best_h2h": {
         "Millwall": {
-          "price": 3.61,
-          "bookmaker": "GTbets"
+          "price": 3.65,
+          "bookmaker": "Betfair"
         },
         "Wolverhampton Wanderers": {
-          "price": 2.18,
+          "price": 2.16,
           "bookmaker": "Betfair"
         },
         "Draw": {
@@ -1775,16 +388,16 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Millwall": 3.55,
-            "Wolverhampton Wanderers": 2.18,
+            "Millwall": 3.65,
+            "Wolverhampton Wanderers": 2.16,
             "Draw": 3.75
           }
         },
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Millwall": 3.55,
-            "Wolverhampton Wanderers": 2.18,
+            "Millwall": 3.65,
+            "Wolverhampton Wanderers": 2.16,
             "Draw": 3.75
           }
         },
@@ -1816,8 +429,8 @@
           "bookmaker": "LeoVegas (SE)",
           "prices": {
             "Millwall": 3.4,
-            "Wolverhampton Wanderers": 2.1,
-            "Draw": 3.55
+            "Wolverhampton Wanderers": 2.08,
+            "Draw": 3.6
           }
         }
       ],
@@ -1880,7 +493,7 @@
       "away": "Preston North End",
       "best_h2h": {
         "Middlesbrough": {
-          "price": 1.32,
+          "price": 1.31,
           "bookmaker": "Betfair"
         },
         "Preston North End": {
@@ -1894,17 +507,17 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Middlesbrough": 1.32,
-            "Preston North End": 10.0,
+            "Middlesbrough": 1.31,
+            "Preston North End": 10.5,
             "Draw": 6.4
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
-            "Middlesbrough": 1.32,
+            "Middlesbrough": 1.31,
             "Preston North End": 10.0,
             "Draw": 6.4
           }
@@ -2009,8 +622,8 @@
           "bookmaker": "Unibet (SE)"
         },
         "Draw": {
-          "price": 3.75,
-          "bookmaker": "Betfair"
+          "price": 3.8,
+          "bookmaker": "Matchbook"
         }
       },
       "odds_board": [
@@ -2027,7 +640,7 @@
           "prices": {
             "Leicester City": 2.32,
             "Wycombe Wanderers": 2.98,
-            "Draw": 3.75
+            "Draw": 3.8
           }
         },
         {
@@ -2200,127 +813,6 @@
       "value_picks": []
     },
     {
-      "id": "464abd87432358deb60b0523b305bb33",
-      "sport_key": "soccer_efl_champ",
-      "sport_icon": "⚽",
-      "league": "Championship",
-      "league_short": "CHA",
-      "kickoff": "2027-01-01T15:00:00Z",
-      "home": "Norwich City",
-      "away": "Lincoln City",
-      "best_h2h": {
-        "Lincoln City": {
-          "price": 5.2,
-          "bookmaker": "Betfair"
-        },
-        "Norwich City": {
-          "price": 1.69,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 4.4,
-          "bookmaker": "Matchbook"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Lincoln City": 5.1,
-            "Norwich City": 1.69,
-            "Draw": 4.4
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Lincoln City": 5.2,
-            "Norwich City": 1.69,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Lincoln City": 4.58,
-            "Norwich City": 1.68,
-            "Draw": 4.23
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Lincoln City": 4.57,
-            "Norwich City": 1.68,
-            "Draw": 4.23
-          }
-        },
-        {
-          "bookmaker": "LeoVegas (SE)",
-          "prices": {
-            "Lincoln City": 4.8,
-            "Norwich City": 1.67,
-            "Draw": 4.1
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Lincoln City": 4.9,
-            "Norwich City": 1.65,
-            "Draw": 4.05
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.5 goals",
-        "price": 1.75,
-        "bookmaker": "1xBet",
-        "confidence": 56,
-        "edge_pct": -2.14,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.881,
-        "xg_away": 0.872,
-        "p_home": 0.6112,
-        "p_draw": 0.2198,
-        "p_away": 0.169,
-        "scorelines": [
-          {
-            "score": "1-0",
-            "p": 0.1199
-          },
-          {
-            "score": "2-0",
-            "p": 0.1128
-          },
-          {
-            "score": "1-1",
-            "p": 0.1046
-          },
-          {
-            "score": "2-1",
-            "p": 0.0983
-          },
-          {
-            "score": "3-0",
-            "p": 0.0707
-          },
-          {
-            "score": "0-0",
-            "p": 0.0638
-          }
-        ],
-        "p_btts": 0.4931
-      },
-      "value_picks": []
-    },
-    {
       "id": "44c45ef04c6b0ca97cd9db16c37d8f5a",
       "sport_key": "soccer_england_league1",
       "sport_icon": "⚽",
@@ -2433,17 +925,17 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
-            "Peterborough United": 2.3,
+            "Peterborough United": 2.32,
             "Wimbledon": 3.0,
             "Draw": 3.65
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Peterborough United": 2.28,
+            "Peterborough United": 2.32,
             "Wimbledon": 3.0,
             "Draw": 3.65
           }
@@ -2540,8 +1032,8 @@
       "away": "West Ham United",
       "best_h2h": {
         "Bristol City": {
-          "price": 5.9,
-          "bookmaker": "Betfair"
+          "price": 6.0,
+          "bookmaker": "Matchbook"
         },
         "West Ham United": {
           "price": 1.7,
@@ -2556,7 +1048,7 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Bristol City": 5.9,
+            "Bristol City": 6.0,
             "West Ham United": 1.64,
             "Draw": 4.2
           }
@@ -2565,7 +1057,7 @@
           "bookmaker": "Betfair",
           "prices": {
             "Bristol City": 5.9,
-            "West Ham United": 1.63,
+            "West Ham United": 1.64,
             "Draw": 4.2
           }
         },
@@ -2596,8 +1088,8 @@
         {
           "bookmaker": "LeoVegas (SE)",
           "prices": {
-            "Bristol City": 5.0,
-            "West Ham United": 1.64,
+            "Bristol City": 5.2,
+            "West Ham United": 1.62,
             "Draw": 4.1
           }
         }
@@ -2651,15 +1143,136 @@
       "value_picks": [
         {
           "outcome": "Bristol City",
-          "best_price": 5.9,
-          "bookmaker": "Betfair",
-          "fair_prob": 0.1882,
-          "implied_prob": 0.1695,
-          "edge_pct": 11.02,
-          "kelly": 0.0225,
+          "best_price": 6.0,
+          "bookmaker": "Matchbook",
+          "fair_prob": 0.1861,
+          "implied_prob": 0.1667,
+          "edge_pct": 11.68,
+          "kelly": 0.0234,
           "confidence": 19
         }
       ]
+    },
+    {
+      "id": "464abd87432358deb60b0523b305bb33",
+      "sport_key": "soccer_efl_champ",
+      "sport_icon": "⚽",
+      "league": "Championship",
+      "league_short": "CHA",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "home": "Norwich City",
+      "away": "Lincoln City",
+      "best_h2h": {
+        "Lincoln City": {
+          "price": 5.2,
+          "bookmaker": "Betfair"
+        },
+        "Norwich City": {
+          "price": 1.69,
+          "bookmaker": "Betfair"
+        },
+        "Draw": {
+          "price": 4.4,
+          "bookmaker": "Matchbook"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Lincoln City": 5.1,
+            "Norwich City": 1.69,
+            "Draw": 4.4
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Lincoln City": 5.2,
+            "Norwich City": 1.69,
+            "Draw": 4.3
+          }
+        },
+        {
+          "bookmaker": "BetOnline.ag",
+          "prices": {
+            "Lincoln City": 4.58,
+            "Norwich City": 1.68,
+            "Draw": 4.23
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Lincoln City": 4.57,
+            "Norwich City": 1.68,
+            "Draw": 4.23
+          }
+        },
+        {
+          "bookmaker": "LeoVegas (SE)",
+          "prices": {
+            "Lincoln City": 4.8,
+            "Norwich City": 1.67,
+            "Draw": 4.1
+          }
+        },
+        {
+          "bookmaker": "Betsson",
+          "prices": {
+            "Lincoln City": 4.9,
+            "Norwich City": 1.65,
+            "Draw": 4.05
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Over 2.5 goals",
+        "price": 1.75,
+        "bookmaker": "1xBet",
+        "confidence": 55,
+        "edge_pct": -2.93,
+        "type": "totals",
+        "side": "Over",
+        "point": 2.5,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 1.881,
+        "xg_away": 0.872,
+        "p_home": 0.6112,
+        "p_draw": 0.2198,
+        "p_away": 0.169,
+        "scorelines": [
+          {
+            "score": "1-0",
+            "p": 0.1199
+          },
+          {
+            "score": "2-0",
+            "p": 0.1128
+          },
+          {
+            "score": "1-1",
+            "p": 0.1046
+          },
+          {
+            "score": "2-1",
+            "p": 0.0983
+          },
+          {
+            "score": "3-0",
+            "p": 0.0707
+          },
+          {
+            "score": "0-0",
+            "p": 0.0638
+          }
+        ],
+        "p_btts": 0.4931
+      },
+      "value_picks": []
     },
     {
       "id": "2b6b1e061864a59d84c05cd379520c95",
@@ -2885,8 +1498,8 @@
           "bookmaker": "Betsson"
         },
         "Oxford United": {
-          "price": 2.5,
-          "bookmaker": "Betfair"
+          "price": 2.52,
+          "bookmaker": "Matchbook"
         },
         "Draw": {
           "price": 3.65,
@@ -2895,18 +1508,18 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Leyton Orient": 2.88,
-            "Oxford United": 2.5,
+            "Leyton Orient": 2.9,
+            "Oxford United": 2.52,
             "Draw": 3.65
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
-            "Leyton Orient": 2.88,
-            "Oxford United": 2.48,
+            "Leyton Orient": 2.92,
+            "Oxford United": 2.5,
             "Draw": 3.65
           }
         },
@@ -2945,219 +1558,10 @@
       ],
       "recommendation": {
         "text": "Over 2.5 goals",
-        "price": 1.75,
+        "price": 1.76,
         "bookmaker": "Matchbook",
         "confidence": 55,
-        "edge_pct": -4.13,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.5,
-        "official": false,
-        "basis": "market"
-      },
-      "model": null,
-      "value_picks": []
-    },
-    {
-      "id": "5b81cd2df3e19c274d7ffdd0519c5c16",
-      "sport_key": "soccer_efl_champ",
-      "sport_icon": "⚽",
-      "league": "Championship",
-      "league_short": "CHA",
-      "kickoff": "2027-01-01T15:00:00Z",
-      "home": "Southampton",
-      "away": "Cardiff City",
-      "best_h2h": {
-        "Cardiff City": {
-          "price": 3.4,
-          "bookmaker": "Betfair"
-        },
-        "Southampton": {
-          "price": 2.1,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 4.3,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Cardiff City": 3.4,
-            "Southampton": 2.1,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Cardiff City": 3.4,
-            "Southampton": 2.1,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Cardiff City": 3.32,
-            "Southampton": 1.95,
-            "Draw": 4.25
-          }
-        },
-        {
-          "bookmaker": "LeoVegas (SE)",
-          "prices": {
-            "Cardiff City": 3.2,
-            "Southampton": 2.02,
-            "Draw": 4.1
-          }
-        },
-        {
-          "bookmaker": "GTbets",
-          "prices": {
-            "Cardiff City": 3.19,
-            "Southampton": 2.0,
-            "Draw": 4.14
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Cardiff City": 3.2,
-            "Southampton": 1.98,
-            "Draw": 4.2
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 3.5 goals",
-        "price": 1.81,
-        "bookmaker": "Unibet (NL)",
-        "confidence": 53,
-        "edge_pct": -4.32,
-        "type": "totals",
-        "side": "Over",
-        "point": 3.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 2.482,
-        "xg_away": 1.623,
-        "p_home": 0.5657,
-        "p_draw": 0.1887,
-        "p_away": 0.2456,
-        "scorelines": [
-          {
-            "score": "2-1",
-            "p": 0.0825
-          },
-          {
-            "score": "3-1",
-            "p": 0.0682
-          },
-          {
-            "score": "2-2",
-            "p": 0.0669
-          },
-          {
-            "score": "1-1",
-            "p": 0.0664
-          },
-          {
-            "score": "3-2",
-            "p": 0.0553
-          },
-          {
-            "score": "1-2",
-            "p": 0.0539
-          }
-        ],
-        "p_btts": 0.7355
-      },
-      "value_picks": []
-    },
-    {
-      "id": "876fa4d62384387aca6823494816dd84",
-      "sport_key": "soccer_efl_champ",
-      "sport_icon": "⚽",
-      "league": "Championship",
-      "league_short": "CHA",
-      "kickoff": "2027-01-01T15:00:00Z",
-      "home": "Watford",
-      "away": "Queens Park Rangers",
-      "best_h2h": {
-        "Queens Park Rangers": {
-          "price": 2.54,
-          "bookmaker": "Betfair"
-        },
-        "Watford": {
-          "price": 2.96,
-          "bookmaker": "Betfair"
-        },
-        "Draw": {
-          "price": 3.65,
-          "bookmaker": "Betfair"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Queens Park Rangers": 2.54,
-            "Watford": 2.96,
-            "Draw": 3.65
-          }
-        },
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Queens Park Rangers": 2.54,
-            "Watford": 2.96,
-            "Draw": 3.65
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Queens Park Rangers": 2.37,
-            "Watford": 2.88,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "LeoVegas (SE)",
-          "prices": {
-            "Queens Park Rangers": 2.38,
-            "Watford": 2.88,
-            "Draw": 3.55
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Queens Park Rangers": 2.38,
-            "Watford": 2.9,
-            "Draw": 3.51
-          }
-        },
-        {
-          "bookmaker": "Codere (IT)",
-          "prices": {
-            "Queens Park Rangers": 2.36,
-            "Watford": 2.95,
-            "Draw": 3.4
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.5 goals",
-        "price": 1.86,
-        "bookmaker": "Matchbook",
-        "confidence": 52,
-        "edge_pct": -3.16,
+        "edge_pct": -3.84,
         "type": "totals",
         "side": "Over",
         "point": 2.5,
@@ -3202,7 +1606,7 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Blackburn Rovers": 3.05,
+            "Blackburn Rovers": 3.1,
             "Derby County": 2.46,
             "Draw": 3.55
           }
@@ -3242,10 +1646,10 @@
       ],
       "recommendation": {
         "text": "Over 2.5 goals",
-        "price": 1.94,
+        "price": 1.95,
         "bookmaker": "Matchbook",
         "confidence": 50,
-        "edge_pct": -2.5,
+        "edge_pct": -2.25,
         "type": "totals",
         "side": "Over",
         "point": 2.5,
@@ -3431,11 +1835,11 @@
       "away": "Bolton Wanderers",
       "best_h2h": {
         "Bolton Wanderers": {
-          "price": 4.2,
-          "bookmaker": "Matchbook"
+          "price": 4.1,
+          "bookmaker": "Unibet (SE)"
         },
         "Wrexham AFC": {
-          "price": 2.0,
+          "price": 2.02,
           "bookmaker": "Betfair"
         },
         "Draw": {
@@ -3445,19 +1849,19 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Bolton Wanderers": 4.2,
-            "Wrexham AFC": 2.0,
-            "Draw": 3.65
-          }
-        },
-        {
           "bookmaker": "Betfair",
           "prices": {
             "Bolton Wanderers": 4.1,
-            "Wrexham AFC": 2.0,
-            "Draw": 3.65
+            "Wrexham AFC": 2.02,
+            "Draw": 3.6
+          }
+        },
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Bolton Wanderers": 4.1,
+            "Wrexham AFC": 2.02,
+            "Draw": 3.6
           }
         },
         {
@@ -3542,6 +1946,215 @@
       "value_picks": []
     },
     {
+      "id": "876fa4d62384387aca6823494816dd84",
+      "sport_key": "soccer_efl_champ",
+      "sport_icon": "⚽",
+      "league": "Championship",
+      "league_short": "CHA",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "home": "Watford",
+      "away": "Queens Park Rangers",
+      "best_h2h": {
+        "Queens Park Rangers": {
+          "price": 2.54,
+          "bookmaker": "Betfair"
+        },
+        "Watford": {
+          "price": 2.98,
+          "bookmaker": "Matchbook"
+        },
+        "Draw": {
+          "price": 3.65,
+          "bookmaker": "Betfair"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Queens Park Rangers": 2.54,
+            "Watford": 2.98,
+            "Draw": 3.65
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Queens Park Rangers": 2.54,
+            "Watford": 2.96,
+            "Draw": 3.65
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Queens Park Rangers": 2.37,
+            "Watford": 2.88,
+            "Draw": 3.6
+          }
+        },
+        {
+          "bookmaker": "LeoVegas (SE)",
+          "prices": {
+            "Queens Park Rangers": 2.38,
+            "Watford": 2.88,
+            "Draw": 3.55
+          }
+        },
+        {
+          "bookmaker": "BetOnline.ag",
+          "prices": {
+            "Queens Park Rangers": 2.38,
+            "Watford": 2.9,
+            "Draw": 3.51
+          }
+        },
+        {
+          "bookmaker": "Codere (IT)",
+          "prices": {
+            "Queens Park Rangers": 2.36,
+            "Watford": 2.95,
+            "Draw": 3.4
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Under 2.5 goals",
+        "price": 2.02,
+        "bookmaker": "Unibet (SE)",
+        "confidence": 48,
+        "edge_pct": -3.44,
+        "type": "totals",
+        "side": "Under",
+        "point": 2.5,
+        "official": false,
+        "basis": "market"
+      },
+      "model": null,
+      "value_picks": []
+    },
+    {
+      "id": "5b81cd2df3e19c274d7ffdd0519c5c16",
+      "sport_key": "soccer_efl_champ",
+      "sport_icon": "⚽",
+      "league": "Championship",
+      "league_short": "CHA",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "home": "Southampton",
+      "away": "Cardiff City",
+      "best_h2h": {
+        "Cardiff City": {
+          "price": 3.4,
+          "bookmaker": "Betfair"
+        },
+        "Southampton": {
+          "price": 2.08,
+          "bookmaker": "Betfair"
+        },
+        "Draw": {
+          "price": 4.4,
+          "bookmaker": "Matchbook"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Cardiff City": 3.4,
+            "Southampton": 2.08,
+            "Draw": 4.4
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Cardiff City": 3.4,
+            "Southampton": 2.08,
+            "Draw": 4.3
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Cardiff City": 3.32,
+            "Southampton": 1.95,
+            "Draw": 4.25
+          }
+        },
+        {
+          "bookmaker": "LeoVegas (SE)",
+          "prices": {
+            "Cardiff City": 3.2,
+            "Southampton": 2.02,
+            "Draw": 4.1
+          }
+        },
+        {
+          "bookmaker": "GTbets",
+          "prices": {
+            "Cardiff City": 3.19,
+            "Southampton": 2.0,
+            "Draw": 4.14
+          }
+        },
+        {
+          "bookmaker": "Coolbet",
+          "prices": {
+            "Cardiff City": 3.2,
+            "Southampton": 1.98,
+            "Draw": 4.2
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Under 3.5 goals",
+        "price": 2.03,
+        "bookmaker": "GTbets",
+        "confidence": 47,
+        "edge_pct": -3.76,
+        "type": "totals",
+        "side": "Under",
+        "point": 3.5,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 2.482,
+        "xg_away": 1.623,
+        "p_home": 0.5657,
+        "p_draw": 0.1887,
+        "p_away": 0.2456,
+        "scorelines": [
+          {
+            "score": "2-1",
+            "p": 0.0825
+          },
+          {
+            "score": "3-1",
+            "p": 0.0682
+          },
+          {
+            "score": "2-2",
+            "p": 0.0669
+          },
+          {
+            "score": "1-1",
+            "p": 0.0664
+          },
+          {
+            "score": "3-2",
+            "p": 0.0553
+          },
+          {
+            "score": "1-2",
+            "p": 0.0539
+          }
+        ],
+        "p_btts": 0.7355
+      },
+      "value_picks": []
+    },
+    {
       "id": "1bc2adecf74f1d68e8e32c5d96fdba5b",
       "sport_key": "soccer_efl_champ",
       "sport_icon": "⚽",
@@ -3556,8 +2169,8 @@
           "bookmaker": "Betfair"
         },
         "West Bromwich Albion": {
-          "price": 2.28,
-          "bookmaker": "Codere (IT)"
+          "price": 2.32,
+          "bookmaker": "Betfair"
         },
         "Draw": {
           "price": 3.5,
@@ -3569,7 +2182,7 @@
           "bookmaker": "Betfair",
           "prices": {
             "Stoke City": 3.5,
-            "West Bromwich Albion": 2.28,
+            "West Bromwich Albion": 2.32,
             "Draw": 3.5
           }
         },
@@ -3577,7 +2190,7 @@
           "bookmaker": "Matchbook",
           "prices": {
             "Stoke City": 3.5,
-            "West Bromwich Albion": 2.28,
+            "West Bromwich Albion": 2.32,
             "Draw": 3.5
           }
         },
@@ -3729,8 +2342,8 @@
         {
           "bookmaker": "Coolbet",
           "prices": {
-            "Barnsley": 2.55,
-            "Notts County": 2.55,
+            "Barnsley": 2.6,
+            "Notts County": 2.5,
             "Draw": 3.5
           }
         }
@@ -3908,7 +2521,7 @@
           "prices": {
             "Milton Keynes Dons": 4.1,
             "Reading": 1.91,
-            "Draw": 3.85
+            "Draw": 3.9
           }
         },
         {
@@ -3971,7 +2584,7 @@
       "best_h2h": {
         "Burnley": {
           "price": 3.35,
-          "bookmaker": "Matchbook"
+          "bookmaker": "Betfair"
         },
         "Sheffield United": {
           "price": 2.36,
@@ -3984,7 +2597,7 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
             "Burnley": 3.35,
             "Sheffield United": 2.36,
@@ -3992,9 +2605,9 @@
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Burnley": 3.25,
+            "Burnley": 3.35,
             "Sheffield United": 2.36,
             "Draw": 3.55
           }
@@ -4063,7 +2676,7 @@
         },
         "Leeds United": {
           "price": 1.86,
-          "bookmaker": "Matchbook"
+          "bookmaker": "Betfair"
         },
         "Draw": {
           "price": 3.78,
@@ -4072,7 +2685,7 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
             "Everton": 5.0,
             "Leeds United": 1.86,
@@ -4080,10 +2693,10 @@
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
             "Everton": 5.0,
-            "Leeds United": 1.86,
+            "Leeds United": 1.85,
             "Draw": 3.75
           }
         },
@@ -4112,20 +2725,20 @@
           }
         },
         {
-          "bookmaker": "Coolbet",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Everton": 4.72,
-            "Leeds United": 1.8,
-            "Draw": 3.67
+            "Everton": 4.63,
+            "Leeds United": 1.81,
+            "Draw": 3.76
           }
         }
       ],
       "recommendation": {
         "text": "Under 2.25 goals",
-        "price": 2.02,
+        "price": 2.04,
         "bookmaker": "Pinnacle",
         "confidence": 48,
-        "edge_pct": -3.98,
+        "edge_pct": -2.98,
         "type": "totals",
         "side": "Under",
         "point": 2.25,
@@ -4171,10 +2784,10 @@
           "outcome": "Everton",
           "best_price": 5.0,
           "bookmaker": "Matchbook",
-          "fair_prob": 0.2074,
+          "fair_prob": 0.2068,
           "implied_prob": 0.2,
-          "edge_pct": 3.7,
-          "kelly": 0.0092,
+          "edge_pct": 3.38,
+          "kelly": 0.0084,
           "confidence": 21
         }
       ]
@@ -4194,7 +2807,7 @@
           "bookmaker": "Unibet (NL)"
         },
         "Genoa": {
-          "price": 3.0,
+          "price": 3.05,
           "bookmaker": "Betfair"
         },
         "Draw": {
@@ -4207,7 +2820,15 @@
           "bookmaker": "Matchbook",
           "prices": {
             "Cagliari": 2.84,
-            "Genoa": 3.0,
+            "Genoa": 3.05,
+            "Draw": 3.05
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Cagliari": 2.82,
+            "Genoa": 3.05,
             "Draw": 3.05
           }
         },
@@ -4217,14 +2838,6 @@
             "Cagliari": 2.85,
             "Genoa": 2.9,
             "Draw": 3.13
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Cagliari": 2.82,
-            "Genoa": 3.0,
-            "Draw": 3.05
           }
         },
         {
@@ -4301,6 +2914,127 @@
       "value_picks": []
     },
     {
+      "id": "9548d13ccf09dc87452b569d74684623",
+      "sport_key": "soccer_spl",
+      "sport_icon": "⚽",
+      "league": "Scottish Premiership",
+      "league_short": "SPL",
+      "kickoff": "2027-01-02T12:30:00Z",
+      "home": "Dundee FC",
+      "away": "Dundee United",
+      "best_h2h": {
+        "Dundee FC": {
+          "price": 2.9,
+          "bookmaker": "Betfair"
+        },
+        "Dundee United": {
+          "price": 2.36,
+          "bookmaker": "Betfair"
+        },
+        "Draw": {
+          "price": 3.75,
+          "bookmaker": "Betfair"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Dundee FC": 2.9,
+            "Dundee United": 2.36,
+            "Draw": 3.75
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Dundee FC": 2.89,
+            "Dundee United": 2.35,
+            "Draw": 3.65
+          }
+        },
+        {
+          "bookmaker": "Coolbet",
+          "prices": {
+            "Dundee FC": 2.8,
+            "Dundee United": 2.3,
+            "Draw": 3.75
+          }
+        },
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Dundee FC": 2.81,
+            "Dundee United": 2.29,
+            "Draw": 3.6
+          }
+        },
+        {
+          "bookmaker": "Marathon Bet",
+          "prices": {
+            "Dundee FC": 2.8,
+            "Dundee United": 2.27,
+            "Draw": 3.6
+          }
+        },
+        {
+          "bookmaker": "William Hill",
+          "prices": {
+            "Dundee FC": 2.8,
+            "Dundee United": 2.3,
+            "Draw": 3.5
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Over 2.5 goals",
+        "price": 1.65,
+        "bookmaker": "Betsson",
+        "confidence": 59,
+        "edge_pct": -3.06,
+        "type": "totals",
+        "side": "Over",
+        "point": 2.5,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 1.486,
+        "xg_away": 1.166,
+        "p_home": 0.4455,
+        "p_draw": 0.257,
+        "p_away": 0.2975,
+        "scorelines": [
+          {
+            "score": "1-1",
+            "p": 0.1222
+          },
+          {
+            "score": "1-0",
+            "p": 0.1048
+          },
+          {
+            "score": "2-1",
+            "p": 0.0908
+          },
+          {
+            "score": "0-1",
+            "p": 0.0822
+          },
+          {
+            "score": "2-0",
+            "p": 0.0779
+          },
+          {
+            "score": "1-2",
+            "p": 0.0712
+          }
+        ],
+        "p_btts": 0.5326
+      },
+      "value_picks": []
+    },
+    {
       "id": "463e4b62d1ce56e5db8c960ad4543782",
       "sport_key": "soccer_epl",
       "sport_icon": "⚽",
@@ -4311,74 +3045,74 @@
       "away": "Manchester United",
       "best_h2h": {
         "Brighton and Hove Albion": {
-          "price": 1.77,
-          "bookmaker": "Matchbook"
+          "price": 1.88,
+          "bookmaker": "Betfair"
         },
         "Manchester United": {
-          "price": 4.78,
+          "price": 4.45,
           "bookmaker": "1xBet"
         },
         "Draw": {
-          "price": 4.42,
+          "price": 4.32,
           "bookmaker": "1xBet"
         }
       },
       "odds_board": [
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Brighton and Hove Albion": 1.76,
-            "Manchester United": 4.7,
-            "Draw": 4.4
+            "Brighton and Hove Albion": 1.87,
+            "Manchester United": 4.3,
+            "Draw": 4.2
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
-            "Brighton and Hove Albion": 1.77,
-            "Manchester United": 4.6,
-            "Draw": 4.4
+            "Brighton and Hove Albion": 1.88,
+            "Manchester United": 4.2,
+            "Draw": 4.2
           }
         },
         {
           "bookmaker": "1xBet",
           "prices": {
-            "Brighton and Hove Albion": 1.73,
-            "Manchester United": 4.78,
-            "Draw": 4.42
+            "Brighton and Hove Albion": 1.79,
+            "Manchester United": 4.45,
+            "Draw": 4.32
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Brighton and Hove Albion": 1.82,
+            "Manchester United": 4.02,
+            "Draw": 4.27
           }
         },
         {
           "bookmaker": "Unibet (SE)",
           "prices": {
-            "Brighton and Hove Albion": 1.7,
-            "Manchester United": 4.75,
-            "Draw": 4.3
+            "Brighton and Hove Albion": 1.76,
+            "Manchester United": 4.4,
+            "Draw": 4.1
           }
         },
         {
           "bookmaker": "Unibet (NL)",
           "prices": {
-            "Brighton and Hove Albion": 1.7,
-            "Manchester United": 4.75,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Brighton and Hove Albion": 1.68,
-            "Manchester United": 4.65,
-            "Draw": 4.3
+            "Brighton and Hove Albion": 1.76,
+            "Manchester United": 4.4,
+            "Draw": 4.1
           }
         }
       ],
       "recommendation": {
         "text": "Brighton and Hove Albion to win",
-        "price": 1.77,
-        "bookmaker": "Matchbook",
-        "confidence": 59,
-        "edge_pct": 4.87,
+        "price": 1.88,
+        "bookmaker": "Betfair",
+        "confidence": 58,
+        "edge_pct": 8.53,
         "type": "h2h",
         "outcome": "Brighton and Hove Albion",
         "official": true,
@@ -4419,138 +3153,6 @@
         "p_btts": 0.5491
       },
       "value_picks": []
-    },
-    {
-      "id": "9548d13ccf09dc87452b569d74684623",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2027-01-02T12:30:00Z",
-      "home": "Dundee FC",
-      "away": "Dundee United",
-      "best_h2h": {
-        "Dundee FC": {
-          "price": 2.81,
-          "bookmaker": "1xBet"
-        },
-        "Dundee United": {
-          "price": 2.33,
-          "bookmaker": "Unibet (SE)"
-        },
-        "Draw": {
-          "price": 3.75,
-          "bookmaker": "Coolbet"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Dundee FC": 2.8,
-            "Dundee United": 2.3,
-            "Draw": 3.75
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Dundee FC": 2.81,
-            "Dundee United": 2.29,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Dundee FC": 2.8,
-            "Dundee United": 2.27,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Dundee FC": 2.76,
-            "Dundee United": 2.28,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Dundee FC": 2.65,
-            "Dundee United": 2.33,
-            "Draw": 3.55
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Dundee FC": 2.65,
-            "Dundee United": 2.33,
-            "Draw": 3.55
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 2.35,
-        "bookmaker": "Unibet (SE)",
-        "confidence": 41,
-        "edge_pct": -3.41,
-        "type": "totals",
-        "side": "Under",
-        "point": 2.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.486,
-        "xg_away": 1.166,
-        "p_home": 0.4455,
-        "p_draw": 0.257,
-        "p_away": 0.2975,
-        "scorelines": [
-          {
-            "score": "1-1",
-            "p": 0.1222
-          },
-          {
-            "score": "1-0",
-            "p": 0.1048
-          },
-          {
-            "score": "2-1",
-            "p": 0.0908
-          },
-          {
-            "score": "0-1",
-            "p": 0.0822
-          },
-          {
-            "score": "2-0",
-            "p": 0.0779
-          },
-          {
-            "score": "1-2",
-            "p": 0.0712
-          }
-        ],
-        "p_btts": 0.5326
-      },
-      "value_picks": [
-        {
-          "outcome": "Draw",
-          "best_price": 3.75,
-          "bookmaker": "Coolbet",
-          "fair_prob": 0.2762,
-          "implied_prob": 0.2667,
-          "edge_pct": 3.58,
-          "kelly": 0.013,
-          "confidence": 28
-        }
-      ]
     },
     {
       "id": "0ea1d0cd4cc12174f3633f2004ce3747",
@@ -4612,8 +3214,8 @@
           "bookmaker": "Coolbet",
           "prices": {
             "Real Sociedad B": 4.5,
-            "SD Eibar": 1.7,
-            "Draw": 4.0
+            "SD Eibar": 1.72,
+            "Draw": 3.85
           }
         },
         {
@@ -4676,10 +3278,10 @@
           "outcome": "Real Sociedad B",
           "best_price": 5.0,
           "bookmaker": "Unibet (SE)",
-          "fair_prob": 0.2114,
+          "fair_prob": 0.2111,
           "implied_prob": 0.2,
-          "edge_pct": 5.69,
-          "kelly": 0.0142,
+          "edge_pct": 5.57,
+          "kelly": 0.0139,
           "confidence": 21
         }
       ]
@@ -4711,7 +3313,7 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Atlético Madrid": 1.75,
+            "Atlético Madrid": 1.74,
             "Rayo Vallecano": 5.2,
             "Draw": 4.1
           }
@@ -4719,7 +3321,7 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Atlético Madrid": 1.75,
+            "Atlético Madrid": 1.74,
             "Rayo Vallecano": 5.2,
             "Draw": 4.1
           }
@@ -4808,10 +3410,10 @@
           "outcome": "Rayo Vallecano",
           "best_price": 5.2,
           "bookmaker": "Betfair",
-          "fair_prob": 0.2005,
+          "fair_prob": 0.2003,
           "implied_prob": 0.1923,
-          "edge_pct": 4.24,
-          "kelly": 0.0101,
+          "edge_pct": 4.13,
+          "kelly": 0.0098,
           "confidence": 20
         }
       ]
@@ -4828,7 +3430,7 @@
       "best_h2h": {
         "Fiorentina": {
           "price": 3.6,
-          "bookmaker": "Betfair"
+          "bookmaker": "Tipico"
         },
         "Lazio": {
           "price": 2.15,
@@ -5070,7 +3672,7 @@
       "best_h2h": {
         "Luton": {
           "price": 2.0,
-          "bookmaker": "888sport"
+          "bookmaker": "Betfair"
         },
         "Plymouth Argyle": {
           "price": 3.65,
@@ -5085,7 +3687,7 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Luton": 1.99,
+            "Luton": 2.0,
             "Plymouth Argyle": 3.65,
             "Draw": 4.1
           }
@@ -5093,7 +3695,7 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Luton": 1.99,
+            "Luton": 2.0,
             "Plymouth Argyle": 3.6,
             "Draw": 4.1
           }
@@ -5123,11 +3725,11 @@
           }
         },
         {
-          "bookmaker": "Coolbet",
+          "bookmaker": "1xBet",
           "prices": {
-            "Luton": 1.95,
-            "Plymouth Argyle": 3.4,
-            "Draw": 3.85
+            "Luton": 1.94,
+            "Plymouth Argyle": 3.35,
+            "Draw": 3.9
           }
         }
       ],
@@ -5180,346 +3782,6 @@
       "value_picks": []
     },
     {
-      "id": "65fb374c9824e5fc73c075002d5bf2d9",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2027-01-02T15:00:00Z",
-      "home": "Brentford",
-      "away": "Crystal Palace",
-      "best_h2h": {
-        "Brentford": {
-          "price": 1.72,
-          "bookmaker": "Matchbook"
-        },
-        "Crystal Palace": {
-          "price": 5.4,
-          "bookmaker": "Unibet (SE)"
-        },
-        "Draw": {
-          "price": 4.37,
-          "bookmaker": "1xBet"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Brentford": 1.72,
-            "Crystal Palace": 5.3,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Brentford": 1.72,
-            "Crystal Palace": 5.3,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Brentford": 1.7,
-            "Crystal Palace": 5.08,
-            "Draw": 4.37
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Brentford": 1.63,
-            "Crystal Palace": 5.4,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Brentford": 1.63,
-            "Crystal Palace": 5.4,
-            "Draw": 4.3
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Brentford": 1.65,
-            "Crystal Palace": 4.95,
-            "Draw": 4.25
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Brentford to win",
-        "price": 1.72,
-        "bookmaker": "Matchbook",
-        "confidence": 60,
-        "edge_pct": 3.26,
-        "type": "h2h",
-        "outcome": "Brentford",
-        "official": true,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 2.136,
-        "xg_away": 1.003,
-        "p_home": 0.633,
-        "p_draw": 0.1994,
-        "p_away": 0.1676,
-        "scorelines": [
-          {
-            "score": "2-1",
-            "p": 0.0991
-          },
-          {
-            "score": "2-0",
-            "p": 0.0989
-          },
-          {
-            "score": "1-1",
-            "p": 0.0928
-          },
-          {
-            "score": "1-0",
-            "p": 0.0926
-          },
-          {
-            "score": "3-1",
-            "p": 0.0706
-          },
-          {
-            "score": "3-0",
-            "p": 0.0704
-          }
-        ],
-        "p_btts": 0.5583
-      },
-      "value_picks": [
-        {
-          "outcome": "Crystal Palace",
-          "best_price": 5.4,
-          "bookmaker": "Unibet (SE)",
-          "fair_prob": 0.1947,
-          "implied_prob": 0.1852,
-          "edge_pct": 5.14,
-          "kelly": 0.0117,
-          "confidence": 19
-        }
-      ]
-    },
-    {
-      "id": "2b46d2f6fe50020298c21de9a828c4d5",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2027-01-02T15:00:00Z",
-      "home": "Motherwell",
-      "away": "St Johnstone",
-      "best_h2h": {
-        "Motherwell": {
-          "price": 1.87,
-          "bookmaker": "1xBet"
-        },
-        "St Johnstone": {
-          "price": 3.85,
-          "bookmaker": "Coolbet"
-        },
-        "Draw": {
-          "price": 3.76,
-          "bookmaker": "1xBet"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Motherwell": 1.87,
-            "St Johnstone": 3.85,
-            "Draw": 3.75
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Motherwell": 1.87,
-            "St Johnstone": 3.71,
-            "Draw": 3.76
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Motherwell": 1.85,
-            "St Johnstone": 3.72,
-            "Draw": 3.76
-          }
-        },
-        {
-          "bookmaker": "888sport",
-          "prices": {
-            "Motherwell": 1.85,
-            "St Johnstone": 3.75,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "William Hill",
-          "prices": {
-            "Motherwell": 1.85,
-            "St Johnstone": 3.75,
-            "Draw": 3.6
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Motherwell": 1.85,
-            "St Johnstone": 3.7,
-            "Draw": 3.6
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 2.5 goals",
-        "price": 1.65,
-        "bookmaker": "1xBet",
-        "confidence": 57,
-        "edge_pct": -6.08,
-        "type": "totals",
-        "side": "Over",
-        "point": 2.5,
-        "official": false,
-        "basis": "market"
-      },
-      "model": null,
-      "value_picks": []
-    },
-    {
-      "id": "b8a1f873d3951ef7d81eac51e422e5e3",
-      "sport_key": "soccer_epl",
-      "sport_icon": "⚽",
-      "league": "Premier League",
-      "league_short": "EPL",
-      "kickoff": "2027-01-02T15:00:00Z",
-      "home": "Arsenal",
-      "away": "Ipswich Town",
-      "best_h2h": {
-        "Arsenal": {
-          "price": 1.22,
-          "bookmaker": "Matchbook"
-        },
-        "Ipswich Town": {
-          "price": 16.0,
-          "bookmaker": "Matchbook"
-        },
-        "Draw": {
-          "price": 8.2,
-          "bookmaker": "Matchbook"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Matchbook",
-          "prices": {
-            "Arsenal": 1.22,
-            "Ipswich Town": 16.0,
-            "Draw": 8.2
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Arsenal": 1.21,
-            "Ipswich Town": 16.0,
-            "Draw": 8.0
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Arsenal": 1.21,
-            "Ipswich Town": 16.0,
-            "Draw": 8.0
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Arsenal": 1.2,
-            "Ipswich Town": 16.0,
-            "Draw": 7.5
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Arsenal": 1.2,
-            "Ipswich Town": 16.0,
-            "Draw": 7.5
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Arsenal": 1.19,
-            "Ipswich Town": 15.0,
-            "Draw": 7.4
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 3.25 goals",
-        "price": 1.89,
-        "bookmaker": "Pinnacle",
-        "confidence": 55,
-        "edge_pct": 4.03,
-        "type": "totals",
-        "side": "Under",
-        "point": 3.25,
-        "official": true,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 2.453,
-        "xg_away": 0.677,
-        "p_home": 0.7645,
-        "p_draw": 0.1526,
-        "p_away": 0.0828,
-        "scorelines": [
-          {
-            "score": "2-0",
-            "p": 0.1315
-          },
-          {
-            "score": "3-0",
-            "p": 0.1076
-          },
-          {
-            "score": "1-0",
-            "p": 0.1072
-          },
-          {
-            "score": "2-1",
-            "p": 0.089
-          },
-          {
-            "score": "3-1",
-            "p": 0.0728
-          },
-          {
-            "score": "1-1",
-            "p": 0.0726
-          }
-        ],
-        "p_btts": 0.4496
-      },
-      "value_picks": []
-    },
-    {
       "id": "364d933f1c9e2466d2fc6648e839b5ac",
       "sport_key": "soccer_spl",
       "sport_icon": "⚽",
@@ -5530,74 +3792,74 @@
       "away": "Hibernian",
       "best_h2h": {
         "Falkirk F.C.": {
-          "price": 2.9,
-          "bookmaker": "1xBet"
+          "price": 3.23,
+          "bookmaker": "Pinnacle"
         },
         "Hibernian": {
-          "price": 2.43,
+          "price": 2.3,
           "bookmaker": "Unibet (NL)"
         },
         "Draw": {
-          "price": 3.5,
-          "bookmaker": "Coolbet"
+          "price": 3.55,
+          "bookmaker": "Pinnacle"
         }
       },
       "odds_board": [
         {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Falkirk F.C.": 3.23,
+            "Hibernian": 2.19,
+            "Draw": 3.55
+          }
+        },
+        {
           "bookmaker": "Coolbet",
           "prices": {
-            "Falkirk F.C.": 2.85,
-            "Hibernian": 2.35,
+            "Falkirk F.C.": 3.1,
+            "Hibernian": 2.2,
             "Draw": 3.5
           }
         },
         {
           "bookmaker": "1xBet",
           "prices": {
-            "Falkirk F.C.": 2.9,
-            "Hibernian": 2.3,
-            "Draw": 3.44
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Falkirk F.C.": 2.9,
-            "Hibernian": 2.34,
-            "Draw": 3.3
+            "Falkirk F.C.": 3.03,
+            "Hibernian": 2.21,
+            "Draw": 3.48
           }
         },
         {
           "bookmaker": "Marathon Bet",
           "prices": {
-            "Falkirk F.C.": 2.89,
-            "Hibernian": 2.28,
-            "Draw": 3.44
+            "Falkirk F.C.": 3.02,
+            "Hibernian": 2.19,
+            "Draw": 3.48
           }
         },
         {
-          "bookmaker": "Betsson",
+          "bookmaker": "888sport",
           "prices": {
-            "Falkirk F.C.": 2.9,
+            "Falkirk F.C.": 3.0,
             "Hibernian": 2.25,
-            "Draw": 3.4
+            "Draw": 3.3
           }
         },
         {
-          "bookmaker": "Nordic Bet",
+          "bookmaker": "William Hill",
           "prices": {
-            "Falkirk F.C.": 2.9,
+            "Falkirk F.C.": 3.0,
             "Hibernian": 2.25,
-            "Draw": 3.4
+            "Draw": 3.3
           }
         }
       ],
       "recommendation": {
         "text": "Over 2.5 goals",
-        "price": 1.78,
+        "price": 1.76,
         "bookmaker": "1xBet",
         "confidence": 54,
-        "edge_pct": -4.08,
+        "edge_pct": -4.25,
         "type": "totals",
         "side": "Over",
         "point": 2.5,
@@ -5641,6 +3903,380 @@
       "value_picks": []
     },
     {
+      "id": "04357cc76f851e944bfa1720de056416",
+      "sport_key": "soccer_spl",
+      "sport_icon": "⚽",
+      "league": "Scottish Premiership",
+      "league_short": "SPL",
+      "kickoff": "2027-01-02T15:00:00Z",
+      "home": "Hearts",
+      "away": "Kilmarnock",
+      "best_h2h": {
+        "Hearts": {
+          "price": 1.36,
+          "bookmaker": "Unibet (SE)"
+        },
+        "Kilmarnock": {
+          "price": 8.0,
+          "bookmaker": "Coolbet"
+        },
+        "Draw": {
+          "price": 5.8,
+          "bookmaker": "Betfair"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Hearts": 1.36,
+            "Kilmarnock": 7.6,
+            "Draw": 5.8
+          }
+        },
+        {
+          "bookmaker": "Coolbet",
+          "prices": {
+            "Hearts": 1.34,
+            "Kilmarnock": 8.0,
+            "Draw": 5.5
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Hearts": 1.33,
+            "Kilmarnock": 7.73,
+            "Draw": 5.7
+          }
+        },
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Hearts": 1.32,
+            "Kilmarnock": 7.65,
+            "Draw": 5.5
+          }
+        },
+        {
+          "bookmaker": "Marathon Bet",
+          "prices": {
+            "Hearts": 1.31,
+            "Kilmarnock": 7.7,
+            "Draw": 5.5
+          }
+        },
+        {
+          "bookmaker": "Betsson",
+          "prices": {
+            "Hearts": 1.31,
+            "Kilmarnock": 7.8,
+            "Draw": 5.25
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Under 3.5 goals",
+        "price": 1.89,
+        "bookmaker": "Pinnacle",
+        "confidence": 51,
+        "edge_pct": -2.83,
+        "type": "totals",
+        "side": "Under",
+        "point": 3.5,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 2.553,
+        "xg_away": 0.885,
+        "p_home": 0.7342,
+        "p_draw": 0.1576,
+        "p_away": 0.1082,
+        "scorelines": [
+          {
+            "score": "2-0",
+            "p": 0.1047
+          },
+          {
+            "score": "2-1",
+            "p": 0.0927
+          },
+          {
+            "score": "3-0",
+            "p": 0.0891
+          },
+          {
+            "score": "1-0",
+            "p": 0.082
+          },
+          {
+            "score": "3-1",
+            "p": 0.0789
+          },
+          {
+            "score": "1-1",
+            "p": 0.0726
+          }
+        ],
+        "p_btts": 0.5415
+      },
+      "value_picks": []
+    },
+    {
+      "id": "b8a1f873d3951ef7d81eac51e422e5e3",
+      "sport_key": "soccer_epl",
+      "sport_icon": "⚽",
+      "league": "Premier League",
+      "league_short": "EPL",
+      "kickoff": "2027-01-02T15:00:00Z",
+      "home": "Arsenal",
+      "away": "Ipswich Town",
+      "best_h2h": {
+        "Arsenal": {
+          "price": 1.21,
+          "bookmaker": "1xBet"
+        },
+        "Ipswich Town": {
+          "price": 18.0,
+          "bookmaker": "Matchbook"
+        },
+        "Draw": {
+          "price": 8.4,
+          "bookmaker": "Matchbook"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Arsenal": 1.21,
+            "Ipswich Town": 18.0,
+            "Draw": 8.4
+          }
+        },
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Arsenal": 1.2,
+            "Ipswich Town": 18.0,
+            "Draw": 8.4
+          }
+        },
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Arsenal": 1.21,
+            "Ipswich Town": 16.0,
+            "Draw": 8.0
+          }
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "prices": {
+            "Arsenal": 1.2,
+            "Ipswich Town": 16.0,
+            "Draw": 7.5
+          }
+        },
+        {
+          "bookmaker": "Unibet (NL)",
+          "prices": {
+            "Arsenal": 1.2,
+            "Ipswich Town": 16.0,
+            "Draw": 7.5
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Arsenal": 1.2,
+            "Ipswich Town": 13.17,
+            "Draw": 7.55
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Over 3.25 goals",
+        "price": 1.95,
+        "bookmaker": "Pinnacle",
+        "confidence": 50,
+        "edge_pct": -3.26,
+        "type": "totals",
+        "side": "Over",
+        "point": 3.25,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 2.453,
+        "xg_away": 0.677,
+        "p_home": 0.7645,
+        "p_draw": 0.1526,
+        "p_away": 0.0828,
+        "scorelines": [
+          {
+            "score": "2-0",
+            "p": 0.1315
+          },
+          {
+            "score": "3-0",
+            "p": 0.1076
+          },
+          {
+            "score": "1-0",
+            "p": 0.1072
+          },
+          {
+            "score": "2-1",
+            "p": 0.089
+          },
+          {
+            "score": "3-1",
+            "p": 0.0728
+          },
+          {
+            "score": "1-1",
+            "p": 0.0726
+          }
+        ],
+        "p_btts": 0.4496
+      },
+      "value_picks": []
+    },
+    {
+      "id": "65fb374c9824e5fc73c075002d5bf2d9",
+      "sport_key": "soccer_epl",
+      "sport_icon": "⚽",
+      "league": "Premier League",
+      "league_short": "EPL",
+      "kickoff": "2027-01-02T15:00:00Z",
+      "home": "Brentford",
+      "away": "Crystal Palace",
+      "best_h2h": {
+        "Brentford": {
+          "price": 1.7,
+          "bookmaker": "1xBet"
+        },
+        "Crystal Palace": {
+          "price": 5.4,
+          "bookmaker": "Matchbook"
+        },
+        "Draw": {
+          "price": 4.45,
+          "bookmaker": "Pinnacle"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Brentford": 1.67,
+            "Crystal Palace": 5.4,
+            "Draw": 4.4
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Brentford": 1.67,
+            "Crystal Palace": 5.4,
+            "Draw": 4.4
+          }
+        },
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Brentford": 1.7,
+            "Crystal Palace": 5.08,
+            "Draw": 4.37
+          }
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "prices": {
+            "Brentford": 1.63,
+            "Crystal Palace": 5.4,
+            "Draw": 4.3
+          }
+        },
+        {
+          "bookmaker": "Unibet (NL)",
+          "prices": {
+            "Brentford": 1.63,
+            "Crystal Palace": 5.4,
+            "Draw": 4.3
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Brentford": 1.63,
+            "Crystal Palace": 5.11,
+            "Draw": 4.45
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Over 3.0 goals",
+        "price": 1.93,
+        "bookmaker": "Pinnacle",
+        "confidence": 50,
+        "edge_pct": -2.76,
+        "type": "totals",
+        "side": "Over",
+        "point": 3.0,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 2.136,
+        "xg_away": 1.003,
+        "p_home": 0.633,
+        "p_draw": 0.1994,
+        "p_away": 0.1676,
+        "scorelines": [
+          {
+            "score": "2-1",
+            "p": 0.0991
+          },
+          {
+            "score": "2-0",
+            "p": 0.0989
+          },
+          {
+            "score": "1-1",
+            "p": 0.0928
+          },
+          {
+            "score": "1-0",
+            "p": 0.0926
+          },
+          {
+            "score": "3-1",
+            "p": 0.0706
+          },
+          {
+            "score": "3-0",
+            "p": 0.0704
+          }
+        ],
+        "p_btts": 0.5583
+      },
+      "value_picks": [
+        {
+          "outcome": "Crystal Palace",
+          "best_price": 5.4,
+          "bookmaker": "Matchbook",
+          "fair_prob": 0.1908,
+          "implied_prob": 0.1852,
+          "edge_pct": 3.01,
+          "kelly": 0.0068,
+          "confidence": 19
+        }
+      ]
+    },
+    {
       "id": "0adfaae378e6b3c226a470a9b771409e",
       "sport_key": "soccer_epl",
       "sport_icon": "⚽",
@@ -5651,7 +4287,7 @@
       "away": "Coventry City",
       "best_h2h": {
         "Coventry City": {
-          "price": 11.0,
+          "price": 12.0,
           "bookmaker": "Matchbook"
         },
         "Liverpool": {
@@ -5659,7 +4295,7 @@
           "bookmaker": "1xBet"
         },
         "Draw": {
-          "price": 7.2,
+          "price": 7.4,
           "bookmaker": "Matchbook"
         }
       },
@@ -5667,17 +4303,17 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Coventry City": 11.0,
-            "Liverpool": 1.28,
-            "Draw": 7.2
+            "Coventry City": 12.0,
+            "Liverpool": 1.27,
+            "Draw": 7.4
           }
         },
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Coventry City": 11.0,
-            "Liverpool": 1.28,
-            "Draw": 7.2
+            "Coventry City": 12.0,
+            "Liverpool": 1.27,
+            "Draw": 7.4
           }
         },
         {
@@ -5705,22 +4341,22 @@
           }
         },
         {
-          "bookmaker": "Marathon Bet",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Coventry City": 10.0,
-            "Liverpool": 1.27,
-            "Draw": 6.4
+            "Coventry City": 10.03,
+            "Liverpool": 1.26,
+            "Draw": 6.81
           }
         }
       ],
       "recommendation": {
-        "text": "Under 3.5 goals",
-        "price": 1.98,
+        "text": "Over 3.5 goals",
+        "price": 2.0,
         "bookmaker": "Matchbook",
         "confidence": 50,
-        "edge_pct": -1.25,
+        "edge_pct": -0.76,
         "type": "totals",
-        "side": "Under",
+        "side": "Over",
         "point": 3.5,
         "official": false,
         "basis": "model+market"
@@ -5850,138 +4486,6 @@
       "value_picks": []
     },
     {
-      "id": "04357cc76f851e944bfa1720de056416",
-      "sport_key": "soccer_spl",
-      "sport_icon": "⚽",
-      "league": "Scottish Premiership",
-      "league_short": "SPL",
-      "kickoff": "2027-01-02T15:00:00Z",
-      "home": "Hearts",
-      "away": "Kilmarnock",
-      "best_h2h": {
-        "Hearts": {
-          "price": 1.4,
-          "bookmaker": "888sport"
-        },
-        "Kilmarnock": {
-          "price": 7.3,
-          "bookmaker": "Betsson"
-        },
-        "Draw": {
-          "price": 5.5,
-          "bookmaker": "Coolbet"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Hearts": 1.37,
-            "Kilmarnock": 7.25,
-            "Draw": 5.5
-          }
-        },
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Hearts": 1.37,
-            "Kilmarnock": 6.74,
-            "Draw": 5.2
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Hearts": 1.36,
-            "Kilmarnock": 6.75,
-            "Draw": 5.2
-          }
-        },
-        {
-          "bookmaker": "888sport",
-          "prices": {
-            "Hearts": 1.4,
-            "Kilmarnock": 6.5,
-            "Draw": 4.8
-          }
-        },
-        {
-          "bookmaker": "William Hill",
-          "prices": {
-            "Hearts": 1.4,
-            "Kilmarnock": 6.5,
-            "Draw": 4.8
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Hearts": 1.34,
-            "Kilmarnock": 7.3,
-            "Draw": 4.8
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 3.5 goals",
-        "price": 2.0,
-        "bookmaker": "Unibet (SE)",
-        "confidence": 48,
-        "edge_pct": -4.71,
-        "type": "totals",
-        "side": "Over",
-        "point": 3.5,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 2.553,
-        "xg_away": 0.885,
-        "p_home": 0.7342,
-        "p_draw": 0.1576,
-        "p_away": 0.1082,
-        "scorelines": [
-          {
-            "score": "2-0",
-            "p": 0.1047
-          },
-          {
-            "score": "2-1",
-            "p": 0.0927
-          },
-          {
-            "score": "3-0",
-            "p": 0.0891
-          },
-          {
-            "score": "1-0",
-            "p": 0.082
-          },
-          {
-            "score": "3-1",
-            "p": 0.0789
-          },
-          {
-            "score": "1-1",
-            "p": 0.0726
-          }
-        ],
-        "p_btts": 0.5415
-      },
-      "value_picks": [
-        {
-          "outcome": "Draw",
-          "best_price": 5.5,
-          "bookmaker": "Coolbet",
-          "fair_prob": 0.204,
-          "implied_prob": 0.1818,
-          "edge_pct": 12.18,
-          "kelly": 0.0271,
-          "confidence": 20
-        }
-      ]
-    },
-    {
       "id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
       "sport_key": "soccer_epl",
       "sport_icon": "⚽",
@@ -6009,15 +4513,15 @@
           "bookmaker": "Matchbook",
           "prices": {
             "Fulham": 4.4,
-            "Nottingham Forest": 1.98,
-            "Draw": 3.6
+            "Nottingham Forest": 1.96,
+            "Draw": 3.65
           }
         },
         {
           "bookmaker": "Betfair",
           "prices": {
             "Fulham": 4.4,
-            "Nottingham Forest": 1.98,
+            "Nottingham Forest": 1.97,
             "Draw": 3.6
           }
         },
@@ -6046,11 +4550,11 @@
           }
         },
         {
-          "bookmaker": "GTbets",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Fulham": 3.97,
-            "Nottingham Forest": 1.99,
-            "Draw": 3.54
+            "Fulham": 4.22,
+            "Nottingham Forest": 1.95,
+            "Draw": 3.55
           }
         }
       ],
@@ -6103,6 +4607,94 @@
       "value_picks": []
     },
     {
+      "id": "2b46d2f6fe50020298c21de9a828c4d5",
+      "sport_key": "soccer_spl",
+      "sport_icon": "⚽",
+      "league": "Scottish Premiership",
+      "league_short": "SPL",
+      "kickoff": "2027-01-02T15:00:00Z",
+      "home": "Motherwell",
+      "away": "St Johnstone",
+      "best_h2h": {
+        "Motherwell": {
+          "price": 1.98,
+          "bookmaker": "Betfair"
+        },
+        "St Johnstone": {
+          "price": 3.8,
+          "bookmaker": "Unibet (SE)"
+        },
+        "Draw": {
+          "price": 3.75,
+          "bookmaker": "Coolbet"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Motherwell": 1.98,
+            "St Johnstone": 3.64,
+            "Draw": 3.72
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Motherwell": 1.98,
+            "St Johnstone": 3.75,
+            "Draw": 3.55
+          }
+        },
+        {
+          "bookmaker": "Coolbet",
+          "prices": {
+            "Motherwell": 1.93,
+            "St Johnstone": 3.6,
+            "Draw": 3.75
+          }
+        },
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Motherwell": 1.9,
+            "St Johnstone": 3.71,
+            "Draw": 3.64
+          }
+        },
+        {
+          "bookmaker": "Marathon Bet",
+          "prices": {
+            "Motherwell": 1.88,
+            "St Johnstone": 3.72,
+            "Draw": 3.64
+          }
+        },
+        {
+          "bookmaker": "BetOnline.ag",
+          "prices": {
+            "Motherwell": 1.94,
+            "St Johnstone": 3.55,
+            "Draw": 3.55
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Under 2.5 goals",
+        "price": 2.1,
+        "bookmaker": "Unibet (SE)",
+        "confidence": 47,
+        "edge_pct": -1.65,
+        "type": "totals",
+        "side": "Under",
+        "point": 2.5,
+        "official": false,
+        "basis": "market"
+      },
+      "model": null,
+      "value_picks": []
+    },
+    {
       "id": "ffc65ae8ead9100f9beb4b2f1733b70f",
       "sport_key": "soccer_epl",
       "sport_icon": "⚽",
@@ -6127,7 +4719,7 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
             "Hull City": 4.2,
             "Sunderland": 2.06,
@@ -6135,10 +4727,10 @@
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
             "Hull City": 4.2,
-            "Sunderland": 2.04,
+            "Sunderland": 2.06,
             "Draw": 3.5
           }
         },
@@ -6148,6 +4740,14 @@
             "Hull City": 3.9,
             "Sunderland": 2.12,
             "Draw": 3.49
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Hull City": 4.06,
+            "Sunderland": 2.05,
+            "Draw": 3.37
           }
         },
         {
@@ -6164,14 +4764,6 @@
             "Hull City": 4.1,
             "Sunderland": 1.97,
             "Draw": 3.45
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Hull City": 3.8,
-            "Sunderland": 2.06,
-            "Draw": 3.4
           }
         }
       ],
@@ -6465,19 +5057,19 @@
           }
         },
         {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Levante": 2.72,
-            "Valencia": 2.82,
-            "Draw": 3.45
-          }
-        },
-        {
           "bookmaker": "1xBet",
           "prices": {
             "Levante": 2.63,
             "Valencia": 2.91,
             "Draw": 3.43
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Levante": 2.72,
+            "Valencia": 2.82,
+            "Draw": 3.4
           }
         },
         {
@@ -6578,19 +5170,19 @@
       },
       "odds_board": [
         {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Brest": 2.8,
+            "Marseille": 2.62,
+            "Draw": 3.7
+          }
+        },
+        {
           "bookmaker": "1xBet",
           "prices": {
             "Brest": 2.83,
             "Marseille": 2.65,
             "Draw": 3.52
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Brest": 2.7,
-            "Marseille": 2.64,
-            "Draw": 3.7
           }
         },
         {
@@ -6798,10 +5390,10 @@
           "outcome": "Draw",
           "best_price": 5.9,
           "bookmaker": "Betfair",
-          "fair_prob": 0.1757,
+          "fair_prob": 0.1754,
           "implied_prob": 0.1695,
-          "edge_pct": 3.63,
-          "kelly": 0.0074,
+          "edge_pct": 3.46,
+          "kelly": 0.0071,
           "confidence": 18
         }
       ]
@@ -6818,15 +5410,15 @@
       "best_h2h": {
         "CA Osasuna": {
           "price": 5.3,
-          "bookmaker": "Matchbook"
+          "bookmaker": "Betfair"
         },
         "Real Sociedad": {
           "price": 1.69,
           "bookmaker": "1xBet"
         },
         "Draw": {
-          "price": 4.42,
-          "bookmaker": "BetOnline.ag"
+          "price": 4.5,
+          "bookmaker": "Matchbook"
         }
       },
       "odds_board": [
@@ -6834,15 +5426,15 @@
           "bookmaker": "Matchbook",
           "prices": {
             "CA Osasuna": 5.3,
-            "Real Sociedad": 1.68,
-            "Draw": 4.4
+            "Real Sociedad": 1.67,
+            "Draw": 4.5
           }
         },
         {
           "bookmaker": "Betfair",
           "prices": {
-            "CA Osasuna": 5.2,
-            "Real Sociedad": 1.68,
+            "CA Osasuna": 5.3,
+            "Real Sociedad": 1.67,
             "Draw": 4.4
           }
         },
@@ -6938,33 +5530,33 @@
       "away": "Aston Villa",
       "best_h2h": {
         "Aston Villa": {
-          "price": 3.17,
-          "bookmaker": "1xBet"
+          "price": 3.2,
+          "bookmaker": "Matchbook"
         },
         "Bournemouth": {
-          "price": 2.35,
-          "bookmaker": "GTbets"
+          "price": 2.36,
+          "bookmaker": "Matchbook"
         },
         "Draw": {
           "price": 3.8,
-          "bookmaker": "Matchbook"
+          "bookmaker": "1xBet"
         }
       },
       "odds_board": [
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Aston Villa": 3.15,
-            "Bournemouth": 2.32,
-            "Draw": 3.8
+            "Aston Villa": 3.2,
+            "Bournemouth": 2.36,
+            "Draw": 3.75
           }
         },
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Aston Villa": 3.15,
-            "Bournemouth": 2.32,
-            "Draw": 3.8
+            "Aston Villa": 3.2,
+            "Bournemouth": 2.36,
+            "Draw": 3.75
           }
         },
         {
@@ -6973,6 +5565,14 @@
             "Aston Villa": 3.17,
             "Bournemouth": 2.29,
             "Draw": 3.8
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Aston Villa": 2.94,
+            "Bournemouth": 2.34,
+            "Draw": 3.79
           }
         },
         {
@@ -6986,26 +5586,18 @@
         {
           "bookmaker": "Unibet (SE)",
           "prices": {
-            "Aston Villa": 3.15,
-            "Bournemouth": 2.25,
-            "Draw": 3.7
-          }
-        },
-        {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Aston Villa": 3.15,
-            "Bournemouth": 2.25,
-            "Draw": 3.7
+            "Aston Villa": 3.0,
+            "Bournemouth": 2.35,
+            "Draw": 3.65
           }
         }
       ],
       "recommendation": {
         "text": "Over 3.0 goals",
-        "price": 2.04,
+        "price": 2.08,
         "bookmaker": "Pinnacle",
         "confidence": 47,
-        "edge_pct": -3.53,
+        "edge_pct": -2.65,
         "type": "totals",
         "side": "Over",
         "point": 3.0,
@@ -7077,7 +5669,7 @@
           "prices": {
             "Burgos CF": 4.4,
             "Real Valladolid CF": 1.94,
-            "Draw": 3.65
+            "Draw": 3.6
           }
         },
         {
@@ -7202,17 +5794,17 @@
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
             "AC Milan": 1.78,
             "Monza": 4.9,
-            "Draw": 4.0
+            "Draw": 3.95
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "AC Milan": 1.77,
+            "AC Milan": 1.78,
             "Monza": 4.9,
             "Draw": 3.95
           }
@@ -7305,29 +5897,21 @@
           "bookmaker": "1xBet"
         },
         "Espanyol": {
-          "price": 17.5,
-          "bookmaker": "Matchbook"
+          "price": 17.0,
+          "bookmaker": "Unibet (NL)"
         },
         "Draw": {
-          "price": 9.4,
-          "bookmaker": "Betfair"
+          "price": 9.6,
+          "bookmaker": "Matchbook"
         }
       },
       "odds_board": [
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Barcelona": 1.19,
-            "Espanyol": 17.5,
-            "Draw": 9.4
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Barcelona": 1.19,
+            "Barcelona": 1.18,
             "Espanyol": 16.5,
-            "Draw": 9.4
+            "Draw": 9.6
           }
         },
         {
@@ -7336,6 +5920,14 @@
             "Barcelona": 1.2,
             "Espanyol": 15.0,
             "Draw": 8.75
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Barcelona": 1.18,
+            "Espanyol": 16.5,
+            "Draw": 9.4
           }
         },
         {
@@ -7422,7 +6014,7 @@
       "away": "Auxerre",
       "best_h2h": {
         "Auxerre": {
-          "price": 5.3,
+          "price": 5.5,
           "bookmaker": "Betfair"
         },
         "Lorient": {
@@ -7446,9 +6038,9 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Auxerre": 5.3,
-            "Lorient": 1.74,
-            "Draw": 3.85
+            "Auxerre": 5.5,
+            "Lorient": 1.73,
+            "Draw": 3.9
           }
         },
         {
@@ -7462,9 +6054,9 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Auxerre": 5.21,
-            "Lorient": 1.73,
-            "Draw": 3.8
+            "Auxerre": 5.25,
+            "Lorient": 1.72,
+            "Draw": 3.83
           }
         },
         {
@@ -7530,7 +6122,18 @@
         ],
         "p_btts": 0.4592
       },
-      "value_picks": []
+      "value_picks": [
+        {
+          "outcome": "Auxerre",
+          "best_price": 5.5,
+          "bookmaker": "Betfair",
+          "fair_prob": 0.1921,
+          "implied_prob": 0.1818,
+          "edge_pct": 5.67,
+          "kelly": 0.0126,
+          "confidence": 19
+        }
+      ]
     },
     {
       "id": "906346f7b6b9a79b8e1995cdcbfc8120",
@@ -7653,6 +6256,14 @@
           }
         },
         {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Almería": 2.72,
+            "Granada CF": 2.64,
+            "Draw": 3.35
+          }
+        },
+        {
           "bookmaker": "Pinnacle",
           "prices": {
             "Almería": 2.75,
@@ -7671,21 +6282,13 @@
         {
           "bookmaker": "Coolbet",
           "prices": {
-            "Almería": 2.7,
+            "Almería": 2.75,
             "Granada CF": 2.55,
-            "Draw": 3.4
+            "Draw": 3.3
           }
         },
         {
           "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Almería": 2.63,
-            "Granada CF": 2.55,
-            "Draw": 3.4
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
           "prices": {
             "Almería": 2.63,
             "Granada CF": 2.55,
@@ -7742,6 +6345,127 @@
       "value_picks": []
     },
     {
+      "id": "4090dc4cb10ca182aaeceebaf1ec4eea",
+      "sport_key": "soccer_france_ligue_one",
+      "sport_icon": "⚽",
+      "league": "Ligue 1",
+      "league_short": "L1",
+      "kickoff": "2027-01-02T20:00:00Z",
+      "home": "Toulouse",
+      "away": "Angers",
+      "best_h2h": {
+        "Angers": {
+          "price": 7.0,
+          "bookmaker": "Betfair"
+        },
+        "Toulouse": {
+          "price": 1.55,
+          "bookmaker": "1xBet"
+        },
+        "Draw": {
+          "price": 4.8,
+          "bookmaker": "Winamax (DE)"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Angers": 6.47,
+            "Toulouse": 1.55,
+            "Draw": 4.62
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Angers": 7.0,
+            "Toulouse": 1.5,
+            "Draw": 4.8
+          }
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "prices": {
+            "Angers": 6.4,
+            "Toulouse": 1.54,
+            "Draw": 4.6
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Angers": 6.39,
+            "Toulouse": 1.51,
+            "Draw": 4.68
+          }
+        },
+        {
+          "bookmaker": "BetOnline.ag",
+          "prices": {
+            "Angers": 6.35,
+            "Toulouse": 1.51,
+            "Draw": 4.68
+          }
+        },
+        {
+          "bookmaker": "Marathon Bet",
+          "prices": {
+            "Angers": 6.3,
+            "Toulouse": 1.51,
+            "Draw": 4.5
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Over 3.0 goals",
+        "price": 2.04,
+        "bookmaker": "Pinnacle",
+        "confidence": 48,
+        "edge_pct": -2.98,
+        "type": "totals",
+        "side": "Over",
+        "point": 3.0,
+        "official": false,
+        "basis": "model+market"
+      },
+      "model": {
+        "xg_home": 1.914,
+        "xg_away": 0.886,
+        "p_home": 0.615,
+        "p_draw": 0.2168,
+        "p_away": 0.1682,
+        "scorelines": [
+          {
+            "score": "1-0",
+            "p": 0.1164
+          },
+          {
+            "score": "2-0",
+            "p": 0.1114
+          },
+          {
+            "score": "1-1",
+            "p": 0.1031
+          },
+          {
+            "score": "2-1",
+            "p": 0.0987
+          },
+          {
+            "score": "3-0",
+            "p": 0.0711
+          },
+          {
+            "score": "3-1",
+            "p": 0.063
+          }
+        ],
+        "p_btts": 0.5009
+      },
+      "value_picks": []
+    },
+    {
       "id": "21f498137d04d93d35bf418f2a99467a",
       "sport_key": "soccer_france_ligue_one",
       "sport_icon": "⚽",
@@ -7760,8 +6484,8 @@
           "bookmaker": "Unibet (SE)"
         },
         "Draw": {
-          "price": 3.85,
-          "bookmaker": "Coolbet"
+          "price": 3.9,
+          "bookmaker": "Betfair"
         }
       },
       "odds_board": [
@@ -7778,7 +6502,7 @@
           "prices": {
             "AS Monaco": 2.02,
             "Nice": 3.8,
-            "Draw": 3.85
+            "Draw": 3.9
           }
         },
         {
@@ -7863,127 +6587,6 @@
       "value_picks": []
     },
     {
-      "id": "4090dc4cb10ca182aaeceebaf1ec4eea",
-      "sport_key": "soccer_france_ligue_one",
-      "sport_icon": "⚽",
-      "league": "Ligue 1",
-      "league_short": "L1",
-      "kickoff": "2027-01-02T20:00:00Z",
-      "home": "Toulouse",
-      "away": "Angers",
-      "best_h2h": {
-        "Angers": {
-          "price": 6.47,
-          "bookmaker": "1xBet"
-        },
-        "Toulouse": {
-          "price": 1.55,
-          "bookmaker": "1xBet"
-        },
-        "Draw": {
-          "price": 4.7,
-          "bookmaker": "Winamax (DE)"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Angers": 6.47,
-            "Toulouse": 1.55,
-            "Draw": 4.62
-          }
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "prices": {
-            "Angers": 6.4,
-            "Toulouse": 1.54,
-            "Draw": 4.6
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Angers": 6.4,
-            "Toulouse": 1.52,
-            "Draw": 4.7
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Angers": 6.13,
-            "Toulouse": 1.53,
-            "Draw": 4.59
-          }
-        },
-        {
-          "bookmaker": "BetOnline.ag",
-          "prices": {
-            "Angers": 6.11,
-            "Toulouse": 1.52,
-            "Draw": 4.68
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Angers": 6.3,
-            "Toulouse": 1.51,
-            "Draw": 4.5
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Over 3.0 goals",
-        "price": 2.06,
-        "bookmaker": "Pinnacle",
-        "confidence": 47,
-        "edge_pct": -2.81,
-        "type": "totals",
-        "side": "Over",
-        "point": 3.0,
-        "official": false,
-        "basis": "model+market"
-      },
-      "model": {
-        "xg_home": 1.914,
-        "xg_away": 0.886,
-        "p_home": 0.615,
-        "p_draw": 0.2168,
-        "p_away": 0.1682,
-        "scorelines": [
-          {
-            "score": "1-0",
-            "p": 0.1164
-          },
-          {
-            "score": "2-0",
-            "p": 0.1114
-          },
-          {
-            "score": "1-1",
-            "p": 0.1031
-          },
-          {
-            "score": "2-1",
-            "p": 0.0987
-          },
-          {
-            "score": "3-0",
-            "p": 0.0711
-          },
-          {
-            "score": "3-1",
-            "p": 0.063
-          }
-        ],
-        "p_btts": 0.5009
-      },
-      "value_picks": []
-    },
-    {
       "id": "d66b00c3bac71ea081458cfe0c9213c8",
       "sport_key": "soccer_portugal_primeira_liga",
       "sport_icon": "⚽",
@@ -7998,8 +6601,8 @@
           "bookmaker": "Betfair"
         },
         "Sporting Lisbon": {
-          "price": 1.35,
-          "bookmaker": "Winamax (DE)"
+          "price": 1.37,
+          "bookmaker": "Matchbook"
         },
         "Draw": {
           "price": 5.3,
@@ -8007,6 +6610,14 @@
         }
       },
       "odds_board": [
+        {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Santa Clara": 9.4,
+            "Sporting Lisbon": 1.37,
+            "Draw": 5.3
+          }
+        },
         {
           "bookmaker": "Betfair",
           "prices": {
@@ -8040,30 +6651,22 @@
           }
         },
         {
-          "bookmaker": "Marathon Bet",
+          "bookmaker": "LeoVegas (SE)",
           "prices": {
-            "Santa Clara": 8.8,
-            "Sporting Lisbon": 1.32,
-            "Draw": 4.9
-          }
-        },
-        {
-          "bookmaker": "888sport",
-          "prices": {
-            "Santa Clara": 8.5,
-            "Sporting Lisbon": 1.33,
-            "Draw": 4.8
+            "Santa Clara": 7.5,
+            "Sporting Lisbon": 1.35,
+            "Draw": 5.0
           }
         }
       ],
       "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 2.25,
-        "bookmaker": "Tipico",
-        "confidence": 42,
-        "edge_pct": -5.14,
+        "text": "Over 2.5 goals",
+        "price": 1.67,
+        "bookmaker": "Matchbook",
+        "confidence": 57,
+        "edge_pct": -4.15,
         "type": "totals",
-        "side": "Under",
+        "side": "Over",
         "point": 2.5,
         "official": false,
         "basis": "market"
@@ -8170,15 +6773,15 @@
       "away": "Celtic",
       "best_h2h": {
         "Celtic": {
-          "price": 3.7,
-          "bookmaker": "Betfair"
+          "price": 4.11,
+          "bookmaker": "Pinnacle"
         },
         "Rangers": {
-          "price": 1.92,
-          "bookmaker": "1xBet"
+          "price": 1.88,
+          "bookmaker": "Nordic Bet"
         },
         "Draw": {
-          "price": 4.5,
+          "price": 4.3,
           "bookmaker": "Betfair"
         }
       },
@@ -8186,60 +6789,60 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Celtic": 3.7,
-            "Rangers": 1.85,
-            "Draw": 4.5
+            "Celtic": 4.1,
+            "Rangers": 1.81,
+            "Draw": 4.3
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Celtic": 4.11,
+            "Rangers": 1.83,
+            "Draw": 3.87
           }
         },
         {
           "bookmaker": "Coolbet",
           "prices": {
-            "Celtic": 3.5,
-            "Rangers": 1.9,
-            "Draw": 4.0
+            "Celtic": 3.85,
+            "Rangers": 1.83,
+            "Draw": 3.85
           }
         },
         {
           "bookmaker": "1xBet",
           "prices": {
-            "Celtic": 3.42,
-            "Rangers": 1.92,
-            "Draw": 3.9
+            "Celtic": 3.83,
+            "Rangers": 1.83,
+            "Draw": 3.84
           }
         },
         {
           "bookmaker": "Marathon Bet",
           "prices": {
-            "Celtic": 3.42,
-            "Rangers": 1.9,
-            "Draw": 3.9
+            "Celtic": 3.84,
+            "Rangers": 1.81,
+            "Draw": 3.84
           }
         },
         {
           "bookmaker": "Nordic Bet",
           "prices": {
-            "Celtic": 3.35,
-            "Rangers": 1.92,
-            "Draw": 3.85
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Celtic": 3.35,
-            "Rangers": 1.92,
-            "Draw": 3.85
+            "Celtic": 3.7,
+            "Rangers": 1.88,
+            "Draw": 3.6
           }
         }
       ],
       "recommendation": {
-        "text": "Under 3.5 goals",
-        "price": 1.62,
-        "bookmaker": "LeoVegas (SE)",
-        "confidence": 58,
-        "edge_pct": -6.17,
+        "text": "Over 3.5 goals",
+        "price": 2.35,
+        "bookmaker": "Marathon Bet",
+        "confidence": 40,
+        "edge_pct": -6.6,
         "type": "totals",
-        "side": "Under",
+        "side": "Over",
         "point": 3.5,
         "official": false,
         "basis": "model+market"
@@ -8281,12 +6884,12 @@
       "value_picks": [
         {
           "outcome": "Draw",
-          "best_price": 4.5,
+          "best_price": 4.3,
           "bookmaker": "Betfair",
-          "fair_prob": 0.2387,
-          "implied_prob": 0.2222,
-          "edge_pct": 7.43,
-          "kelly": 0.0212,
+          "fair_prob": 0.2437,
+          "implied_prob": 0.2326,
+          "edge_pct": 4.81,
+          "kelly": 0.0146,
           "confidence": 24
         }
       ]
@@ -8306,7 +6909,7 @@
           "bookmaker": "1xBet"
         },
         "Córdoba": {
-          "price": 1.91,
+          "price": 1.9,
           "bookmaker": "Betfair"
         },
         "Draw": {
@@ -8319,7 +6922,7 @@
           "bookmaker": "Betfair",
           "prices": {
             "Andorra CF": 3.8,
-            "Córdoba": 1.91,
+            "Córdoba": 1.9,
             "Draw": 4.0
           }
         },
@@ -8334,9 +6937,9 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Andorra CF": 3.78,
-            "Córdoba": 1.9,
-            "Draw": 3.86
+            "Andorra CF": 3.84,
+            "Córdoba": 1.88,
+            "Draw": 3.88
           }
         },
         {
@@ -8568,7 +7171,7 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Como": 1.29,
+            "Como": 1.28,
             "Lecce": 11.5,
             "Draw": 6.6
           }
@@ -8576,8 +7179,8 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Como": 1.29,
-            "Lecce": 11.5,
+            "Como": 1.28,
+            "Lecce": 11.0,
             "Draw": 6.6
           }
         },
@@ -8665,74 +7268,74 @@
       "away": "Newcastle United",
       "best_h2h": {
         "Chelsea": {
-          "price": 1.92,
+          "price": 1.85,
           "bookmaker": "1xBet"
         },
         "Newcastle United": {
-          "price": 4.1,
-          "bookmaker": "Tipico"
+          "price": 4.4,
+          "bookmaker": "Betfair"
         },
         "Draw": {
-          "price": 4.1,
-          "bookmaker": "Winamax (DE)"
+          "price": 4.22,
+          "bookmaker": "Pinnacle"
         }
       },
       "odds_board": [
         {
-          "bookmaker": "1xBet",
+          "bookmaker": "Betfair",
           "prices": {
-            "Chelsea": 1.92,
-            "Newcastle United": 4.0,
-            "Draw": 4.07
+            "Chelsea": 1.85,
+            "Newcastle United": 4.4,
+            "Draw": 4.2
           }
         },
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Chelsea": 1.91,
-            "Newcastle United": 4.0,
-            "Draw": 4.1
+            "Chelsea": 1.84,
+            "Newcastle United": 4.3,
+            "Draw": 4.2
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "1xBet",
           "prices": {
-            "Chelsea": 1.91,
-            "Newcastle United": 4.0,
-            "Draw": 4.0
+            "Chelsea": 1.85,
+            "Newcastle United": 4.21,
+            "Draw": 4.21
           }
         },
         {
           "bookmaker": "Unibet (SE)",
           "prices": {
-            "Chelsea": 1.87,
-            "Newcastle United": 4.0,
-            "Draw": 4.0
+            "Chelsea": 1.81,
+            "Newcastle United": 4.25,
+            "Draw": 4.1
           }
         },
         {
           "bookmaker": "Unibet (NL)",
           "prices": {
-            "Chelsea": 1.87,
-            "Newcastle United": 4.0,
-            "Draw": 4.0
+            "Chelsea": 1.81,
+            "Newcastle United": 4.25,
+            "Draw": 4.1
           }
         },
         {
-          "bookmaker": "Marathon Bet",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Chelsea": 1.87,
-            "Newcastle United": 3.9,
-            "Draw": 3.96
+            "Chelsea": 1.79,
+            "Newcastle United": 4.23,
+            "Draw": 4.22
           }
         }
       ],
       "recommendation": {
         "text": "Over 3.0 goals",
-        "price": 1.91,
+        "price": 1.92,
         "bookmaker": "Pinnacle",
-        "confidence": 50,
-        "edge_pct": -4.0,
+        "confidence": 51,
+        "edge_pct": -2.77,
         "type": "totals",
         "side": "Over",
         "point": 3.0,
@@ -8773,7 +7376,18 @@
         ],
         "p_btts": 0.6546
       },
-      "value_picks": []
+      "value_picks": [
+        {
+          "outcome": "Newcastle United",
+          "best_price": 4.4,
+          "bookmaker": "Betfair",
+          "fair_prob": 0.2353,
+          "implied_prob": 0.2273,
+          "edge_pct": 3.52,
+          "kelly": 0.0103,
+          "confidence": 24
+        }
+      ]
     },
     {
       "id": "16d4202a7f755779fa815ff5d73699b1",
@@ -8791,7 +7405,7 @@
         },
         "Lyon": {
           "price": 2.02,
-          "bookmaker": "Betfair"
+          "bookmaker": "Pinnacle"
         },
         "Draw": {
           "price": 3.7,
@@ -8826,9 +7440,9 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Le Mans FC": 3.83,
-            "Lyon": 2.01,
-            "Draw": 3.66
+            "Le Mans FC": 3.82,
+            "Lyon": 2.02,
+            "Draw": 3.64
           }
         },
         {
@@ -8911,8 +7525,8 @@
           "bookmaker": "1xBet"
         },
         "Udinese": {
-          "price": 3.5,
-          "bookmaker": "Betfair"
+          "price": 3.55,
+          "bookmaker": "Matchbook"
         },
         "Draw": {
           "price": 3.9,
@@ -8921,19 +7535,19 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Atalanta BC": 2.14,
-            "Udinese": 3.5,
+            "Atalanta BC": 2.12,
+            "Udinese": 3.55,
             "Draw": 3.9
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
-            "Atalanta BC": 2.14,
+            "Atalanta BC": 2.12,
             "Udinese": 3.5,
-            "Draw": 3.85
+            "Draw": 3.9
           }
         },
         {
@@ -9028,76 +7642,76 @@
       "away": "Aberdeen",
       "best_h2h": {
         "Aberdeen": {
-          "price": 2.8,
-          "bookmaker": "Coolbet"
+          "price": 3.03,
+          "bookmaker": "Pinnacle"
         },
         "St Mirren": {
           "price": 2.4,
           "bookmaker": "Unibet (NL)"
         },
         "Draw": {
-          "price": 3.55,
-          "bookmaker": "LeoVegas (SE)"
+          "price": 3.5,
+          "bookmaker": "Coolbet"
         }
       },
       "odds_board": [
         {
-          "bookmaker": "Coolbet",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Aberdeen": 2.8,
-            "St Mirren": 2.4,
-            "Draw": 3.5
+            "Aberdeen": 3.03,
+            "St Mirren": 2.36,
+            "Draw": 3.42
           }
         },
         {
-          "bookmaker": "Marathon Bet",
+          "bookmaker": "Coolbet",
           "prices": {
-            "Aberdeen": 2.73,
+            "Aberdeen": 2.9,
             "St Mirren": 2.35,
-            "Draw": 3.54
+            "Draw": 3.5
           }
         },
         {
           "bookmaker": "1xBet",
           "prices": {
-            "Aberdeen": 2.73,
-            "St Mirren": 2.35,
-            "Draw": 3.54
+            "Aberdeen": 2.87,
+            "St Mirren": 2.32,
+            "Draw": 3.44
           }
         },
         {
-          "bookmaker": "William Hill",
+          "bookmaker": "Marathon Bet",
           "prices": {
-            "Aberdeen": 2.75,
-            "St Mirren": 2.38,
-            "Draw": 3.4
-          }
-        },
-        {
-          "bookmaker": "888sport",
-          "prices": {
-            "Aberdeen": 2.75,
-            "St Mirren": 2.38,
-            "Draw": 3.4
+            "Aberdeen": 2.86,
+            "St Mirren": 2.3,
+            "Draw": 3.44
           }
         },
         {
           "bookmaker": "Nordic Bet",
           "prices": {
-            "Aberdeen": 2.75,
+            "Aberdeen": 2.85,
             "St Mirren": 2.32,
-            "Draw": 3.45
+            "Draw": 3.4
+          }
+        },
+        {
+          "bookmaker": "Betsson",
+          "prices": {
+            "Aberdeen": 2.85,
+            "St Mirren": 2.32,
+            "Draw": 3.4
           }
         }
       ],
       "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 2.12,
-        "bookmaker": "Unibet (NL)",
-        "confidence": 45,
-        "edge_pct": -5.35,
+        "text": "Over 2.5 goals",
+        "price": 1.72,
+        "bookmaker": "Marathon Bet",
+        "confidence": 55,
+        "edge_pct": -5.04,
         "type": "totals",
-        "side": "Under",
+        "side": "Over",
         "point": 2.5,
         "official": false,
         "basis": "model+market"
@@ -9149,8 +7763,8 @@
       "away": "Getafe",
       "best_h2h": {
         "Getafe": {
-          "price": 29.0,
-          "bookmaker": "Unibet (NL)"
+          "price": 30.0,
+          "bookmaker": "Betsson"
         },
         "Real Madrid": {
           "price": 1.12,
@@ -9165,7 +7779,7 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Getafe": 29.0,
+            "Getafe": 30.0,
             "Real Madrid": 1.11,
             "Draw": 14.5
           }
@@ -9189,9 +7803,9 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Getafe": 26.38,
+            "Getafe": 26.33,
             "Real Madrid": 1.09,
-            "Draw": 13.5
+            "Draw": 13.46
           }
         },
         {
@@ -9415,7 +8029,7 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Académico de Viseu": 2.76,
+            "Académico de Viseu": 2.78,
             "Moreirense FC": 2.62,
             "Draw": 3.25
           }
@@ -9819,20 +8433,20 @@
           }
         },
         {
-          "bookmaker": "Marathon Bet",
+          "bookmaker": "Pinnacle",
           "prices": {
-            "Manchester City": 1.68,
-            "Tottenham Hotspur": 4.7,
-            "Draw": 4.25
+            "Manchester City": 1.69,
+            "Tottenham Hotspur": 4.64,
+            "Draw": 4.38
           }
         }
       ],
       "recommendation": {
         "text": "Over 3.0 goals",
-        "price": 1.92,
+        "price": 1.94,
         "bookmaker": "Pinnacle",
         "confidence": 51,
-        "edge_pct": -2.52,
+        "edge_pct": -2.01,
         "type": "totals",
         "side": "Over",
         "point": 3.0,
@@ -10011,7 +8625,7 @@
           "bookmaker": "Unibet (SE)"
         },
         "Málaga": {
-          "price": 2.66,
+          "price": 2.64,
           "bookmaker": "Betfair"
         },
         "Draw": {
@@ -10024,7 +8638,7 @@
           "bookmaker": "Betfair",
           "prices": {
             "Elche CF": 2.76,
-            "Málaga": 2.66,
+            "Málaga": 2.64,
             "Draw": 3.65
           }
         },
@@ -10032,7 +8646,7 @@
           "bookmaker": "Matchbook",
           "prices": {
             "Elche CF": 2.76,
-            "Málaga": 2.66,
+            "Málaga": 2.64,
             "Draw": 3.65
           }
         },
@@ -10063,8 +8677,8 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Elche CF": 2.67,
-            "Málaga": 2.62,
+            "Elche CF": 2.68,
+            "Málaga": 2.61,
             "Draw": 3.65
           }
         }
@@ -10128,8 +8742,8 @@
       "away": "Tenerife",
       "best_h2h": {
         "Las Palmas": {
-          "price": 2.28,
-          "bookmaker": "Betfair"
+          "price": 2.21,
+          "bookmaker": "1xBet"
         },
         "Tenerife": {
           "price": 3.55,
@@ -10152,16 +8766,16 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Las Palmas": 2.23,
-            "Tenerife": 3.41,
-            "Draw": 3.27
+            "Las Palmas": 2.18,
+            "Tenerife": 3.53,
+            "Draw": 3.28
           }
         },
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Las Palmas": 2.28,
-            "Tenerife": 3.2,
+            "Las Palmas": 2.2,
+            "Tenerife": 3.3,
             "Draw": 3.35
           }
         },
@@ -10312,25 +8926,25 @@
           "bookmaker": "Unibet (NL)"
         },
         "Draw": {
-          "price": 4.54,
-          "bookmaker": "Pinnacle"
+          "price": 4.7,
+          "bookmaker": "Betfair"
         }
       },
       "odds_board": [
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Athletic Bilbao": 1.76,
-            "Real Racing Club de Santander": 4.5,
-            "Draw": 4.5
+            "Athletic Bilbao": 1.73,
+            "Real Racing Club de Santander": 4.6,
+            "Draw": 4.7
           }
         },
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Athletic Bilbao": 1.76,
-            "Real Racing Club de Santander": 4.5,
-            "Draw": 4.5
+            "Athletic Bilbao": 1.73,
+            "Real Racing Club de Santander": 4.6,
+            "Draw": 4.7
           }
         },
         {
@@ -10360,8 +8974,8 @@
         {
           "bookmaker": "Coolbet",
           "prices": {
-            "Athletic Bilbao": 1.72,
-            "Real Racing Club de Santander": 4.5,
+            "Athletic Bilbao": 1.73,
+            "Real Racing Club de Santander": 4.4,
             "Draw": 4.4
           }
         }
@@ -10412,7 +9026,18 @@
         ],
         "p_btts": 0.6465
       },
-      "value_picks": []
+      "value_picks": [
+        {
+          "outcome": "Draw",
+          "best_price": 4.7,
+          "bookmaker": "Betfair",
+          "fair_prob": 0.2226,
+          "implied_prob": 0.2128,
+          "edge_pct": 4.62,
+          "kelly": 0.0125,
+          "confidence": 22
+        }
+      ]
     },
     {
       "id": "38cfbed2cdabbe641819359c89c516a3",
@@ -10433,7 +9058,7 @@
           "bookmaker": "Betfair"
         },
         "Draw": {
-          "price": 4.67,
+          "price": 4.65,
           "bookmaker": "Pinnacle"
         }
       },
@@ -10463,19 +9088,19 @@
           }
         },
         {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Paris Saint Germain": 1.62,
+            "RC Lens": 4.95,
+            "Draw": 4.65
+          }
+        },
+        {
           "bookmaker": "BetOnline.ag",
           "prices": {
             "Paris Saint Germain": 1.65,
             "RC Lens": 4.76,
             "Draw": 4.58
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Paris Saint Germain": 1.61,
-            "RC Lens": 4.98,
-            "Draw": 4.67
           }
         },
         {
@@ -10755,8 +9380,8 @@
       "away": "Deportivo La Coruña",
       "best_h2h": {
         "Celta Vigo": {
-          "price": 2.0,
-          "bookmaker": "Pinnacle"
+          "price": 1.96,
+          "bookmaker": "Betfair"
         },
         "Deportivo La Coruña": {
           "price": 4.5,
@@ -10769,19 +9394,19 @@
       },
       "odds_board": [
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
-            "Celta Vigo": 2.0,
-            "Deportivo La Coruña": 4.4,
-            "Draw": 3.55
+            "Celta Vigo": 1.96,
+            "Deportivo La Coruña": 4.5,
+            "Draw": 3.6
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
-            "Celta Vigo": 1.99,
-            "Deportivo La Coruña": 4.4,
-            "Draw": 3.55
+            "Celta Vigo": 1.96,
+            "Deportivo La Coruña": 4.5,
+            "Draw": 3.6
           }
         },
         {
@@ -10819,10 +9444,10 @@
       ],
       "recommendation": {
         "text": "Over 2.5 goals",
-        "price": 2.15,
+        "price": 2.13,
         "bookmaker": "Pinnacle",
         "confidence": 47,
-        "edge_pct": 0.01,
+        "edge_pct": -0.42,
         "type": "totals",
         "side": "Over",
         "point": 2.5,
@@ -10830,18 +9455,7 @@
         "basis": "market"
       },
       "model": null,
-      "value_picks": [
-        {
-          "outcome": "Deportivo La Coruña",
-          "best_price": 4.5,
-          "bookmaker": "Unibet (NL)",
-          "fair_prob": 0.2338,
-          "implied_prob": 0.2222,
-          "edge_pct": 5.2,
-          "kelly": 0.0149,
-          "confidence": 23
-        }
-      ]
+      "value_picks": []
     },
     {
       "id": "848908992ab1814b4f18ee9c32d9d3e0",
@@ -11075,7 +9689,7 @@
       "best_h2h": {
         "Alavés": {
           "price": 5.0,
-          "bookmaker": "Coolbet"
+          "bookmaker": "Betfair"
         },
         "Real Betis": {
           "price": 1.75,
@@ -11090,16 +9704,16 @@
         {
           "bookmaker": "Matchbook",
           "prices": {
-            "Alavés": 4.9,
-            "Real Betis": 1.74,
+            "Alavés": 5.0,
+            "Real Betis": 1.73,
             "Draw": 4.3
           }
         },
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Alavés": 4.9,
-            "Real Betis": 1.73,
+            "Alavés": 5.0,
+            "Real Betis": 1.72,
             "Draw": 4.3
           }
         },
@@ -11120,19 +9734,19 @@
           }
         },
         {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Alavés": 5.0,
-            "Real Betis": 1.7,
-            "Draw": 4.2
-          }
-        },
-        {
           "bookmaker": "Unibet (NL)",
           "prices": {
             "Alavés": 4.9,
             "Real Betis": 1.73,
             "Draw": 4.0
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Alavés": 4.75,
+            "Real Betis": 1.7,
+            "Draw": 4.27
           }
         }
       ],
@@ -11283,19 +9897,35 @@
       "away": "CS Maritimo",
       "best_h2h": {
         "CS Maritimo": {
-          "price": 3.6,
-          "bookmaker": "Tipico"
+          "price": 3.5,
+          "bookmaker": "GTbets"
         },
         "Estoril": {
-          "price": 2.08,
-          "bookmaker": "Nordic Bet"
+          "price": 2.24,
+          "bookmaker": "Pinnacle"
         },
         "Draw": {
-          "price": 3.5,
-          "bookmaker": "Tipico"
+          "price": 3.6,
+          "bookmaker": "Pinnacle"
         }
       },
       "odds_board": [
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "CS Maritimo": 3.1,
+            "Estoril": 2.24,
+            "Draw": 3.6
+          }
+        },
+        {
+          "bookmaker": "Coolbet",
+          "prices": {
+            "CS Maritimo": 3.25,
+            "Estoril": 2.15,
+            "Draw": 3.5
+          }
+        },
         {
           "bookmaker": "GTbets",
           "prices": {
@@ -11307,52 +9937,36 @@
         {
           "bookmaker": "Tipico",
           "prices": {
-            "CS Maritimo": 3.6,
-            "Estoril": 1.97,
-            "Draw": 3.5
+            "CS Maritimo": 3.2,
+            "Estoril": 2.15,
+            "Draw": 3.4
           }
         },
         {
           "bookmaker": "Marathon Bet",
           "prices": {
-            "CS Maritimo": 3.42,
-            "Estoril": 2.05,
+            "CS Maritimo": 3.16,
+            "Estoril": 2.15,
             "Draw": 3.4
-          }
-        },
-        {
-          "bookmaker": "Nordic Bet",
-          "prices": {
-            "CS Maritimo": 3.55,
-            "Estoril": 2.08,
-            "Draw": 3.2
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "CS Maritimo": 3.55,
-            "Estoril": 2.08,
-            "Draw": 3.2
           }
         },
         {
           "bookmaker": "William Hill",
           "prices": {
-            "CS Maritimo": 3.4,
-            "Estoril": 2.05,
-            "Draw": 3.25
+            "CS Maritimo": 3.2,
+            "Estoril": 2.15,
+            "Draw": 3.3
           }
         }
       ],
       "recommendation": {
-        "text": "Over 2.5 goals",
+        "text": "Under 2.5 goals",
         "price": 1.93,
-        "bookmaker": "Unibet (SE)",
+        "bookmaker": "Pinnacle",
         "confidence": 50,
-        "edge_pct": -4.26,
+        "edge_pct": -3.0,
         "type": "totals",
-        "side": "Over",
+        "side": "Under",
         "point": 2.5,
         "official": false,
         "basis": "model+market"
@@ -11724,7 +10338,7 @@
         "price": 1.83,
         "bookmaker": "1xBet",
         "confidence": 57,
-        "edge_pct": 4.36,
+        "edge_pct": 4.38,
         "type": "h2h",
         "outcome": "AC Milan",
         "official": true,
@@ -12041,7 +10655,7 @@
           }
         },
         {
-          "bookmaker": "Betfair",
+          "bookmaker": "Matchbook",
           "prices": {
             "Bologna": 2.78,
             "Frosinone": 2.42,
@@ -12049,11 +10663,11 @@
           }
         },
         {
-          "bookmaker": "Matchbook",
+          "bookmaker": "Betfair",
           "prices": {
             "Bologna": 2.78,
             "Frosinone": 2.42,
-            "Draw": 3.95
+            "Draw": 3.9
           }
         },
         {
@@ -12269,8 +10883,8 @@
           "bookmaker": "1xBet"
         },
         "Draw": {
-          "price": 3.95,
-          "bookmaker": "Betfair"
+          "price": 3.9,
+          "bookmaker": "Matchbook"
         }
       },
       "odds_board": [
@@ -12283,11 +10897,19 @@
           }
         },
         {
+          "bookmaker": "Matchbook",
+          "prices": {
+            "Inter Milan": 2.48,
+            "Lazio": 2.8,
+            "Draw": 3.9
+          }
+        },
+        {
           "bookmaker": "Betfair",
           "prices": {
             "Inter Milan": 2.5,
-            "Lazio": 2.74,
-            "Draw": 3.95
+            "Lazio": 2.8,
+            "Draw": 3.85
           }
         },
         {
@@ -12307,30 +10929,22 @@
           }
         },
         {
-          "bookmaker": "Unibet (NL)",
-          "prices": {
-            "Inter Milan": 2.4,
-            "Lazio": 2.8,
-            "Draw": 3.65
-          }
-        },
-        {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Inter Milan": 2.37,
-            "Lazio": 2.73,
-            "Draw": 3.85
+            "Inter Milan": 2.38,
+            "Lazio": 2.74,
+            "Draw": 3.81
           }
         }
       ],
       "recommendation": {
-        "text": "Over 3.0 goals",
-        "price": 1.85,
+        "text": "Under 3.0 goals",
+        "price": 1.93,
         "bookmaker": "Pinnacle",
-        "confidence": 52,
-        "edge_pct": -4.13,
+        "confidence": 50,
+        "edge_pct": -4.26,
         "type": "totals",
-        "side": "Over",
+        "side": "Under",
         "point": 3.0,
         "official": false,
         "basis": "market"
@@ -12349,8 +10963,8 @@
       "away": "Udinese",
       "best_h2h": {
         "Sassuolo": {
-          "price": 2.33,
-          "bookmaker": "1xBet"
+          "price": 2.34,
+          "bookmaker": "Betfair"
         },
         "Udinese": {
           "price": 3.25,
@@ -12368,6 +10982,14 @@
             "Sassuolo": 2.33,
             "Udinese": 3.25,
             "Draw": 3.58
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Sassuolo": 2.34,
+            "Udinese": 3.15,
+            "Draw": 3.5
           }
         },
         {
@@ -12400,14 +11022,6 @@
             "Sassuolo": 2.29,
             "Udinese": 3.11,
             "Draw": 3.47
-          }
-        },
-        {
-          "bookmaker": "Betfair",
-          "prices": {
-            "Sassuolo": 2.28,
-            "Udinese": 3.1,
-            "Draw": 3.4
           }
         }
       ],
@@ -12478,7 +11092,7 @@
           "bookmaker": "1xBet"
         },
         "Draw": {
-          "price": 5.2,
+          "price": 5.0,
           "bookmaker": "Tipico"
         }
       },
@@ -12489,6 +11103,14 @@
             "Cagliari": 8.35,
             "Napoli": 1.44,
             "Draw": 4.95
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Cagliari": 8.2,
+            "Napoli": 1.42,
+            "Draw": 5.0
           }
         },
         {
@@ -12521,14 +11143,6 @@
             "Cagliari": 7.57,
             "Napoli": 1.4,
             "Draw": 4.88
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Cagliari": 8.0,
-            "Napoli": 1.38,
-            "Draw": 4.9
           }
         }
       ],
@@ -12869,7 +11483,7 @@
           "prices": {
             "Elche CF": 2.5,
             "Getafe": 3.2,
-            "Draw": 3.15
+            "Draw": 3.2
           }
         },
         {
@@ -13271,9 +11885,9 @@
           }
         },
         {
-          "bookmaker": "Pinnacle",
+          "bookmaker": "Coolbet",
           "prices": {
-            "Elversberg": 4.35,
+            "Elversberg": 4.4,
             "TSG Hoffenheim": 1.64,
             "Draw": 4.75
           }
@@ -13330,10 +11944,10 @@
           "outcome": "Elversberg",
           "best_price": 4.71,
           "bookmaker": "1xBet",
-          "fair_prob": 0.2191,
+          "fair_prob": 0.2192,
           "implied_prob": 0.2123,
-          "edge_pct": 3.19,
-          "kelly": 0.0086,
+          "edge_pct": 3.22,
+          "kelly": 0.0087,
           "confidence": 22
         }
       ]
@@ -13720,7 +12334,18 @@
         ],
         "p_btts": 0.7007
       },
-      "value_picks": []
+      "value_picks": [
+        {
+          "outcome": "Augsburg",
+          "best_price": 3.75,
+          "bookmaker": "Unibet (SE)",
+          "fair_prob": 0.2751,
+          "implied_prob": 0.2667,
+          "edge_pct": 3.15,
+          "kelly": 0.0115,
+          "confidence": 28
+        }
+      ]
     },
     {
       "id": "601eb778e220171b22b489c390a13c09",
@@ -14073,9 +12698,9 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "FC Utrecht": 2.35,
-            "FC Zwolle": 2.92,
-            "Draw": 3.57
+            "FC Utrecht": 2.36,
+            "FC Zwolle": 2.93,
+            "Draw": 3.55
           }
         },
         {
@@ -14104,13 +12729,13 @@
         }
       ],
       "recommendation": {
-        "text": "Under 2.75 goals",
-        "price": 1.97,
+        "text": "Over 2.75 goals",
+        "price": 1.89,
         "bookmaker": "Pinnacle",
-        "confidence": 49,
-        "edge_pct": -4.07,
+        "confidence": 51,
+        "edge_pct": -4.27,
         "type": "totals",
-        "side": "Under",
+        "side": "Over",
         "point": 2.75,
         "official": false,
         "basis": "model+market"
@@ -14512,7 +13137,7 @@
         },
         "Draw": {
           "price": 4.7,
-          "bookmaker": "Pinnacle"
+          "bookmaker": "Unibet (NL)"
         }
       },
       "odds_board": [
@@ -14535,9 +13160,9 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "NEC Nijmegen": 1.61,
-            "SC Cambuur": 4.57,
-            "Draw": 4.7
+            "NEC Nijmegen": 1.62,
+            "SC Cambuur": 4.51,
+            "Draw": 4.68
           }
         },
         {
@@ -14616,10 +13241,10 @@
           "outcome": "SC Cambuur",
           "best_price": 5.0,
           "bookmaker": "William Hill",
-          "fair_prob": 0.2078,
+          "fair_prob": 0.2082,
           "implied_prob": 0.2,
-          "edge_pct": 3.92,
-          "kelly": 0.0098,
+          "edge_pct": 4.12,
+          "kelly": 0.0103,
           "confidence": 21
         }
       ]
@@ -14881,7 +13506,7 @@
           "bookmaker": "Unibet (NL)"
         },
         "PSV Eindhoven": {
-          "price": 2.48,
+          "price": 2.38,
           "bookmaker": "1xBet"
         },
         "Draw": {
@@ -14901,17 +13526,17 @@
         {
           "bookmaker": "1xBet",
           "prices": {
-            "Feyenoord": 2.62,
-            "PSV Eindhoven": 2.48,
-            "Draw": 3.9
+            "Feyenoord": 2.71,
+            "PSV Eindhoven": 2.38,
+            "Draw": 3.94
           }
         },
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Feyenoord": 2.64,
-            "PSV Eindhoven": 2.39,
-            "Draw": 4.0
+            "Feyenoord": 2.65,
+            "PSV Eindhoven": 2.37,
+            "Draw": 4.02
           }
         },
         {
@@ -14923,28 +13548,28 @@
           }
         },
         {
-          "bookmaker": "Tipico",
-          "prices": {
-            "Feyenoord": 2.65,
-            "PSV Eindhoven": 2.3,
-            "Draw": 3.9
-          }
-        },
-        {
           "bookmaker": "Betsson",
           "prices": {
             "Feyenoord": 2.63,
             "PSV Eindhoven": 2.34,
             "Draw": 3.81
           }
+        },
+        {
+          "bookmaker": "William Hill",
+          "prices": {
+            "Feyenoord": 2.5,
+            "PSV Eindhoven": 2.38,
+            "Draw": 4.0
+          }
         }
       ],
       "recommendation": {
         "text": "Over 3.5 goals",
-        "price": 1.94,
+        "price": 1.89,
         "bookmaker": "1xBet",
         "confidence": 51,
-        "edge_pct": -2.01,
+        "edge_pct": -3.54,
         "type": "totals",
         "side": "Over",
         "point": 3.5,
@@ -15838,8 +14463,8 @@
           "bookmaker": "Betfair"
         },
         "Sevilla": {
-          "price": 2.02,
-          "bookmaker": "Unibet (SE)"
+          "price": 1.99,
+          "bookmaker": "1xBet"
         },
         "Draw": {
           "price": 3.69,
@@ -15866,17 +14491,17 @@
         {
           "bookmaker": "Unibet (SE)",
           "prices": {
-            "Celta Vigo": 4.0,
-            "Sevilla": 2.02,
-            "Draw": 3.45
+            "Celta Vigo": 4.25,
+            "Sevilla": 1.95,
+            "Draw": 3.5
           }
         },
         {
           "bookmaker": "Unibet (NL)",
           "prices": {
-            "Celta Vigo": 4.0,
-            "Sevilla": 2.02,
-            "Draw": 3.45
+            "Celta Vigo": 4.25,
+            "Sevilla": 1.95,
+            "Draw": 3.5
           }
         },
         {
@@ -15898,10 +14523,10 @@
       ],
       "recommendation": {
         "text": "Over 2.5 goals",
-        "price": 2.14,
-        "bookmaker": "Unibet (SE)",
-        "confidence": 46,
-        "edge_pct": -1.07,
+        "price": 2.11,
+        "bookmaker": "1xBet",
+        "confidence": 47,
+        "edge_pct": -1.71,
         "type": "totals",
         "side": "Over",
         "point": 2.5,
@@ -16162,7 +14787,18 @@
         ],
         "p_btts": 0.5427
       },
-      "value_picks": []
+      "value_picks": [
+        {
+          "outcome": "1. FC Köln",
+          "best_price": 3.6,
+          "bookmaker": "Unibet (NL)",
+          "fair_prob": 0.2877,
+          "implied_prob": 0.2778,
+          "edge_pct": 3.57,
+          "kelly": 0.0137,
+          "confidence": 29
+        }
+      ]
     },
     {
       "id": "7258cbba56cd8be54202b889857fb2fd",
@@ -16319,8 +14955,8 @@
         {
           "bookmaker": "Coolbet",
           "prices": {
-            "FSV Mainz 05": 2.55,
-            "TSG Hoffenheim": 2.5,
+            "FSV Mainz 05": 2.6,
+            "TSG Hoffenheim": 2.45,
             "Draw": 3.85
           }
         }
@@ -16761,8 +15397,8 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "SC Paderborn": 2.76,
-            "Union Berlin": 2.42,
+            "SC Paderborn": 2.75,
+            "Union Berlin": 2.43,
             "Draw": 3.69
           }
         },
@@ -17318,8 +15954,8 @@
       "away": "Lille",
       "best_h2h": {
         "Lille": {
-          "price": 3.16,
-          "bookmaker": "1xBet"
+          "price": 3.25,
+          "bookmaker": "Unibet (SE)"
         },
         "Marseille": {
           "price": 2.4,
@@ -17342,8 +15978,8 @@
         {
           "bookmaker": "Unibet (SE)",
           "prices": {
-            "Lille": 3.15,
-            "Marseille": 2.35,
+            "Lille": 3.25,
+            "Marseille": 2.33,
             "Draw": 3.55
           }
         },
@@ -17372,11 +16008,11 @@
           }
         },
         {
-          "bookmaker": "Unibet (NL)",
+          "bookmaker": "Tipico",
           "prices": {
-            "Lille": 3.0,
-            "Marseille": 2.28,
-            "Draw": 3.35
+            "Lille": 3.1,
+            "Marseille": 2.2,
+            "Draw": 3.4
           }
         }
       ],
@@ -17923,15 +16559,15 @@
       "away": "Anderlecht",
       "best_h2h": {
         "Anderlecht": {
-          "price": 1.54,
-          "bookmaker": "1xBet"
+          "price": 1.53,
+          "bookmaker": "Unibet (SE)"
         },
         "Lommel SK": {
-          "price": 5.7,
+          "price": 6.2,
           "bookmaker": "Tipico"
         },
         "Draw": {
-          "price": 4.62,
+          "price": 4.78,
           "bookmaker": "1xBet"
         }
       },
@@ -17939,25 +16575,41 @@
         {
           "bookmaker": "1xBet",
           "prices": {
-            "Anderlecht": 1.54,
-            "Lommel SK": 5.49,
-            "Draw": 4.62
+            "Anderlecht": 1.5,
+            "Lommel SK": 5.85,
+            "Draw": 4.78
           }
         },
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Anderlecht": 1.53,
-            "Lommel SK": 5.46,
-            "Draw": 4.6
+            "Anderlecht": 1.48,
+            "Lommel SK": 5.95,
+            "Draw": 4.77
+          }
+        },
+        {
+          "bookmaker": "Nordic Bet",
+          "prices": {
+            "Anderlecht": 1.48,
+            "Lommel SK": 5.85,
+            "Draw": 4.55
+          }
+        },
+        {
+          "bookmaker": "Betsson",
+          "prices": {
+            "Anderlecht": 1.48,
+            "Lommel SK": 5.85,
+            "Draw": 4.55
           }
         },
         {
           "bookmaker": "Tipico",
           "prices": {
-            "Anderlecht": 1.5,
-            "Lommel SK": 5.7,
-            "Draw": 4.4
+            "Anderlecht": 1.45,
+            "Lommel SK": 6.2,
+            "Draw": 4.6
           }
         },
         {
@@ -17967,32 +16619,16 @@
             "Lommel SK": 5.3,
             "Draw": 4.35
           }
-        },
-        {
-          "bookmaker": "Nordic Bet",
-          "prices": {
-            "Anderlecht": 1.5,
-            "Lommel SK": 5.35,
-            "Draw": 4.55
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Anderlecht": 1.5,
-            "Lommel SK": 5.35,
-            "Draw": 4.55
-          }
         }
       ],
       "recommendation": {
-        "text": "Over 3.25 goals",
-        "price": 2.01,
+        "text": "Under 3.25 goals",
+        "price": 1.85,
         "bookmaker": "Pinnacle",
-        "confidence": 48,
-        "edge_pct": -4.21,
+        "confidence": 52,
+        "edge_pct": -4.13,
         "type": "totals",
-        "side": "Over",
+        "side": "Under",
         "point": 3.25,
         "official": false,
         "basis": "market"
@@ -18115,7 +16751,7 @@
         },
         "Paris Saint Germain": {
           "price": 1.2,
-          "bookmaker": "1xBet"
+          "bookmaker": "Winamax (DE)"
         },
         "Draw": {
           "price": 8.55,
@@ -18159,8 +16795,8 @@
           "bookmaker": "Winamax (DE)",
           "prices": {
             "Angers": 10.5,
-            "Paris Saint Germain": 1.19,
-            "Draw": 7.75
+            "Paris Saint Germain": 1.2,
+            "Draw": 7.5
           }
         },
         {
@@ -19819,8 +18455,8 @@
           "bookmaker": "1xBet"
         },
         "Standard Liege": {
-          "price": 4.6,
-          "bookmaker": "Unibet (SE)"
+          "price": 4.85,
+          "bookmaker": "Nordic Bet"
         },
         "Draw": {
           "price": 4.5,
@@ -19839,33 +18475,33 @@
         {
           "bookmaker": "Pinnacle",
           "prices": {
-            "Sint Truiden": 1.65,
-            "Standard Liege": 4.52,
-            "Draw": 4.42
-          }
-        },
-        {
-          "bookmaker": "Tipico",
-          "prices": {
-            "Sint Truiden": 1.6,
-            "Standard Liege": 4.5,
-            "Draw": 4.5
+            "Sint Truiden": 1.62,
+            "Standard Liege": 4.7,
+            "Draw": 4.48
           }
         },
         {
           "bookmaker": "Nordic Bet",
           "prices": {
-            "Sint Truiden": 1.62,
-            "Standard Liege": 4.6,
-            "Draw": 4.25
+            "Sint Truiden": 1.6,
+            "Standard Liege": 4.85,
+            "Draw": 4.3
           }
         },
         {
           "bookmaker": "Betsson",
           "prices": {
-            "Sint Truiden": 1.62,
-            "Standard Liege": 4.6,
-            "Draw": 4.25
+            "Sint Truiden": 1.6,
+            "Standard Liege": 4.85,
+            "Draw": 4.3
+          }
+        },
+        {
+          "bookmaker": "Tipico",
+          "prices": {
+            "Sint Truiden": 1.57,
+            "Standard Liege": 4.7,
+            "Draw": 4.5
           }
         },
         {
@@ -21158,6 +19794,14 @@
           }
         },
         {
+          "bookmaker": "Tipico",
+          "prices": {
+            "Leuven": 3.6,
+            "SV Zulte-Waregem": 1.9,
+            "Draw": 3.8
+          }
+        },
+        {
           "bookmaker": "Nordic Bet",
           "prices": {
             "Leuven": 3.4,
@@ -21171,14 +19815,6 @@
             "Leuven": 3.4,
             "SV Zulte-Waregem": 1.95,
             "Draw": 3.8
-          }
-        },
-        {
-          "bookmaker": "Tipico",
-          "prices": {
-            "Leuven": 3.6,
-            "SV Zulte-Waregem": 1.97,
-            "Draw": 3.5
           }
         },
         {
@@ -21236,18 +19872,7 @@
         ],
         "p_btts": 0.5152
       },
-      "value_picks": [
-        {
-          "outcome": "Leuven",
-          "best_price": 3.6,
-          "bookmaker": "Tipico",
-          "fair_prob": 0.2891,
-          "implied_prob": 0.2778,
-          "edge_pct": 4.06,
-          "kelly": 0.0156,
-          "confidence": 29
-        }
-      ]
+      "value_picks": []
     },
     {
       "id": "f69bcbb10d453d6a3c5305de798748d5",
@@ -21405,7 +20030,7 @@
         {
           "bookmaker": "Betfair",
           "prices": {
-            "Atlético Madrid": 1.87,
+            "Atlético Madrid": 1.9,
             "Bodø/Glimt": 3.85,
             "Draw": 4.3
           }
@@ -22752,9 +21377,9 @@
         {
           "bookmaker": "Nordic Bet",
           "prices": {
-            "Bayern Munich": 2.08,
-            "Manchester United": 3.2,
-            "Draw": 4.05
+            "Bayern Munich": 2.05,
+            "Manchester United": 3.3,
+            "Draw": 4.0
           }
         },
         {
@@ -22929,8 +21554,8 @@
           "bookmaker": "Nordic Bet",
           "prices": {
             "Arsenal": 1.85,
-            "Real Betis": 4.25,
-            "Draw": 3.75
+            "Real Betis": 4.2,
+            "Draw": 3.8
           }
         },
         {
@@ -24121,6 +22746,94 @@
       "value_picks": []
     },
     {
+      "id": "65dda74e82c659fb02dbfa73615a0984",
+      "sport_key": "soccer_uefa_europa_league",
+      "sport_icon": "⚽",
+      "league": "Europa League",
+      "league_short": "UEL",
+      "kickoff": "2027-01-21T20:00:00Z",
+      "home": "Crystal Palace",
+      "away": "Sparta Prague",
+      "best_h2h": {
+        "Crystal Palace": {
+          "price": 1.65,
+          "bookmaker": "1xBet"
+        },
+        "Sparta Prague": {
+          "price": 5.5,
+          "bookmaker": "Nordic Bet"
+        },
+        "Draw": {
+          "price": 4.46,
+          "bookmaker": "1xBet"
+        }
+      },
+      "odds_board": [
+        {
+          "bookmaker": "1xBet",
+          "prices": {
+            "Crystal Palace": 1.65,
+            "Sparta Prague": 5.22,
+            "Draw": 4.46
+          }
+        },
+        {
+          "bookmaker": "Nordic Bet",
+          "prices": {
+            "Crystal Palace": 1.58,
+            "Sparta Prague": 5.5,
+            "Draw": 4.4
+          }
+        },
+        {
+          "bookmaker": "Marathon Bet",
+          "prices": {
+            "Crystal Palace": 1.62,
+            "Sparta Prague": 5.1,
+            "Draw": 4.35
+          }
+        },
+        {
+          "bookmaker": "Betsson",
+          "prices": {
+            "Crystal Palace": 1.58,
+            "Sparta Prague": 5.4,
+            "Draw": 4.35
+          }
+        },
+        {
+          "bookmaker": "Pinnacle",
+          "prices": {
+            "Crystal Palace": 1.58,
+            "Sparta Prague": 5.16,
+            "Draw": 4.45
+          }
+        },
+        {
+          "bookmaker": "Betfair",
+          "prices": {
+            "Crystal Palace": 1.59,
+            "Sparta Prague": 5.0,
+            "Draw": 4.4
+          }
+        }
+      ],
+      "recommendation": {
+        "text": "Over 2.5 goals",
+        "price": 1.69,
+        "bookmaker": "1xBet",
+        "confidence": 58,
+        "edge_pct": -1.87,
+        "type": "totals",
+        "side": "Over",
+        "point": 2.5,
+        "official": false,
+        "basis": "market"
+      },
+      "model": null,
+      "value_picks": []
+    },
+    {
       "id": "a0ba67ec56903947177da85bfe205c95",
       "sport_key": "soccer_uefa_europa_league",
       "sport_icon": "⚽",
@@ -24188,8 +22901,8 @@
           "bookmaker": "Pinnacle",
           "prices": {
             "Bayer Leverkusen": 1.25,
-            "Salzburg": 9.36,
-            "Draw": 6.68
+            "Salzburg": 9.39,
+            "Draw": 6.66
           }
         }
       ],
@@ -24396,94 +23109,6 @@
       "value_picks": []
     },
     {
-      "id": "65dda74e82c659fb02dbfa73615a0984",
-      "sport_key": "soccer_uefa_europa_league",
-      "sport_icon": "⚽",
-      "league": "Europa League",
-      "league_short": "UEL",
-      "kickoff": "2027-01-21T20:00:00Z",
-      "home": "Crystal Palace",
-      "away": "Sparta Prague",
-      "best_h2h": {
-        "Crystal Palace": {
-          "price": 1.65,
-          "bookmaker": "1xBet"
-        },
-        "Sparta Prague": {
-          "price": 5.5,
-          "bookmaker": "Nordic Bet"
-        },
-        "Draw": {
-          "price": 4.52,
-          "bookmaker": "Pinnacle"
-        }
-      },
-      "odds_board": [
-        {
-          "bookmaker": "1xBet",
-          "prices": {
-            "Crystal Palace": 1.65,
-            "Sparta Prague": 5.22,
-            "Draw": 4.46
-          }
-        },
-        {
-          "bookmaker": "Nordic Bet",
-          "prices": {
-            "Crystal Palace": 1.6,
-            "Sparta Prague": 5.5,
-            "Draw": 4.25
-          }
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "prices": {
-            "Crystal Palace": 1.62,
-            "Sparta Prague": 5.1,
-            "Draw": 4.35
-          }
-        },
-        {
-          "bookmaker": "Pinnacle",
-          "prices": {
-            "Crystal Palace": 1.55,
-            "Sparta Prague": 5.34,
-            "Draw": 4.52
-          }
-        },
-        {
-          "bookmaker": "Betsson",
-          "prices": {
-            "Crystal Palace": 1.58,
-            "Sparta Prague": 5.45,
-            "Draw": 4.2
-          }
-        },
-        {
-          "bookmaker": "Coolbet",
-          "prices": {
-            "Crystal Palace": 1.57,
-            "Sparta Prague": 5.25,
-            "Draw": 4.3
-          }
-        }
-      ],
-      "recommendation": {
-        "text": "Under 2.5 goals",
-        "price": 2.35,
-        "bookmaker": "Betsson",
-        "confidence": 42,
-        "edge_pct": -1.7,
-        "type": "totals",
-        "side": "Under",
-        "point": 2.5,
-        "official": false,
-        "basis": "market"
-      },
-      "model": null,
-      "value_picks": []
-    },
-    {
       "id": "5fc987f15852f124cadd6fbbbdf47d06",
       "sport_key": "soccer_uefa_europa_league",
       "sport_icon": "⚽",
@@ -24494,15 +23119,15 @@
       "away": "Marseille",
       "best_h2h": {
         "Celtic": {
-          "price": 2.33,
-          "bookmaker": "1xBet"
+          "price": 2.36,
+          "bookmaker": "Betfair"
         },
         "Marseille": {
           "price": 3.06,
           "bookmaker": "1xBet"
         },
         "Draw": {
-          "price": 3.9,
+          "price": 3.85,
           "bookmaker": "Betfair"
         }
       },
@@ -24518,8 +23143,8 @@
         {
           "bookmaker": "Nordic Bet",
           "prices": {
-            "Celtic": 2.3,
-            "Marseille": 3.0,
+            "Celtic": 2.35,
+            "Marseille": 2.9,
             "Draw": 3.7
           }
         },
@@ -24540,19 +23165,19 @@
           }
         },
         {
-          "bookmaker": "Betsson",
+          "bookmaker": "Betfair",
           "prices": {
-            "Celtic": 2.28,
-            "Marseille": 2.95,
-            "Draw": 3.65
+            "Celtic": 2.36,
+            "Marseille": 2.72,
+            "Draw": 3.85
           }
         },
         {
-          "bookmaker": "Coolbet",
+          "bookmaker": "Betsson",
           "prices": {
-            "Celtic": 2.25,
-            "Marseille": 2.9,
-            "Draw": 3.75
+            "Celtic": 2.32,
+            "Marseille": 2.88,
+            "Draw": 3.65
           }
         }
       ],
