@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T13:53:22.043932+00:00",
+  "updated_at": "2027-01-01T22:21:58.668306+00:00",
   "tips": {
     "mock_0|Home total over 1.5": {
       "key": "mock_0|Home total over 1.5",
@@ -45252,10 +45252,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-25T21:24:11.548401+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "lost",
+      "profit": -1.0,
+      "settled_at": "2027-01-01T22:21:58.629671+00:00",
+      "score": "7-1",
+      "close_odds": 1.67,
+      "clv_pct": 9.58
     },
     "4ab02caf3f250a3f93f2bef187c94082|Under 2.5 goals": {
       "key": "4ab02caf3f250a3f93f2bef187c94082|Under 2.5 goals",
@@ -45304,10 +45306,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-26T20:14:53.687898+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "won",
+      "profit": 0.72,
+      "settled_at": "2027-01-01T22:21:58.629671+00:00",
+      "score": "1-0",
+      "close_odds": 1.77,
+      "clv_pct": -2.82
     },
     "3a22512dccf13c475e6592e80fc898e3|Under 3.25 goals": {
       "key": "3a22512dccf13c475e6592e80fc898e3|Under 3.25 goals",
@@ -45485,10 +45489,12 @@
       "basis": "model+market",
       "model": "v3",
       "published_at": "2026-12-29T13:51:26.130159+00:00",
-      "status": "pending",
-      "profit": null,
-      "settled_at": null,
-      "score": null
+      "status": "won",
+      "profit": 0.95,
+      "settled_at": "2027-01-01T22:21:58.629671+00:00",
+      "score": "2-1",
+      "close_odds": 1.95,
+      "clv_pct": 0.0
     },
     "56324234c01b12331f7df6a9a8afcca7|Under 3.5 goals": {
       "key": "56324234c01b12331f7df6a9a8afcca7|Under 3.5 goals",
@@ -45791,6 +45797,31 @@
       "profit": -1.0,
       "settled_at": "2026-12-31T13:23:35.038454+00:00",
       "score": "2-5"
+    },
+    "b5903f892ee330960d3215c42390d6af|Under 3.5 goals": {
+      "key": "b5903f892ee330960d3215c42390d6af|Under 3.5 goals",
+      "event_id": "b5903f892ee330960d3215c42390d6af",
+      "sport_key": "soccer_spain_la_liga",
+      "league": "La Liga",
+      "home": "Real Racing Club de Santander",
+      "away": "Athletic Bilbao",
+      "kickoff": "2027-01-03T17:30:00Z",
+      "market": "Under 3.5 goals",
+      "type": "totals",
+      "side": "Under",
+      "point": 3.5,
+      "outcome": null,
+      "odds": 1.88,
+      "confidence": 55,
+      "edge_pct": 3.92,
+      "bookmaker": "Matchbook",
+      "basis": "model+market",
+      "model": "v3",
+      "published_at": "2027-01-01T22:21:57.037542+00:00",
+      "status": "pending",
+      "profit": null,
+      "settled_at": null,
+      "score": null
     }
   }
 }
