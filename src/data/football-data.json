@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T22:26:52+00:00",
+ "updated_at": "2027-01-02T12:38:17+00:00",
  "leagues": {
   "soccer_epl": {
    "code": "PL",
@@ -18,6 +18,16 @@
     },
     {
      "pos": 2,
+     "team": "Brighton Hove",
+     "p": 19,
+     "w": 10,
+     "d": 5,
+     "l": 4,
+     "gd": 25,
+     "pts": 35
+    },
+    {
+     "pos": 3,
      "team": "Man City",
      "p": 18,
      "w": 10,
@@ -25,16 +35,6 @@
      "l": 3,
      "gd": 12,
      "pts": 35
-    },
-    {
-     "pos": 3,
-     "team": "Brighton Hove",
-     "p": 18,
-     "w": 10,
-     "d": 4,
-     "l": 4,
-     "gd": 25,
-     "pts": 34
     },
     {
      "pos": 4,
@@ -149,12 +149,12 @@
     {
      "pos": 15,
      "team": "Man United",
-     "p": 18,
+     "p": 19,
      "w": 4,
-     "d": 5,
+     "d": 6,
      "l": 9,
      "gd": -10,
-     "pts": 17
+     "pts": 18
     },
     {
      "pos": 16,
@@ -209,8 +209,8 @@
    ],
    "crests": {
     "Arsenal": "/crests/arsenal.png",
-    "Man City": "/crests/man-city.png",
     "Brighton Hove": "/crests/brighton-hove.png",
+    "Man City": "/crests/man-city.png",
     "Leeds United": "/crests/leeds-united.png",
     "Liverpool": "/crests/liverpool.png",
     "Brentford": "/crests/brentford.png",
@@ -4149,6 +4149,13 @@
      "a": "Chelsea",
      "hs": 0,
      "as": 4
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Leeds United",
+     "a": "Everton",
+     "hs": 3,
+     "as": 1
     }
    ],
    "scorers": [
@@ -4198,7 +4205,7 @@
      "goals": 8,
      "assists": 5,
      "pens": 3,
-     "played": 18
+     "played": 19
     },
     {
      "name": "Alysson",
@@ -4262,7 +4269,7 @@
      "goals": 6,
      "assists": 5,
      "pens": 2,
-     "played": 18
+     "played": 19
     },
     {
      "name": "Liam Delap",
@@ -8455,7 +8462,7 @@
      "goals": 8,
      "assists": 2,
      "pens": 5,
-     "played": 18
+     "played": 19
     },
     {
      "name": "Pierre-Emerick Aubameyang",
@@ -8479,7 +8486,7 @@
      "goals": 7,
      "assists": 2,
      "pens": null,
-     "played": 16
+     "played": 17
     },
     {
      "name": "Jude Bellingham",
@@ -8619,22 +8626,22 @@
     {
      "pos": 13,
      "team": "Cagliari",
-     "p": 16,
+     "p": 17,
      "w": 5,
-     "d": 2,
+     "d": 3,
      "l": 9,
      "gd": -11,
-     "pts": 17
+     "pts": 18
     },
     {
      "pos": 14,
      "team": "Genoa",
-     "p": 16,
+     "p": 17,
      "w": 5,
-     "d": 2,
+     "d": 3,
      "l": 9,
      "gd": -12,
-     "pts": 17
+     "pts": 18
     },
     {
      "pos": 15,
@@ -27659,6 +27666,90 @@
      "a": "West Ham",
      "hs": 0,
      "as": 3
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Millwall",
+     "a": "Wolverhampton",
+     "hs": 2,
+     "as": 0
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Middlesbrough",
+     "a": "Preston NE",
+     "hs": 7,
+     "as": 1
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Southampton",
+     "a": "Cardiff",
+     "hs": 2,
+     "as": 1
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Watford",
+     "a": "QPR",
+     "hs": 0,
+     "as": 1
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Derby County",
+     "a": "Blackburn",
+     "hs": 1,
+     "as": 1
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Birmingham",
+     "a": "Portsmouth",
+     "hs": 2,
+     "as": 1
+    },
+    {
+     "d": "2027-01-01",
+     "h": "West Brom",
+     "a": "Stoke",
+     "hs": 1,
+     "as": 0
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Norwich",
+     "a": "Lincoln City",
+     "hs": 3,
+     "as": 0
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Swansea",
+     "a": "Charlton",
+     "hs": 3,
+     "as": 1
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Wrexham",
+     "a": "Bolton",
+     "hs": 1,
+     "as": 2
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Bristol City",
+     "a": "West Ham",
+     "hs": 1,
+     "as": 2
+    },
+    {
+     "d": "2027-01-01",
+     "h": "Burnley",
+     "a": "Sheffield Utd",
+     "hs": 4,
+     "as": 2
     }
    ],
    "scorers": [
@@ -27668,7 +27759,7 @@
      "goals": 19,
      "assists": 3,
      "pens": 4,
-     "played": 9
+     "played": 10
     },
     {
      "name": "William Lankshear",
@@ -27692,7 +27783,15 @@
      "goals": 11,
      "assists": 1,
      "pens": 1,
-     "played": 9
+     "played": 10
+    },
+    {
+     "name": "August Priske",
+     "team": "Birmingham",
+     "goals": 10,
+     "assists": 1,
+     "pens": 1,
+     "played": 7
     },
     {
      "name": "Adam Armstrong",
@@ -27701,14 +27800,6 @@
      "assists": 1,
      "pens": null,
      "played": 4
-    },
-    {
-     "name": "August Priske",
-     "team": "Birmingham",
-     "goals": 9,
-     "assists": 1,
-     "pens": 1,
-     "played": 7
     },
     {
      "name": "Yousef Salech",
@@ -27727,12 +27818,28 @@
      "played": 5
     },
     {
+     "name": "Ji-sung Eom",
+     "team": "Swansea",
+     "goals": 8,
+     "assists": 6,
+     "pens": null,
+     "played": 6
+    },
+    {
      "name": "Konstantinos Mavropanos",
      "team": "West Ham",
      "goals": 8,
      "assists": null,
      "pens": null,
-     "played": 9
+     "played": 10
+    },
+    {
+     "name": "Anthony Musaba",
+     "team": "Norwich",
+     "goals": 8,
+     "assists": 4,
+     "pens": null,
+     "played": 7
     },
     {
      "name": "Sam Dalby",
@@ -27754,7 +27861,7 @@
      "name": "Mathias Kvistgaarden",
      "team": "Norwich",
      "goals": 7,
-     "assists": 6,
+     "assists": 7,
      "pens": 1,
      "played": 6
     },
@@ -27765,22 +27872,6 @@
      "assists": 4,
      "pens": null,
      "played": 8
-    },
-    {
-     "name": "Recco Hackett-Fairchild",
-     "team": "Lincoln City",
-     "goals": 7,
-     "assists": 1,
-     "pens": 2,
-     "played": 6
-    },
-    {
-     "name": "Isaac Price",
-     "team": "West Brom",
-     "goals": 7,
-     "assists": 3,
-     "pens": 3,
-     "played": 7
     }
    ]
   },
